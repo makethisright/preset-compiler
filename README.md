@@ -1,54 +1,57 @@
-# Modular Prompt Preset Compiler (Sola V5.1 Flame Lumi → Lumiverse & SillyTavern)
+# preset-compiler
 
-A code-first, hook-driven prompt preset compiler that expresses **Sola V5.1 Flame Lumi** as clean, modular TypeScript plugins and compiles them into **Lumiverse (`schemaVersion: 1`)** and **SillyTavern** preset JSON artifacts—verified for **byte-for-byte semantic parity** against the upstream Sola V5.1 Flame Lumi JSON.
+A zero-dependency, code-driven, modular prompt preset compiler with declarative hooks, KV-cache hygiene auditing, a balanced-brace macro runtime simulator, and multi-target JSON emitters.
+
+The included proof-of-concept preset in `src/sola/` modularizes **Sola V5.1 Flame Lumi** into composable TypeScript plugins and is verified for **byte-for-byte semantic parity** against the upstream preset JSON.
 
 ## Why Modular Code + Hooks?
 
-In raw Sola V5.1 JSON, adding or removing a single tracker or addon requires manually editing **6–8 blocks** across a 434KB JSON file (Block `00` state reset, Category `variables[]`, `promptVariables`, `Zero Trackers`, `Secret Drawer`, `Sola's Easel`, `Story Review` / `Lightning Review`, and `Last Word: This Turn's Rolls`).
+In raw preset JSON, adding or removing a single tracker or addon requires manually hunting down **6–8 separate blocks** (Block `00` state reset, Category UI `variables[]`, `promptVariables`, kill-switches, tracker assembly, audit sheets, review sheets, and per-turn dice rolls).
 
-With this compiler, every Tracker, Easel Addon, HUD Extra, Mind, and Extension is a **self-contained TypeScript plugin** whose hooks automatically wire (or remove) every integration point:
+Here, every Mind, Craft Module, Tracker, Easel Addon, and Extension is a **self-contained TypeScript plugin** whose declarative hooks automatically wire (or prune) every integration point:
 
 | Hook | Automatically Wires Into |
 | :--- | :--- |
-| `resetVars` | Block `00` state reset (`{{setvar::<var>::}}`) |
+| `resetVars` | Block `00` state reset (`{{setvar::<var>::}}`), while protecting UI variables |
 | `switchVar` / `categoryVariables` | Parent category `variables[]` + root `promptVariables` |
-| `secretDrawer` | `🗝️ Sola's Secret Drawer` (`sola_trackers_any` + `<sola_trackers>`) |
-| `zeroTrackersVars` / `zeroHtmlVars` | `Zero Trackers 😭` / `Zero HTML 😭` kill-switches |
-| `hudExempt` | `Secret Drawer`'s `sola_box` HUD-exemption conditional tree |
-| `easelChecks` / `easelSectionVar` / `easelFieldVar` | `Sola's Easel: Director Notes 🎭` audit sheet & output card |
-| `reviewMods` | Both `Sola's Story Review ⭐` and `Lightning Story Review ⚡` |
-| `blueprint` | `🎀 Sola's Master Blueprint` sections (`core`, `prose`, `voice`, `world`, `intimacy`, `presentation`, `model`) |
-| `turnRoll` | `Last Word: This Turn's Rolls 🎲` (auto-omitted if no dice plugins remain) |
+| `secretDrawer` | Tracker container assembly (`sola_trackers_any` + `<sola_trackers>`) |
+| `zeroTrackersVars` / `zeroHtmlVars` | Kill-switch wipe lists (`Zero Trackers`, `Zero HTML`) |
+| `hudExempt` | HUD-exemption conditional tree (`sola_box`) |
+| `easelChecks` / `easelSectionVar` / `easelFieldVar` | Director Notes audit sheet & output card |
+| `reviewMods` | Story Review & Lightning Review modifier groups |
+| `blueprint` | Static prefix Blueprint sections (`core`, `prose`, `voice`, `world`, `intimacy`, `presentation`, `model`) |
+| `turnRoll` | Per-turn dice roll block (auto-omitted if no dice plugins remain) |
 
 ## Repository Layout
 
 ```text
-├── reference/
-│   └── sola-v5.1-flame-lumi.json        # Upstream Sola V5.1 reference JSON (for parity tests)
-├── src/sola/
-│   ├── preset.ts                        # Master composition entry point (add/remove/reorder plugins here!)
-│   ├── metadata.ts                      # Sola V5.1 preset metadata & sampler settings
-│   ├── categories.ts                    # All 18 Lumiverse categories (00..17)
-│   ├── minds/                           # 9 modular Mind plugins (Golden, Gremlin, Velvet, Riot, ...)
-│   ├── trackers/                        # 15 modular Tracker plugins via defineTracker()
-│   ├── addons/                          # 9 modular HUD, Easel & Extra plugins via defineEaselAddon() / defineModule()
-│   ├── extensions/                      # 5 modular Extension plugins via defineExtension()
-│   └── modules/                         # Core, POV, Prose, World, Voice, Authors, Beautification, Intimacy, Explicit, Length, Assembly, Jailbreaks, Reviews
-├── compiler/
-│   ├── sola-types.ts                    # Exact Lumiverse schemaVersion: 1 & hook DSL types
-│   ├── dsl.ts                           # defineTracker, defineEaselAddon, defineExtension, defineMind, defineModule, definePreset
-│   ├── assemble.ts                      # Hook-driven compiler & Block 00 generator
+├── compiler/                            # Preset-agnostic compiler engine (0 runtime deps)
+│   ├── types.ts                         # Preset schema, target & hook DSL types
+│   ├── dsl.ts                           # definePreset, defineCategory, defineMind, defineModule, defineTracker, defineEaselAddon, defineExtension
+│   ├── assemble.ts                      # Hook-driven preset assembler & Block 00 generator
 │   ├── hygiene.ts                       # KV-cache hygiene linter (flags dynamic macros in pre_history)
-│   ├── simulator.ts                     # Balanced-brace Lumiverse / Sola / ST macro runtime simulator
+│   ├── simulator.ts                     # Balanced-brace macro runtime simulator
 │   ├── targets/
-│   │   ├── sillytavern-sola.ts          # Flat SillyTavern prompts[] + prompt_order[] emitter
-│   │   ├── lumiverse.ts                 # Generic YAML/MD -> Lumiverse emitter
-│   │   └── sillytavern.ts               # Generic YAML/MD -> SillyTavern emitter
-│   └── build-sola.ts                    # CLI & programmatic buildModularPreset() API
+│   │   ├── lumiverse.ts                 # Lumiverse schemaVersion: 1 emitter
+│   │   └── sillytavern.ts               # Flat SillyTavern prompts[] + prompt_order[] emitter
+│   └── build.ts                         # CLI (`--entry`, `--slug`, `--target`, `--check`) & buildPreset() API
+├── src/
+│   └── sola/                            # Sola V5.1 proof-of-concept preset
+│       ├── preset.ts                    # Master composition file (add/remove/reorder plugins here)
+│       ├── metadata.ts                  # Preset metadata & sampler settings
+│       ├── categories.ts                # 18 category declarations
+│       ├── minds/                       # 9 modular Mind plugins
+│       ├── trackers/                    # 15 modular Tracker plugins via defineTracker()
+│       ├── addons/                      # 9 modular HUD, Easel & Extra plugins
+│       ├── extensions/                  # 5 modular Extension plugins
+│       └── modules/                     # Core, POV, Prose, World, Voice, Authors, Beautification, Intimacy, Explicit, Length, Assembly, Jailbreaks, Reviews
+├── reference/
+│   └── sola-v5.1-flame-lumi.json        # Upstream reference JSON used by parity tests
+├── scripts/
+│   └── extract-sola.ts                  # Extractor that decomposed reference JSON into src/sola/
 ├── tests/
-│   ├── sola-parity.test.ts              # 1:1 topology + byte-for-byte runtime semantic parity vs reference Sola V5.1
-│   ├── modularity.test.ts               # Proves tearing out & plugging in custom trackers/addons updates all hooks cleanly
-│   └── compiler.test.ts                 # Generic YAML/MD compiler & KV-cache hygiene tests
+│   ├── sola-parity.test.ts              # 1:1 topology + byte-for-byte semantic parity tests
+│   └── modularity.test.ts               # Tear-out, custom plugin injection & KV-cache hygiene tests
 └── dist/
     ├── sola-v5.1-flame-lumi.lumiverse.json
     └── sola-v5.1-flame-lumi.sillytavern.json
@@ -56,22 +59,25 @@ With this compiler, every Tracker, Easel Addon, HUD Extra, Mind, and Extension i
 
 ## Quick Start
 
-Requires **Node.js 24+** (native TypeScript execution).
+Requires **Node.js 24+** (native TypeScript execution, zero runtime dependencies).
 
 ```bash
 npm install
 
-# Compile Sola V5.1 Flame Lumi -> dist/sola-v5.1-flame-lumi.{lumiverse,sillytavern}.json
+# Compile default entry (src/sola/preset.ts) -> dist/
 npm run build
+
+# Compile any custom preset entry module
+node compiler/build.ts --entry ./path/to/my-preset.ts --slug my-preset --target all
 
 # Single target builds
 npm run build:lumiverse
 npm run build:sillytavern
 
-# Validate & lint without emitting files
+# Validate & audit without emitting files
 npm run validate
 
-# Type-check and run full test suite (parity + modularity + hygiene)
+# Type-check and run test suite
 npm run typecheck
 npm test
 ```
@@ -79,20 +85,21 @@ npm test
 ## Tearing Out or Adding Trackers & Addons
 
 ### Tear out a tracker, addon, or extension
-Edit `src/sola/preset.ts` and filter or remove it from `trackers`, `addons`, or `extensions`:
+Edit `src/sola/preset.ts` (or compose your own entry file) and filter `trackers`, `addons`, or `extensions`:
 
 ```ts
-export const solaV51Preset = definePreset({
-  ...
+export const myPreset = definePreset({
+  ...solaV51Preset,
+  slug: 'my-minimal-preset',
   trackers: defaultTrackers.filter((t) => t.key !== 'd20_roleplay_system' && t.key !== 'time_tracker'),
   extensions: defaultExtensions.filter((e) => e.key !== 'now_playing'),
 });
 ```
 
-Running `npm run build` automatically strips its block, UI switch, `promptVariables` entry, Block `00` reset vars, `Secret Drawer` slot, `Zero Trackers` wipe, `Easel` check, `Story Review` mod, and `Turn Rolls` entry.
+Running `npm run build` automatically strips its block, UI switch, `promptVariables` entry, Block `00` reset vars, tracker container slot, kill-switch wipe, audit check, review mod, and turn-roll entry.
 
-### Add a new custom tracker
-Create `src/sola/trackers/faction-reputation.ts` with `defineTracker(...)` and append it to `trackers` in `src/sola/preset.ts`:
+### Plug in a custom tracker
+Write a module using `defineTracker(...)` and append it to `trackers`:
 
 ```ts
 import { defineTracker } from '../../../compiler/dsl.ts';
@@ -126,4 +133,4 @@ I append {{getvar::tracker_location}}:
 });
 ```
 
-All 7 hook points (Block `00`, Category `11`, `Secret Drawer`, `Zero Trackers`, `Sola's Easel`, `Story Review` + `Lightning Review`, `Last Word: This Turn's Rolls`, and SillyTavern `prompts[]`/`prompt_order[]`) wire themselves automatically.
+All hook points wire themselves automatically across both output targets.

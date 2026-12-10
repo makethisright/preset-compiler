@@ -1,20 +1,15 @@
 {
   "name": "preset-compiler",
   "version": "1.0.0",
-  "description": "Data-driven prompt preset compiler targeting Lumiverse (schemaVersion: 1) and SillyTavern",
+  "description": "Code-driven, modular prompt preset compiler with declarative hooks, runtime simulator, and multi-target emitters",
   "type": "module",
   "scripts": {
-    "build": "node compiler/build-sola.ts",
-    "build:lumiverse": "node compiler/build-sola.ts --target lumiverse",
-    "build:sillytavern": "node compiler/build-sola.ts --target sillytavern",
-    "build:yaml": "node compiler/build.ts",
-    "validate": "node compiler/build-sola.ts --check",
+    "build": "node compiler/build.ts",
+    "build:lumiverse": "node compiler/build.ts --target lumiverse",
+    "build:sillytavern": "node compiler/build.ts --target sillytavern",
+    "validate": "node compiler/build.ts --check",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts"
-  },
-  "dependencies": {
-    "ajv": "^8.17.1",
-    "yaml": "^2.7.0"
   },
   "devDependencies": {
     "@types/node": "^22.13.0",

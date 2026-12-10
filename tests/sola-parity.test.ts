@@ -5,8 +5,8 @@ import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { assembleModularPreset } from '../compiler/assemble.ts';
 import { simulateLumiverseV1Turn, type RuntimeContext } from '../compiler/simulator.ts';
-import type { LumiverseV1Preset } from '../compiler/sola-types.ts';
-import { emitSillyTavernFromSola } from '../compiler/targets/sillytavern-sola.ts';
+import type { LumiverseV1Preset } from '../compiler/types.ts';
+import { emitSillyTavern } from '../compiler/targets/sillytavern.ts';
 import { solaV51Preset } from '../src/sola/preset.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -180,7 +180,7 @@ describe('Sola V5.1 Flame Lumi — Exact Structural & Semantic Parity', () => {
   });
 
   it('emits a valid SillyTavern preset from the exact same modular Sola registry', () => {
-    const st = emitSillyTavernFromSola(compiled, solaV51Preset);
+    const st = emitSillyTavern(compiled, solaV51Preset);
     assert.equal(st.name, referencePreset.name);
     assert.equal(st.prompt_order[0]?.character_id, 100001);
     assert.equal(st.prompts.length, st.prompt_order[0]?.order.length);

@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import { assembleModularPreset } from '../compiler/assemble.ts';
 import { definePreset, defineTracker } from '../compiler/dsl.ts';
 import { simulateLumiverseV1Turn, type RuntimeContext } from '../compiler/simulator.ts';
-import { emitSillyTavernFromSola } from '../compiler/targets/sillytavern-sola.ts';
+import { emitSillyTavern } from '../compiler/targets/sillytavern.ts';
 import { solaV51Preset } from '../src/sola/preset.ts';
 
 describe('Modular Trackers, Addons & Extensions — Tear Out & Plug In', () => {
@@ -169,7 +169,7 @@ Guild: [Standing | Rumor]
     assert.ok(turnRolls.content.includes('Faction Rumor Roll: {{roll::1d20}}'));
 
     // Auto-wired into SillyTavern output too!
-    const st = emitSillyTavernFromSola(assembled, extended);
+    const st = emitSillyTavern(assembled, extended);
     assert.ok(st.prompts.some((p) => p.identifier === reputationTracker.id));
 
     // Runtime simulation across 2 turns: ON on Turn 1 -> OFF on Turn 2 (zero leaked state!)
@@ -199,5 +199,45 @@ Guild: [Standing | Rumor]
     assert.ok(!turn2.postHistoryTail.includes('did faction standing move only on witnessed acts?'));
     assert.ok(!turn2.postHistoryTail.includes('reflect standing shifts with major factions.'));
     assert.ok(!turn2.postHistoryTail.includes('Faction Rumor Roll'));
+  });
+
+  it('enforces KV-cache hygiene errors in strict mode when pre_history contains dynamic macros', () => {
+    const strictPreset = definePreset({
+      ...solaV51Preset,
+      cacheHygieneMode: 'strict',
+    });
+    const assembled = assembleModularPreset(strictPreset);
+    const hygieneErrors = assembled.diagnostics.filter(
+      (d) => d.level === 'error' && d.code === 'KV_DYNAMIC_MACRO_IN_PRE_HISTORY',
+    );
+    assert.ok(hygieneErrors.length >= 1, 'Expected strict KV-cache hygiene error for pre_history {{random}}');
+  });
+
+  it('blocks Block 00 state reset from wiping any UI control variable', () => {
+    const badTracker = defineTracker({
+      key: 'bad_collision',
+      id: '99990000-0000-7000-8000-000000000099',
+      name: 'Bad Collision Tracker',
+      switchVar: {
+        id: '99990000-0000-7000-8000-000000000098',
+        name: 'on_bad_collision',
+        label: 'Bad Collision',
+        defaultValue: 0,
+      },
+      optVar: 'on_bad_collision', // intentionally collides with UI switch name
+      content: '{{if::{{var::on_bad_collision}}}}{{setvar::on_bad_collision::oops}}{{/if}}',
+    });
+
+    const assembled = assembleModularPreset(
+      definePreset({
+        ...solaV51Preset,
+        trackers: [...solaV51Preset.trackers, badTracker],
+      }),
+    );
+    assert.ok(
+      assembled.diagnostics.some(
+        (d) => d.level === 'error' && d.code === 'RESET_WIPES_UI_VAR',
+      ),
+    );
   });
 });

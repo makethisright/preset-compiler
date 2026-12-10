@@ -1,4 +1,4 @@
-import type { CategorySpec } from '../../compiler/sola-types.ts';
+import type { CategorySpec } from '../../compiler/types.ts';
 
 export const SOLA_CATEGORIES: CategorySpec[] = [
   {

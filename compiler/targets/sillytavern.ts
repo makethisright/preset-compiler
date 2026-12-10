@@ -1,194 +1,150 @@
-import {
-  expandAssemblyTemplate,
-  formatHookPayload,
-  hookVarName,
-  renderSetVar,
-  renderStateResetBlock,
-} from '../ir.ts';
-import {
-  HOOK_BUCKET_KEYS,
-  MIND_BUNDLE_KEYS,
-  type CompiledIR,
-  type NormalizedMind,
-  type NormalizedModule,
-  type SillyTavernPreset,
-  type SillyTavernPrompt,
-  type SillyTavernPromptOrderEntry,
+import type { AssembledPreset } from '../assemble.ts';
+import type {
+  LumiverseRawBlock,
+  LumiverseV1Preset,
+  ModularPresetDefinition,
+  SillyTavernPreset,
+  SillyTavernPrompt,
+  SillyTavernPromptOrderEntry,
 } from '../types.ts';
 
-function renderMindSetters(mind: NormalizedMind): string {
-  const lines: string[] = [];
-  for (const key of MIND_BUNDLE_KEYS) {
-    lines.push(renderSetVar(key, mind.bundle[key].trim()));
+const ST_MARKER_MAP: Record<string, string> = {
+  chat_history: 'chatHistory',
+  world_info_after: 'worldInfoAfter',
+  world_info_before: 'worldInfoBefore',
+};
+
+/**
+ * Strips an outer {{if::{{var::...}}}} ... {{/if}} guard from single-toggle blocks
+ * when emitting for SillyTavern (where prompt_order[].enabled natively toggles each block).
+ */
+function stripOuterConditionalGuard(
+  content: string,
+  allUiDefaults: Map<string, string | number>,
+): { content: string; inferredEnabled?: boolean } {
+  const trimmed = content.trim();
+  const eqMatch = trimmed.match(/^\{\{if::\{\{var::([a-zA-Z0-9_]+)\}\}\s*==\s*([^}]+)\}\}/);
+  const boolMatch = !eqMatch
+    ? trimmed.match(/^\{\{if::\{\{var::([a-zA-Z0-9_]+)\}\}\}\}/)
+    : null;
+
+  if (!eqMatch && !boolMatch) {
+    return { content };
   }
-  for (const [k, v] of Object.entries(mind.extraVars)) {
-    lines.push(renderSetVar(k, v.trim()));
+
+  const varName = (eqMatch?.[1] ?? boolMatch?.[1])!;
+  const expectedVal = eqMatch?.[2]?.trim();
+  const defaultVal = allUiDefaults.get(varName);
+  const inferredEnabled =
+    expectedVal !== undefined
+      ? String(defaultVal ?? '') === expectedVal
+      : Boolean(Number(defaultVal ?? 0));
+
+  const openTag = (eqMatch?.[0] ?? boolMatch?.[0])!;
+  const tailMatch = trimmed.match(/\{\{\/if\}\}(?:\{\{trim\}\})?$/);
+  if (!tailMatch) {
+    return { content, inferredEnabled };
   }
-  return lines.join('\n');
-}
 
-function renderModuleSetters(mod: NormalizedModule): string {
-  const lines: string[] = [];
-  for (const bucket of HOOK_BUCKET_KEYS) {
-    const raw = mod.hooks[bucket];
-    if (!raw) continue;
-    lines.push(renderSetVar(hookVarName(bucket, mod.id), formatHookPayload(bucket, raw)));
-  }
-  for (const [k, v] of Object.entries(mod.extraVars)) {
-    lines.push(renderSetVar(k, v.trim()));
-  }
-  return lines.join('\n');
-}
-
-export function emitSillyTavern(ir: CompiledIR): SillyTavernPreset {
-  const { layout, minds, resetVariables, moduleAssignments } = ir;
-  const st = layout.sillytavern ?? {};
-
-  const prompts: SillyTavernPrompt[] = [];
-  const order: SillyTavernPromptOrderEntry[] = [];
-  let injectionOrderCounter = 100;
-
-  const pushPrompt = (entry: Omit<SillyTavernPrompt, 'injection_order'>) => {
-    prompts.push({
-      ...entry,
-      injection_order: injectionOrderCounter++,
-    });
-    order.push({
-      identifier: entry.identifier,
-      enabled: entry.enabled,
-    });
-  };
-
-  for (const block of layout.blocks) {
-    if (block.targets?.sillytavern === false) continue;
-
-    // Position 1 is in-chat depth injection (non-marker in_history blocks);
-    // Position 0 follows exact prompt_order sequence (pre_history & post_history).
-    const injectionPosition: 0 | 1 =
-      block.position === 'in_history' && block.kind !== 'marker' ? 1 : 0;
-    const injectionDepth = block.depth ?? 0;
-
-    switch (block.kind) {
-      case 'state_reset': {
-        pushPrompt({
-          identifier: block.id,
-          name: block.name,
-          system_prompt: true,
-          enabled: true,
-          marker: false,
-          role: block.role,
-          content: renderStateResetBlock(resetVariables),
-          injection_position: 0,
-          injection_depth: 0,
-          forbid_overrides: false,
-        });
+  let depth = 0;
+  let closesEarly = false;
+  for (let i = 0; i < trimmed.length - tailMatch[0].length; i++) {
+    if (trimmed.startsWith('{{if::', i) || trimmed.startsWith('{{if ', i)) {
+      depth++;
+      i += 4;
+    } else if (trimmed.startsWith('{{/if}}', i)) {
+      depth--;
+      if (depth === 0) {
+        closesEarly = true;
         break;
       }
-
-      case 'mind_loader': {
-        // In SillyTavern, each Mind is emitted as a discrete toggleable prompt entry
-        // in prompts[] + prompt_order[] (default mind enabled, others disabled -> 0 tokens).
-        for (const mind of minds) {
-          pushPrompt({
-            identifier: `mind_${mind.id}`,
-            name: `Mind :: ${mind.name}`,
-            system_prompt: false,
-            enabled: mind.id === layout.defaults.mind,
-            marker: false,
-            role: block.role,
-            content: renderMindSetters(mind),
-            injection_position: injectionPosition,
-            injection_depth: injectionDepth,
-            forbid_overrides: false,
-          });
-        }
-        break;
-      }
-
-      case 'module_loader': {
-        // In SillyTavern, each module becomes an individual toggleable entry in
-        // prompts[] + prompt_order[] so users flip modules directly in ST Prompt Manager.
-        const assigned = (moduleAssignments.get(block.id) ?? []).filter(
-          (m) => m.targets.sillytavern,
-        );
-        for (const mod of assigned) {
-          const prefix =
-            mod.mode === 'core' ? 'Core' : `[${mod.category.toUpperCase()}]`;
-          pushPrompt({
-            identifier: `mod_${mod.id}`,
-            name: `${prefix} :: ${mod.name}`,
-            system_prompt: mod.mode === 'core',
-            enabled: mod.defaultEnabled,
-            marker: false,
-            role: block.role,
-            content: renderModuleSetters(mod),
-            injection_position: injectionPosition,
-            injection_depth: injectionDepth,
-            forbid_overrides: false,
-          });
-        }
-        break;
-      }
-
-      case 'assembly': {
-        pushPrompt({
-          identifier: block.id,
-          name: block.name,
-          system_prompt: block.position === 'pre_history',
-          enabled: block.enabled ?? true,
-          marker: false,
-          role: block.role,
-          content: expandAssemblyTemplate(block.template ?? '', ir, 'sillytavern'),
-          injection_position: injectionPosition,
-          injection_depth: injectionDepth,
-          forbid_overrides: false,
-        });
-        break;
-      }
-
-      case 'marker': {
-        const identifier = block.markerType ?? block.id;
-        pushPrompt({
-          identifier,
-          name: block.name,
-          system_prompt: false,
-          enabled: block.enabled ?? true,
-          marker: true,
-          role: block.role,
-          content: '',
-          injection_position: 0,
-          injection_depth: 0,
-          forbid_overrides: false,
-        });
-        break;
-      }
-
-      case 'custom': {
-        pushPrompt({
-          identifier: block.id,
-          name: block.name,
-          system_prompt: block.position === 'pre_history',
-          enabled: block.enabled ?? true,
-          marker: false,
-          role: block.role,
-          content: block.template ?? '',
-          injection_position: injectionPosition,
-          injection_depth: injectionDepth,
-          forbid_overrides: false,
-        });
-        break;
-      }
+      i += 6;
     }
   }
 
+  if (closesEarly || depth !== 1) {
+    return { content, inferredEnabled };
+  }
+
+  const inner = trimmed.slice(openTag.length, trimmed.length - tailMatch[0].length);
+  return { content: `${inner}{{trim}}`, inferredEnabled };
+}
+
+/**
+ * Emits a SillyTavern Chat Completion preset JSON (`prompts[]` + `prompt_order[]`)
+ * from an assembled modular preset.
+ */
+export function emitSillyTavern(
+  assembled: AssembledPreset,
+  def: ModularPresetDefinition,
+): SillyTavernPreset {
+  const preset: LumiverseV1Preset = assembled.preset;
+  const st = def.sillytavern ?? {};
+
+  const uiDefaults = new Map<string, string | number>();
+  for (const bag of Object.values(preset.promptVariables)) {
+    for (const [k, v] of Object.entries(bag)) {
+      uiDefaults.set(k, v);
+    }
+  }
+
+  const prompts: SillyTavernPrompt[] = [];
+  const order: SillyTavernPromptOrderEntry[] = [];
+  let injectionOrder = 100;
+
+  const push = (entry: Omit<SillyTavernPrompt, 'injection_order'>) => {
+    prompts.push({ ...entry, injection_order: injectionOrder++ });
+    order.push({ identifier: entry.identifier, enabled: entry.enabled });
+  };
+
+  for (const b of preset.blocks as LumiverseRawBlock[]) {
+    if (b.marker && b.marker !== 'category') {
+      const stId = ST_MARKER_MAP[b.marker] ?? b.id;
+      push({
+        identifier: stId,
+        name: b.name,
+        system_prompt: false,
+        enabled: b.enabled,
+        marker: true,
+        role: b.role,
+        content: '',
+        injection_position: 0,
+        injection_depth: 0,
+        forbid_overrides: false,
+      });
+      continue;
+    }
+
+    if (b.marker === 'category' && !b.content.trim()) {
+      continue;
+    }
+
+    const { content, inferredEnabled } = stripOuterConditionalGuard(b.content, uiDefaults);
+    const enabled = inferredEnabled ?? b.enabled;
+    const injectionPosition: 0 | 1 = b.position === 'in_history' && b.depth > 0 ? 1 : 0;
+
+    push({
+      identifier: b.id,
+      name: b.name,
+      system_prompt: b.position === 'pre_history',
+      enabled,
+      marker: false,
+      role: b.role,
+      content,
+      injection_position: injectionPosition,
+      injection_depth: b.depth,
+      forbid_overrides: false,
+    });
+  }
+
   return {
-    name: layout.preset.name,
+    name: preset.name,
     temperature: st.temperature ?? 1.0,
     top_p: st.top_p ?? 0.95,
-    frequency_penalty: st.frequency_penalty ?? 0,
-    presence_penalty: st.presence_penalty ?? 0,
-    openai_max_context: st.openai_max_context ?? 131072,
-    openai_max_tokens: st.openai_max_tokens ?? 4096,
+    frequency_penalty: 0,
+    presence_penalty: 0,
+    openai_max_context: st.openai_max_context ?? 128000,
+    openai_max_tokens: st.openai_max_tokens ?? 30000,
     prompts,
     prompt_order: [
       {
@@ -198,10 +154,10 @@ export function emitSillyTavern(ir: CompiledIR): SillyTavernPreset {
     ],
     _meta: {
       generatedBy: 'preset-compiler',
-      presetSlug: layout.preset.slug,
-      presetVersion: layout.preset.version,
-      cacheHygiene: (layout.cacheHygiene?.strict ?? true) ? 'strict' : 'warn',
-      resetVariablesCount: resetVariables.length,
+      presetSlug: def.slug ?? 'preset',
+      presetVersion: preset.presetVersion ?? '1.0.0',
+      cacheHygiene: def.cacheHygieneMode ?? 'warn',
+      resetVariablesCount: assembled.context.resetVars.length,
     },
   };
 }

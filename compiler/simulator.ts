@@ -1,5 +1,4 @@
-import type { LumiverseV1Preset } from './sola-types.ts';
-import type { LumiversePreset, SillyTavernPreset } from './types.ts';
+import type { LumiverseV1Preset, SillyTavernPreset } from './types.ts';
 
 export interface RuntimeContext {
   /** Persistent chat variable bag (survives across turns unless wiped by Block 00) */
@@ -46,9 +45,6 @@ function isIfOpenAt(text: string, idx: number): boolean {
   return text.startsWith('{{if::', idx) || text.startsWith('{{if ', idx);
 }
 
-/**
- * Finds the matching top-level {{else}} (if any) and {{/if}} for an {{if}} block.
- */
 function findIfBranches(
   text: string,
   bodyStartIdx: number,
@@ -71,9 +67,6 @@ function findIfBranches(
   return { elseIdx: -1, endIfIdx: -1 };
 }
 
-/**
- * Finds the matching {{/setvar}} for a block-form {{setvar::name}}...{{/setvar}}.
- */
 function findMatchingEndSetVar(text: string, bodyStartIdx: number): number {
   let depth = 1;
   for (let i = bodyStartIdx; i < text.length; i++) {
@@ -81,7 +74,6 @@ function findMatchingEndSetVar(text: string, bodyStartIdx: number): number {
       const close = findMatchingClose(text, i);
       if (close !== -1) {
         const inner = text.slice(i + 10, close);
-        // Only increment depth for nested block-form setvar (no :: separator inside)
         if (!inner.includes('::')) {
           depth++;
         }
@@ -124,10 +116,10 @@ function evaluateCondition(rawCond: string, uiVars: Map<string, string>, ctx: Ru
 }
 
 /**
- * Evaluates Lumiverse / Sola V5.1 / SillyTavern macro templates with full nesting:
+ * Evaluates macro templates with balanced-brace nesting:
  * - {{// comment}}
- * - {{if::cond}}...{{else}}...{{/if}} and {{if cond}}...{{else}}...{{/if}} and {{if !cond}}
- * - {{setvar::name::value}} and block-form {{setvar::name}}...{{/setvar}}
+ * - {{if::cond}}...{{else}}...{{/if}}, {{if cond}}...{{else}}...{{/if}}, {{if !cond}}
+ * - {{setvar::name::value}}, {{setchatvar::name::value}}, and block {{setvar::name}}...{{/setvar}}
  * - {{getvar::name}}, {{var::name}}, {{len::expr}}
  * - {{roll::spec}}, {{random::a::b::...}}
  * - {{trim}}
@@ -161,13 +153,11 @@ export function evaluateMacros(
     const inner = input.slice(openIdx + 2, closeIdx);
     const afterClose = closeIdx + 2;
 
-    // 1. Comments: {{// ...}}
     if (inner.startsWith('//')) {
       i = afterClose;
       continue;
     }
 
-    // 2. Conditionals: {{if::...}} or {{if ...}}
     if (inner.startsWith('if::') || inner.startsWith('if ')) {
       const { elseIdx, endIfIdx } = findIfBranches(input, afterClose);
       if (endIfIdx === -1) {
@@ -178,8 +168,10 @@ export function evaluateMacros(
 
       const rawCond = inner.startsWith('if::') ? inner.slice(4) : inner.slice(3);
       const truthy = evaluateCondition(rawCond, uiVars, ctx);
-      const trueBody = elseIdx !== -1 ? input.slice(afterClose, elseIdx) : input.slice(afterClose, endIfIdx);
-      const falseBody = elseIdx !== -1 ? input.slice(elseIdx + '{{else}}'.length, endIfIdx) : '';
+      const trueBody =
+        elseIdx !== -1 ? input.slice(afterClose, elseIdx) : input.slice(afterClose, endIfIdx);
+      const falseBody =
+        elseIdx !== -1 ? input.slice(elseIdx + '{{else}}'.length, endIfIdx) : '';
 
       const chosen = truthy ? trueBody : falseBody;
       if (chosen.length > 0) {
@@ -189,9 +181,10 @@ export function evaluateMacros(
       continue;
     }
 
-    // 3. Variable setters: inline {{setvar::name::val}}, {{setchatvar::name::val}}, OR block {{setvar::name}}...{{/setvar}}
     if (inner.startsWith('setvar::') || inner.startsWith('setchatvar::')) {
-      const prefixLen = inner.startsWith('setchatvar::') ? 'setchatvar::'.length : 'setvar::'.length;
+      const prefixLen = inner.startsWith('setchatvar::')
+        ? 'setchatvar::'.length
+        : 'setvar::'.length;
       const rest = inner.slice(prefixLen);
       const sepIdx = rest.indexOf('::');
       if (sepIdx !== -1) {
@@ -203,7 +196,6 @@ export function evaluateMacros(
         continue;
       }
 
-      // Block form: {{setvar::name}}...{{/setvar}}
       const name = rest.trim();
       const endSetIdx = findMatchingEndSetVar(input, afterClose);
       if (endSetIdx !== -1) {
@@ -217,7 +209,6 @@ export function evaluateMacros(
       continue;
     }
 
-    // 4. {{getvar::name}}
     if (inner.startsWith('getvar::')) {
       const name = inner.slice('getvar::'.length).trim();
       out.push(ctx.chatVars.get(name) ?? '');
@@ -225,7 +216,6 @@ export function evaluateMacros(
       continue;
     }
 
-    // 5. {{var::name}}
     if (inner.startsWith('var::')) {
       const name = inner.slice('var::'.length).trim();
       out.push(uiVars.get(name) ?? ctx.chatVars.get(name) ?? '');
@@ -233,7 +223,6 @@ export function evaluateMacros(
       continue;
     }
 
-    // 6. {{len::expr}}
     if (inner.startsWith('len::')) {
       const val = evaluateMacros(inner.slice('len::'.length), uiVars, ctx);
       out.push(String(val.length));
@@ -241,7 +230,6 @@ export function evaluateMacros(
       continue;
     }
 
-    // 7. {{roll::spec}}
     if (inner.startsWith('roll::')) {
       const spec = inner.slice('roll::'.length).trim();
       out.push(ctx.rollFn ? ctx.rollFn(spec) : '14');
@@ -249,7 +237,6 @@ export function evaluateMacros(
       continue;
     }
 
-    // 8. {{random::a::b::...}}
     if (inner.startsWith('random::')) {
       const choices = inner.slice('random::'.length).split('::');
       out.push(ctx.randomFn ? ctx.randomFn(choices) : (choices[0] ?? ''));
@@ -257,14 +244,12 @@ export function evaluateMacros(
       continue;
     }
 
-    // 9. {{trim}}
     if (inner.trim() === 'trim') {
       out.push('{{trim}}');
       i = afterClose;
       continue;
     }
 
-    // 10. Builtins
     const trimmedKey = inner.trim();
     if (ctx.builtins && trimmedKey in ctx.builtins) {
       out.push(ctx.builtins[trimmedKey]!);
@@ -272,7 +257,6 @@ export function evaluateMacros(
       continue;
     }
 
-    // Preserve unknown macro verbatim
     out.push(input.slice(openIdx, afterClose));
     i = afterClose;
   }
@@ -280,9 +264,6 @@ export function evaluateMacros(
   return out.join('').replace(/[ \t\r\n]*\{\{trim\}\}[ \t\r\n]*/g, '');
 }
 
-/**
- * Simulates a full Lumiverse v1 preset (such as Sola V5.1 Flame Lumi) across a turn.
- */
 export function simulateLumiverseV1Turn(
   preset: LumiverseV1Preset,
   uiOverrides: Record<string, string | number>,
@@ -312,7 +293,6 @@ export function simulateLumiverseV1Turn(
 
   for (const block of preset.blocks) {
     if (!block.enabled) continue;
-    // Non-category markers (chat_history, world_info_after) hold no macro content
     if (block.marker && block.marker !== 'category') continue;
 
     const rendered = evaluateMacros(block.content ?? '', uiVars, ctx);
@@ -342,55 +322,6 @@ export function simulateLumiverseV1Turn(
     preHistoryPrefix: preParts.join('\n\n'),
     postHistoryTail: postParts.join('\n\n'),
     inHistoryBlocks,
-  };
-}
-
-export function simulateLumiverseTurn(
-  preset: LumiversePreset,
-  uiOverrides: Record<string, string | number>,
-  ctx: RuntimeContext,
-): TurnSimulationResult {
-  const uiVars = new Map<string, string>();
-  const block00 = preset.blocks[0];
-  if (block00?.variables) {
-    for (const v of block00.variables) {
-      uiVars.set(v.name, String(v.defaultValue));
-    }
-  }
-  for (const [k, v] of Object.entries(uiOverrides)) {
-    uiVars.set(k, String(v));
-  }
-
-  const messages: RenderedMessage[] = [];
-  const preParts: string[] = [];
-  const postParts: string[] = [];
-
-  for (const block of preset.blocks) {
-    if (!block.enabled) continue;
-    if (block.marker) continue;
-
-    const rendered = evaluateMacros(block.content, uiVars, ctx);
-    if (rendered.length === 0) continue;
-
-    messages.push({
-      id: block.id,
-      role: block.role,
-      position: block.position,
-      content: rendered,
-    });
-
-    if (block.position === 'pre_history') {
-      preParts.push(rendered);
-    } else if (block.position === 'post_history') {
-      postParts.push(rendered);
-    }
-  }
-
-  return {
-    messages,
-    preHistoryPrefix: preParts.join('\n\n'),
-    postHistoryTail: postParts.join('\n\n'),
-    inHistoryBlocks: [],
   };
 }
 

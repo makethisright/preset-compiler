@@ -17,6 +17,7 @@ import { defaultTrackers } from './trackers/index.ts';
  * - Tear out or add an Easel addon / HUD extra / Extension / Mind: edit the matching array below.
  */
 export const solaV51Preset = definePreset({
+  slug: 'sola-v5.1-flame-lumi',
   metadata: SOLA_METADATA,
   defaultMind: 'riot_sola',
   coreResetVars: SOLA_CORE_RESET_VARS,

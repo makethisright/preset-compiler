@@ -1,108 +1,87 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { buildIR } from './ir.ts';
-import { loadSources } from './loader.ts';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { assembleModularPreset, type AssembledPreset } from './assemble.ts';
 import { emitLumiverse } from './targets/lumiverse.ts';
 import { emitSillyTavern } from './targets/sillytavern.ts';
 import type {
-  CompiledIR,
-  Diagnostic,
-  LumiversePreset,
+  LumiverseV1Preset,
+  ModularPresetDefinition,
   SillyTavernPreset,
 } from './types.ts';
 
-export type CompileTarget = 'all' | 'lumiverse' | 'sillytavern';
+export type BuildTarget = 'all' | 'lumiverse' | 'sillytavern';
 
-export interface CompileOptions {
-  srcDir: string;
-  schemaDir: string;
+export interface BuildOptions {
+  preset: ModularPresetDefinition;
   outDir: string;
-  target?: CompileTarget;
+  slug?: string;
+  target?: BuildTarget;
   checkOnly?: boolean;
 }
 
-export interface CompileResult {
+export interface BuildResult {
   ok: boolean;
-  ir: CompiledIR;
-  diagnostics: Diagnostic[];
-  lumiverse?: LumiversePreset;
+  assembled: AssembledPreset;
+  lumiverse?: LumiverseV1Preset;
   sillytavern?: SillyTavernPreset;
   writtenFiles: string[];
 }
 
-export function compilePreset(options: CompileOptions): CompileResult {
+export function buildPreset(options: BuildOptions): BuildResult {
   const target = options.target ?? 'all';
-  const sources = loadSources(options.srcDir);
-  const ir = buildIR(sources, options.schemaDir);
-  const errors = ir.diagnostics.filter((d) => d.level === 'error');
+  const slug = options.slug ?? options.preset.slug ?? 'preset';
+  const assembled = assembleModularPreset(options.preset);
+  const errors = assembled.diagnostics.filter((d) => d.level === 'error');
 
   if (errors.length > 0) {
-    return {
-      ok: false,
-      ir,
-      diagnostics: ir.diagnostics,
-      writtenFiles: [],
-    };
+    return { ok: false, assembled, writtenFiles: [] };
   }
 
   const lumiverse =
-    target === 'all' || target === 'lumiverse' ? emitLumiverse(ir) : undefined;
+    target === 'all' || target === 'lumiverse' ? emitLumiverse(assembled) : undefined;
   const sillytavern =
-    target === 'all' || target === 'sillytavern' ? emitSillyTavern(ir) : undefined;
+    target === 'all' || target === 'sillytavern'
+      ? emitSillyTavern(assembled, options.preset)
+      : undefined;
 
   const writtenFiles: string[] = [];
   if (!options.checkOnly) {
     fs.mkdirSync(options.outDir, { recursive: true });
-    const slug = ir.layout.preset.slug;
-
     if (lumiverse) {
-      const outPath = path.join(options.outDir, `${slug}.lumiverse.json`);
-      fs.writeFileSync(outPath, `${JSON.stringify(lumiverse, null, 2)}\n`, 'utf8');
-      writtenFiles.push(outPath);
+      const p = path.join(options.outDir, `${slug}.lumiverse.json`);
+      fs.writeFileSync(p, `${JSON.stringify(lumiverse, null, 2)}\n`, 'utf8');
+      writtenFiles.push(p);
     }
-
     if (sillytavern) {
-      const outPath = path.join(options.outDir, `${slug}.sillytavern.json`);
-      fs.writeFileSync(outPath, `${JSON.stringify(sillytavern, null, 2)}\n`, 'utf8');
-      writtenFiles.push(outPath);
+      const p = path.join(options.outDir, `${slug}.sillytavern.json`);
+      fs.writeFileSync(p, `${JSON.stringify(sillytavern, null, 2)}\n`, 'utf8');
+      writtenFiles.push(p);
     }
   }
 
-  return {
-    ok: true,
-    ir,
-    diagnostics: ir.diagnostics,
-    lumiverse,
-    sillytavern,
-    writtenFiles,
-  };
+  return { ok: true, assembled, lumiverse, sillytavern, writtenFiles };
 }
 
-function parseArgs(argv: string[]): {
-  srcDir: string;
-  schemaDir: string;
-  outDir: string;
-  target: CompileTarget;
-  checkOnly: boolean;
-  quiet: boolean;
-} {
+async function runCli(): Promise<void> {
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  let srcDir = path.join(rootDir, 'src');
-  let schemaDir = path.join(rootDir, 'schema');
+  const argv = process.argv.slice(2);
+
+  let entryPath = path.join(rootDir, 'src', 'sola', 'preset.ts');
   let outDir = path.join(rootDir, 'dist');
-  let target: CompileTarget = 'all';
+  let slug: string | undefined;
+  let target: BuildTarget = 'all';
   let checkOnly = false;
   let quiet = false;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]!;
-    if (arg === '--src' && argv[i + 1]) {
-      srcDir = path.resolve(argv[++i]!);
-    } else if (arg === '--schema' && argv[i + 1]) {
-      schemaDir = path.resolve(argv[++i]!);
+    if (arg === '--entry' && argv[i + 1]) {
+      entryPath = path.resolve(argv[++i]!);
     } else if (arg === '--out' && argv[i + 1]) {
       outDir = path.resolve(argv[++i]!);
+    } else if (arg === '--slug' && argv[i + 1]) {
+      slug = argv[++i]!;
     } else if (arg === '--target' && argv[i + 1]) {
       const t = argv[++i]!;
       if (t !== 'all' && t !== 'lumiverse' && t !== 'sillytavern') {
@@ -119,12 +98,12 @@ function parseArgs(argv: string[]): {
           'Usage: node compiler/build.ts [options]',
           '',
           'Options:',
-          '  --src <dir>       Source directory (default: ./src)',
-          '  --schema <dir>    JSON Schema directory (default: ./schema)',
+          '  --entry <path>    Preset entry module (default: ./src/sola/preset.ts)',
           '  --out <dir>       Output directory (default: ./dist)',
+          '  --slug <name>     Output filename slug (defaults to preset.slug)',
           '  --target <name>   Target: all | lumiverse | sillytavern (default: all)',
-          '  --check           Validate sources & KV-cache hygiene without emitting files',
-          '  --quiet           Suppress build summary output',
+          '  --check           Validate & audit without emitting files',
+          '  --quiet           Suppress summary output',
         ].join('\n'),
       );
       process.exit(0);
@@ -133,16 +112,25 @@ function parseArgs(argv: string[]): {
     }
   }
 
-  return { srcDir, schemaDir, outDir, target, checkOnly, quiet };
-}
+  const mod = (await import(pathToFileURL(entryPath).href)) as {
+    default?: ModularPresetDefinition;
+  };
+  const presetDef = mod.default;
+  if (!presetDef) {
+    throw new Error(`Entry module "${entryPath}" must default-export a ModularPresetDefinition.`);
+  }
 
-function runCli(): void {
-  const args = parseArgs(process.argv.slice(2));
-  const result = compilePreset(args);
+  const result = buildPreset({
+    preset: presetDef,
+    outDir,
+    slug,
+    target,
+    checkOnly,
+  });
 
-  for (const diag of result.diagnostics) {
+  for (const diag of result.assembled.diagnostics) {
     const prefix = diag.level === 'error' ? 'ERROR' : 'WARN';
-    const src = diag.source ? ` (${path.relative(process.cwd(), diag.source)})` : '';
+    const src = diag.source ? ` (${diag.source})` : '';
     const stream = diag.level === 'error' ? console.error : console.warn;
     stream(`[${prefix}][${diag.code}]${src}: ${diag.message}`);
   }
@@ -152,18 +140,22 @@ function runCli(): void {
     return;
   }
 
-  if (!args.quiet) {
-    const { ir, writtenFiles } = result;
-    console.log(
-      `Compiled "${ir.layout.preset.name}" v${ir.layout.preset.version} (${ir.minds.length} minds, ${ir.modules.length} modules, ${ir.resetVariables.length} Block-00 reset vars, ${ir.uiVariables.length} UI controls)`,
+  if (!quiet) {
+    const { preset, context } = result.assembled;
+    const totalUiVars = Object.values(preset.promptVariables).reduce(
+      (sum, bag) => sum + Object.keys(bag).length,
+      0,
     );
-    if (args.checkOnly) {
-      console.log('Validation & KV-cache hygiene check passed (--check mode, no files written).');
-    } else {
-      for (const file of writtenFiles) {
-        const size = fs.statSync(file).size;
-        console.log(`  -> ${path.relative(process.cwd(), file)} (${size} bytes)`);
-      }
+    console.log(
+      `Compiled "${preset.name}" (schemaVersion=${preset.schemaVersion}): ` +
+        `${preset.blocks.length} blocks, ${presetDef.minds.length} minds, ` +
+        `${presetDef.trackers.length} trackers, ${presetDef.addons.length} addons, ` +
+        `${presetDef.extensions.length} extensions, ${context.resetVars.length} Block-00 reset vars, ` +
+        `${totalUiVars} UI variables`,
+    );
+    for (const file of result.writtenFiles) {
+      const size = fs.statSync(file).size;
+      console.log(`  -> ${path.relative(process.cwd(), file)} (${size} bytes)`);
     }
   }
 }
@@ -173,5 +165,5 @@ const isMain =
   path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 
 if (isMain) {
-  runCli();
+  await runCli();
 }

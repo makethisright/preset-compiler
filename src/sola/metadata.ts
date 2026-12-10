@@ -1,4 +1,4 @@
-import type { LumiverseV1Preset } from '../../compiler/sola-types.ts';
+import type { LumiverseV1Preset } from '../../compiler/types.ts';
 
 export const SOLA_METADATA: Omit<LumiverseV1Preset, 'blocks' | 'promptVariables'> = {
   "name": "☀️ 🧡 Sola V5.1 Flame Lumi 🧡 ☀️",

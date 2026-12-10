@@ -1,6 +1,7 @@
 import type {
   AssemblyContext,
   BlueprintSection,
+  Diagnostic,
   HudExemptHook,
   LumiverseRawBlock,
   LumiverseV1Preset,
@@ -9,9 +10,8 @@ import type {
   PluginBlockSpec,
   ReviewModGroup,
   TurnRollHook,
-} from './sola-types.ts';
-import type { Diagnostic } from './types.ts';
-import { DEFAULT_FORBIDDEN_STATIC_MACROS, findDynamicMacros } from './hygiene.ts';
+} from './types.ts';
+import { auditCacheHygiene } from './hygiene.ts';
 
 const BLUEPRINT_SECTIONS: readonly BlueprintSection[] = [
   'core_foundations',
@@ -460,23 +460,7 @@ export function assembleModularPreset(def: ModularPresetDefinition): AssembledPr
   }
 
   // 4. Optional KV-Cache Hygiene audit on pre_history blocks
-  const hygieneMode = def.cacheHygieneMode ?? 'warn';
-  if (hygieneMode !== 'off') {
-    const level: Diagnostic['level'] = hygieneMode === 'strict' ? 'error' : 'warning';
-    for (const b of blocks) {
-      if (b.position === 'pre_history' && b.content) {
-        const hits = findDynamicMacros(b.content, DEFAULT_FORBIDDEN_STATIC_MACROS);
-        if (hits.length > 0) {
-          diagnostics.push({
-            level,
-            code: 'KV_DYNAMIC_MACRO_IN_PRE_HISTORY',
-            source: b.name,
-            message: `pre_history block "${b.name}" contains dynamic macro(s): ${hits.join(', ')}.`,
-          });
-        }
-      }
-    }
-  }
+  diagnostics.push(...auditCacheHygiene(blocks, def.cacheHygieneMode ?? 'warn'));
 
   const preset: LumiverseV1Preset = {
     ...def.metadata,

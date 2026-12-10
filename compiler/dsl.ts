@@ -9,7 +9,7 @@ import type {
   PluginBlockSpec,
   TrackerPluginInput,
   TurnRollHook,
-} from './sola-types.ts';
+} from './types.ts';
 
 export function defineCategory(spec: CategorySpec): CategorySpec {
   return spec;

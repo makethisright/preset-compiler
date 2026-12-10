@@ -2617,9 +2617,9 @@
     }
   ],
   "_meta": {
-    "generatedBy": "preset-compiler (modular-sola)",
+    "generatedBy": "preset-compiler",
     "presetSlug": "sola-v5.1-flame-lumi",
-    "presetVersion": "5.1",
+    "presetVersion": "1.0.0",
     "cacheHygiene": "warn",
     "resetVariablesCount": 228
   }

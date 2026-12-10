@@ -13,7 +13,7 @@ import type {
   LumiverseVariableDef,
   ModuleHookSpec,
   ReviewModGroup,
-} from '../compiler/sola-types.ts';
+} from '../compiler/types.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const REF_PATH = path.join(ROOT, 'reference', 'sola-v5.1-flame-lumi.json');
@@ -427,7 +427,7 @@ const block00ResetVars = [
 
 writeTs(
   'metadata.ts',
-  `import type { LumiverseV1Preset } from '../../compiler/sola-types.ts';
+  `import type { LumiverseV1Preset } from '../../compiler/types.ts';
 
 export const SOLA_METADATA: Omit<LumiverseV1Preset, 'blocks' | 'promptVariables'> = ${JSON.stringify(
     metaRest,
@@ -853,7 +853,7 @@ const categorySpecs = categoryBlocks.map((b, idx) => {
 
 writeTs(
   'categories.ts',
-  `import type { CategorySpec } from '../../compiler/sola-types.ts';
+  `import type { CategorySpec } from '../../compiler/types.ts';
 
 export const SOLA_CATEGORIES: CategorySpec[] = ${JSON.stringify(categorySpecs, null, 2)};
 `,
@@ -1191,6 +1191,7 @@ import { defaultTrackers } from './trackers/index.ts';
  * - Tear out or add an Easel addon / HUD extra / Extension / Mind: edit the matching array below.
  */
 export const solaV51Preset = definePreset({
+  slug: 'sola-v5.1-flame-lumi',
   metadata: SOLA_METADATA,
   defaultMind: 'riot_sola',
   coreResetVars: SOLA_CORE_RESET_VARS,
