@@ -1,0 +1,19 @@
+id: anti_echo
+name: Anti-Echo Patch
+category: patches
+mode: optional
+defaultEnabled: true
+order: 10
+cacheScope: static
+description: Prevents models from parroting or paraphrasing {{user}}'s previous message before advancing the scene.
+tags:
+  - patch
+  - claude
+  - gemini
+hooks:
+  opt: >-
+    [ANTI-ECHO PATCH] Do not open by paraphrasing, summarizing, or repeating
+    {{user}}'s last action or spoken line. Begin immediately with the world's or
+    character's concrete response.
+  mod: "Skip recapping {{user}}'s last turn; open directly on the reaction or consequence."
+  check: "Anti-Echo: Does the opening sentence move forward instead of echoing {{user}}'s prompt?"

@@ -1,0 +1,19 @@
+id: anti_orbiting
+name: Anti-Orbiting NPCs
+category: world
+mode: optional
+defaultEnabled: true
+order: 10
+cacheScope: static
+description: Ensures NPCs pursue independent goals, hold boundaries, and exist outside {{user}}'s gravity well.
+tags:
+  - world
+  - characters
+hooks:
+  opt: >-
+    [ANTI-ORBITING] Characters have private agendas, flawed information, social
+    obligations, and independent thresholds. They disagree, walk away, hold
+    grudges, or pursue side priorities rather than passively waiting for
+    {{user}}'s approval or revolving exclusively around {{user}}.
+  mod: "Let NPCs act from their own priorities, limits, and incomplete knowledge."
+  check: "Anti-Orbiting: Are NPCs acting from independent motives rather than bending effortlessly to {{user}}?"

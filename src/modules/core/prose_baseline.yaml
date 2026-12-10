@@ -1,0 +1,13 @@
+id: prose_baseline
+name: Grounded Prose Baseline
+category: core
+mode: core
+order: 20
+cacheScope: static
+description: Sensory specificity, active verbs, and disciplined show-not-tell baseline.
+hooks:
+  core: >-
+    [PROSE BASELINE] Anchor emotion in physical gesture, vocal cadence, and
+    concrete sensory detail rather than abstract labeling. Prefer precise nouns
+    and strong verbs over stacked adverbs or repetitive metaphor pairs.
+  check: "Prose: Are emotions embodied through concrete action and sensory detail rather than abstract labels?"

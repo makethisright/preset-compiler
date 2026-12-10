@@ -1,0 +1,14 @@
+id: agency
+name: User Agency Guard
+category: core
+mode: core
+order: 40
+cacheScope: static
+description: Strictly forbids writing dialogue, internal thoughts, or decisive actions for {{user}}.
+hooks:
+  core: >-
+    [USER AGENCY] Never dictate {{user}}'s dialogue, internal monologue,
+    feelings, or decisive physical actions. Leave clear dramatic hooks and
+    breathing room for {{user}} to react on their own terms.
+  mod: "Stop before deciding {{user}}'s reaction, speech, or inner thoughts."
+  check: "Agency: Did I leave {{user}}'s voice, thoughts, and next choice completely untouched?"

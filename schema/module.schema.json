@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://preset-compiler.local/schema/module.schema.json",
+  "title": "Prompt Module Definition",
+  "description": "Schema for a core or optional prompt module implementing the opt -> mod -> check triple-hook pattern.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "category", "mode", "description", "hooks"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Unique module identifier used to derive opt_<id>, mod_<id>, check_<id>, and sw_<id>."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name for UI toggles and prompt labels."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["core", "prose", "world", "patches"],
+      "description": "Logical module group corresponding to src/modules/<category>/."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["core", "optional"],
+      "description": "Core modules are always enabled; optional modules are gated behind a zero-token conditional switch."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short explanation of what this module controls."
+    },
+    "switchVar": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Optional override for the Lumiverse switch variable name (defaults to sw_<id>)."
+    },
+    "defaultEnabled": {
+      "type": "boolean",
+      "description": "Default switch state (true -> 1, false -> 0). Defaults to true for core, false for optional."
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 100,
+      "description": "Deterministic ordering weight within its category."
+    },
+    "cacheScope": {
+      "type": "string",
+      "enum": ["static", "dynamic"],
+      "default": "static",
+      "description": "Declares whether this module contains turn-varying/randomized macros. Dynamic modules may not populate static pre_history opt/core hooks."
+    },
+    "hooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "core": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Always-on static rule injected into pre_history (stored in core_<id>)."
+        },
+        "opt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Primary system rule injected into pre_history (stored in opt_<id>)."
+        },
+        "mod": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short behavioral modifier injected near post_history / depth nudges (stored in mod_<id>)."
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Terse self-audit line injected into the pre-reply review/audit sheet (stored in check_<id>)."
+        }
+      }
+    },
+    "extraVars": {
+      "type": "object",
+      "description": "Additional runtime variables populated when this module is active; automatically added to Block 00 reset.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lumiverse": { "type": "boolean", "default": true },
+        "sillytavern": { "type": "boolean", "default": true }
+      }
+    }
+  }
+}

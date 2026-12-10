@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://preset-compiler.local/schema/mind.schema.json",
+  "title": "Mind Persona Bundle",
+  "description": "Schema for a narrator/co-author Mind bundle switched via pick_mind.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "description", "bundle"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Stable option value used in pick_mind conditionals."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable label shown in the Lumiverse UI dropdown and SillyTavern prompt title."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short summary of this Mind's voice and narrative posture."
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 100,
+      "description": "Sort weight for dropdown options and emitted blocks."
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "If false, this Mind is omitted from compiled artifacts."
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heart",
+        "personality",
+        "ooc",
+        "endearment",
+        "signoff",
+        "quips",
+        "think",
+        "law"
+      ],
+      "properties": {
+        "heart": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Core emotional ethos and co-authoring bond."
+        },
+        "personality": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Narrator temperament, prose sensibilities, and tone."
+        },
+        "ooc": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Out-of-character communication style and cadence."
+        },
+        "endearment": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Terms of address or warmth markers used in OOC banter."
+        },
+        "signoff": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional OOC closing signature or flourish."
+        },
+        "quips": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short diegetic or OOC micro-remarks and flavor guidance."
+        },
+        "think": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Few-shot chain-of-thought cadence examples for pre-reply reasoning."
+        },
+        "law": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Diegetic boundary framing and narrative contract."
+        }
+      }
+    },
+    "extraVars": {
+      "type": "object",
+      "description": "Optional extra mind-scoped variables automatically registered in Block 00 reset.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}
