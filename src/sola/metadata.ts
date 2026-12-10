@@ -1,6 +1,6 @@
-import type { LumiverseV1Preset } from '../../compiler/types.ts';
+import type { PresetMetadata } from '../../compiler/engine.ts';
 
-export const SOLA_METADATA: Omit<LumiverseV1Preset, 'blocks' | 'promptVariables'> = {
+export const SOLA_METADATA: PresetMetadata = {
   "name": "☀️ 🧡 Sola V5.1 Flame Lumi 🧡 ☀️",
   "description": "",
   "coverUrl": "https://raw.githubusercontent.com/Pyrxpia/sola-hub/refs/heads/main/assets/Sola%2C%20The%20Gilded%20Heir.png",
@@ -9,7 +9,6 @@ export const SOLA_METADATA: Omit<LumiverseV1Preset, 'blocks' | 'promptVariables'
     "_lumiverse_install_source": "local"
   },
   "passthroughMetadata": {},
-  "schemaVersion": 1,
   "createdAt": 1796141330,
   "updatedAt": 1796142184,
   "cacheRevision": 24,
@@ -71,13 +70,7 @@ export const SOLA_METADATA: Omit<LumiverseV1Preset, 'blocks' | 'promptVariables'
   "lastProfileKey": null
 };
 
-/**
- * Baseline Sola V5.1 reset variable ordering for Block 00.
- * Any additional variables declared by custom/new modules, trackers, or addons
- * are automatically appended to Block 00; variables belonging exclusively to
- * removed trackers/addons/extensions are automatically pruned!
- */
-export const SOLA_CORE_RESET_VARS: string[] = [
+export const SOLA_RESET_VAR_ORDER: readonly string[] = [
   "sola_core_OOC",
   "sola_core",
   "sola_core_ground",

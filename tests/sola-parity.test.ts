@@ -3,17 +3,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { assembleModularPreset } from '../compiler/assemble.ts';
+import { compilePreset } from '../compiler/engine.ts';
 import { simulateLumiverseV1Turn, type RuntimeContext } from '../compiler/simulator.ts';
-import type { LumiverseV1Preset } from '../compiler/types.ts';
 import { emitSillyTavern } from '../compiler/targets/sillytavern.ts';
-import { solaV51Preset } from '../src/sola/preset.ts';
+import type { LumiverseV1Preset } from '../compiler/types.ts';
+import { createSolaPreset, solaV51Preset } from '../src/sola/preset.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REF_PATH = path.join(ROOT, 'reference', 'sola-v5.1-flame-lumi.json');
 
 const referencePreset = JSON.parse(fs.readFileSync(REF_PATH, 'utf8')) as LumiverseV1Preset;
-const compiled = assembleModularPreset(solaV51Preset);
+const compiled = compilePreset(solaV51Preset);
 const compiledPreset = compiled.preset;
 
 const BASE_BUILTINS: Record<string, string> = {
@@ -44,25 +44,14 @@ function makeCtx(): RuntimeContext {
 function assertSemanticParity(
   label: string,
   overrides: Record<string, string | number>,
+  candidate: LumiverseV1Preset = compiledPreset,
 ): void {
   const refOut = simulateLumiverseV1Turn(referencePreset, overrides, makeCtx());
-  const compOut = simulateLumiverseV1Turn(compiledPreset, overrides, makeCtx());
+  const compOut = simulateLumiverseV1Turn(candidate, overrides, makeCtx());
 
-  assert.equal(
-    compOut.messages.length,
-    refOut.messages.length,
-    `[${label}] rendered block count mismatch`,
-  );
-  assert.equal(
-    compOut.preHistoryPrefix,
-    refOut.preHistoryPrefix,
-    `[${label}] pre_history prefix mismatch vs reference Sola V5.1`,
-  );
-  assert.equal(
-    compOut.postHistoryTail,
-    refOut.postHistoryTail,
-    `[${label}] post/in_history tail mismatch vs reference Sola V5.1`,
-  );
+  assert.equal(compOut.messages.length, refOut.messages.length, `[${label}] block count mismatch`);
+  assert.equal(compOut.preHistoryPrefix, refOut.preHistoryPrefix, `[${label}] pre_history mismatch`);
+  assert.equal(compOut.postHistoryTail, refOut.postHistoryTail, `[${label}] post/in_history mismatch`);
 }
 
 describe('Sola V5.1 Flame Lumi — Exact Structural & Semantic Parity', () => {
@@ -71,7 +60,6 @@ describe('Sola V5.1 Flame Lumi — Exact Structural & Semantic Parity', () => {
     assert.equal(compiledPreset.name, referencePreset.name);
     assert.equal(compiledPreset.blocks.length, referencePreset.blocks.length);
 
-    // Every block ID, name, role, position, depth, marker, and group matches 1:1
     for (let i = 0; i < referencePreset.blocks.length; i++) {
       const refB = referencePreset.blocks[i]!;
       const compB = compiledPreset.blocks[i]!;
@@ -82,25 +70,14 @@ describe('Sola V5.1 Flame Lumi — Exact Structural & Semantic Parity', () => {
       assert.equal(compB.depth, refB.depth, `Block [${i}] depth mismatch`);
       assert.equal(compB.marker, refB.marker, `Block [${i}] marker mismatch`);
       assert.equal(compB.group, refB.group, `Block [${i}] group mismatch`);
-      assert.deepEqual(
-        compB.variables ?? [],
-        refB.variables ?? [],
-        `Block [${i}] (${refB.name}) variables[] mismatch`,
-      );
+      assert.deepEqual(compB.variables ?? [], refB.variables ?? [], `Block [${i}] variables mismatch`);
     }
 
-    // Every block's effective UI variable default matches 1:1 (compiled promptVariables is complete even where ref omitted a default)
     for (const refB of referencePreset.blocks) {
       for (const v of refB.variables ?? []) {
-        const refEffective =
-          referencePreset.promptVariables?.[refB.id]?.[v.name] ?? v.defaultValue;
-        const compEffective =
-          compiledPreset.promptVariables?.[refB.id]?.[v.name] ?? v.defaultValue;
-        assert.equal(
-          compEffective,
-          refEffective,
-          `Effective default mismatch for ${refB.name} -> ${v.name}`,
-        );
+        const refEffective = referencePreset.promptVariables?.[refB.id]?.[v.name] ?? v.defaultValue;
+        const compEffective = compiledPreset.promptVariables?.[refB.id]?.[v.name] ?? v.defaultValue;
+        assert.equal(compEffective, refEffective, `Effective default mismatch for ${refB.name} -> ${v.name}`);
       }
     }
   });
@@ -179,13 +156,28 @@ describe('Sola V5.1 Flame Lumi — Exact Structural & Semantic Parity', () => {
     });
   });
 
-  it('emits a valid SillyTavern preset from the exact same modular Sola registry', () => {
+  it('safe minification strips comments & redundant whitespace while preserving semantic output', () => {
+    const minified = compilePreset(createSolaPreset({ minify: 'safe' }));
+    assert.ok(minified.stats.minifiedChars < minified.stats.rawChars);
+    // Comments removed from compiled artifact
+    assert.ok(!minified.preset.blocks[0]!.content.includes('{{//'));
+    // Runtime output remains semantically equivalent (only trailing/redundant blank-line trimming)
+    const refOut = simulateLumiverseV1Turn(referencePreset, {}, makeCtx());
+    const minOut = simulateLumiverseV1Turn(minified.preset, {}, makeCtx());
+    assert.equal(minOut.messages.length, refOut.messages.length);
+    assert.equal(
+      minOut.preHistoryPrefix.replace(/\n{2,}/g, '\n\n').trim(),
+      refOut.preHistoryPrefix.replace(/\n{2,}/g, '\n\n').trim(),
+    );
+  });
+
+  it('emits a valid SillyTavern preset from the exact same plugin graph', () => {
     const st = emitSillyTavern(compiled, solaV51Preset);
     assert.equal(st.name, referencePreset.name);
     assert.equal(st.prompt_order[0]?.character_id, 100001);
     assert.equal(st.prompts.length, st.prompt_order[0]?.order.length);
     const ids = new Set(st.prompts.map((p) => p.identifier));
     assert.ok(ids.has('chatHistory'));
-    assert.ok(ids.has('01a0e4d9-d86c-7000-895f-e7f0182f7eb6')); // Block 00
+    assert.ok(ids.has('01a0e4d9-d86c-7000-895f-e7f0182f7eb6'));
   });
 });

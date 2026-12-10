@@ -1,136 +1,115 @@
 # preset-compiler
 
-A zero-dependency, code-driven, modular prompt preset compiler with declarative hooks, KV-cache hygiene auditing, a balanced-brace macro runtime simulator, and multi-target JSON emitters.
+A zero-dependency, code-driven prompt preset compiler built around **one universal primitive** (`Plugin` + typed `Slot<T>`), readable multi-line templates, colocated definitions, compiler-generated deterministic UUIDv5s, content minification, KV-cache hygiene auditing, and multi-target JSON emitters.
 
-The included proof-of-concept preset in `src/sola/` modularizes **Sola V5.1 Flame Lumi** into composable TypeScript plugins and is verified for **byte-for-byte semantic parity** against the upstream preset JSON.
+## Design Principles
 
-## Why Modular Code + Hooks?
+1. **One Primitive (`definePlugin` + `createSlot<T>`)**: The compiler has **zero** domain-specific concepts. Minds, trackers, craft rules, review sheets, kill-switches, and dice rolls are all composed entirely in userland preset code on top of `Plugin` and typed `Slot<T>` channels.
+2. **Readable Source, Minified Output**: Write naturally indented multi-line prose with `md\`...\`` and macro helpers (`when`, `setVar`, `getVar`, `uiVar`, `clearVars`, `roll`), then compile with `--minify safe` or `--minify aggressive` to strip comments and redundant whitespace.
+3. **Colocated & Deduplicated**: Categories, UI variables, blocks, and slot contributions live together in one place. Block `00` state reset lists (`rt.resetVars()`) and root `promptVariables` are derived automatically.
+4. **Stable Deterministic UUIDs**: Every category, block, variable, and select option receives an RFC 4122 UUIDv5 derived from its logical path + preset slug—stable across reorders and edits, with zero hardcoded UUIDs in plugin files (plus an optional `legacyIds` map when migrating an existing preset in-place).
 
-In raw preset JSON, adding or removing a single tracker or addon requires manually hunting down **6–8 separate blocks** (Block `00` state reset, Category UI `variables[]`, `promptVariables`, kill-switches, tracker assembly, audit sheets, review sheets, and per-turn dice rolls).
+## Quick Example (`src/minimal/preset.ts`)
 
-Here, every Mind, Craft Module, Tracker, Easel Addon, and Extension is a **self-contained TypeScript plugin** whose declarative hooks automatically wire (or prune) every integration point:
+```ts
+import { createSlot, definePlugin, definePreset } from '../../compiler/engine.ts';
+import { clearVars, getVar, md, setVar, trim, uiVar, when } from '../../compiler/macros.ts';
 
-| Hook | Automatically Wires Into |
-| :--- | :--- |
-| `resetVars` | Block `00` state reset (`{{setvar::<var>::}}`), while protecting UI variables |
-| `switchVar` / `categoryVariables` | Parent category `variables[]` + root `promptVariables` |
-| `secretDrawer` | Tracker container assembly (`sola_trackers_any` + `<sola_trackers>`) |
-| `zeroTrackersVars` / `zeroHtmlVars` | Kill-switch wipe lists (`Zero Trackers`, `Zero HTML`) |
-| `hudExempt` | HUD-exemption conditional tree (`sola_box`) |
-| `easelChecks` / `easelSectionVar` / `easelFieldVar` | Director Notes audit sheet & output card |
-| `reviewMods` | Story Review & Lightning Review modifier groups |
-| `blueprint` | Static prefix Blueprint sections (`core`, `prose`, `voice`, `world`, `intimacy`, `presentation`, `model`) |
-| `turnRoll` | Per-turn dice roll block (auto-omitted if no dice plugins remain) |
+const rulesSlot = createSlot<string>('minimal:rules');
+
+const agencyRule = definePlugin('rule:agency', (ctx) => {
+  const g = ctx.getGroup('craft');
+  g.variable({ name: 'on_agency', label: 'User Agency', type: 'switch', defaultValue: 1 });
+  ctx.emit(rulesSlot, 'opt_agency');
+  g.block({
+    key: 'agency',
+    name: 'User Agency',
+    content: when(uiVar('on_agency'), setVar('opt_agency', 'Never act or speak for {{user}}.\n')) + trim,
+  });
+});
+
+export default definePreset({
+  slug: 'minimal-story',
+  metadata: { name: 'Minimal Story Engine' },
+  cacheHygieneMode: 'strict',
+  minify: 'safe',
+  plugins: [
+    definePlugin('core', (ctx) => {
+      ctx.group({ key: 'core', name: 'Core', content: (rt) => clearVars(rt.resetVars()) });
+    }),
+    definePlugin('craft', (ctx) => {
+      ctx.group({ key: 'craft', name: 'Craft Rules' }).use(agencyRule);
+    }),
+    definePlugin('assembly', (ctx) => {
+      ctx.group({ key: 'assembly', name: 'Assembly' }).block({
+        key: 'system_prefix',
+        name: 'System Prefix',
+        content: (rt) => md`
+          <rules>
+          ${rt.read(rulesSlot).map((v) => getVar(v)).join('')}</rules>
+        `,
+      });
+    }),
+  ],
+});
+```
 
 ## Repository Layout
 
 ```text
-├── compiler/                            # Preset-agnostic compiler engine (0 runtime deps)
-│   ├── types.ts                         # Preset schema, target & hook DSL types
-│   ├── dsl.ts                           # definePreset, defineCategory, defineMind, defineModule, defineTracker, defineEaselAddon, defineExtension
-│   ├── assemble.ts                      # Hook-driven preset assembler & Block 00 generator
-│   ├── hygiene.ts                       # KV-cache hygiene linter (flags dynamic macros in pre_history)
-│   ├── simulator.ts                     # Balanced-brace macro runtime simulator
+├── compiler/                      # Pure, preset-agnostic compiler (0 runtime deps)
+│   ├── engine.ts                  # The ONE primitive: createSlot, definePlugin, definePreset, compilePreset
+│   ├── uuid.ts                    # Deterministic RFC 4122 UUIDv5 generator
+│   ├── macros.ts                  # Readable template & macro DSL (md`...`, when, setVar, getVar, uiVar, clearVars)
+│   ├── minify.ts                  # Content minifier ('off' | 'safe' | 'aggressive') & token estimator
+│   ├── hygiene.ts                 # KV-cache hygiene auditor
+│   ├── simulator.ts               # Balanced-brace macro runtime simulator
+│   ├── types.ts                   # Output wire-format DTOs
 │   ├── targets/
-│   │   ├── lumiverse.ts                 # Lumiverse schemaVersion: 1 emitter
-│   │   └── sillytavern.ts               # Flat SillyTavern prompts[] + prompt_order[] emitter
-│   └── build.ts                         # CLI (`--entry`, `--slug`, `--target`, `--check`) & buildPreset() API
+│   │   ├── lumiverse.ts           # Lumiverse schemaVersion: 1 emitter
+│   │   └── sillytavern.ts         # SillyTavern prompts[] + prompt_order[] emitter
+│   └── build.ts                   # CLI (--entry, --target, --minify, --stats, --check)
 ├── src/
-│   └── sola/                            # Sola V5.1 proof-of-concept preset
-│       ├── preset.ts                    # Master composition file (add/remove/reorder plugins here)
-│       ├── metadata.ts                  # Preset metadata & sampler settings
-│       ├── categories.ts                # 18 category declarations
-│       ├── minds/                       # 9 modular Mind plugins
-│       ├── trackers/                    # 15 modular Tracker plugins via defineTracker()
-│       ├── addons/                      # 9 modular HUD, Easel & Extra plugins
-│       ├── extensions/                  # 5 modular Extension plugins
-│       └── modules/                     # Core, POV, Prose, World, Voice, Authors, Beautification, Intimacy, Explicit, Length, Assembly, Jailbreaks, Reviews
+│   ├── minimal/                   # Lean (~113-token), strict KV-cache-safe example preset
+│   │   └── preset.ts
+│   └── sola/                      # Sola V5.1 PoC rebuilt on the single primitive (100% parity)
+│       ├── dsl.ts                 # All Sola-specific helpers & slots live in userland here
+│       ├── preset.ts              # Composable createSolaPreset() entry point
+│       ├── sections/              # 18 colocated category + variable + block sections
+│       ├── minds/                 # 9 UUID-free Mind plugins
+│       ├── trackers/              # 15 UUID-free Tracker plugins
+│       ├── addons/                # 9 UUID-free HUD/Easel/Extra plugins
+│       ├── extensions/            # 5 UUID-free Extension plugins
+│       └── legacy-ids.json        # Optional upstream UUID map for drop-in upgrade parity
 ├── reference/
-│   └── sola-v5.1-flame-lumi.json        # Upstream reference JSON used by parity tests
-├── scripts/
-│   └── extract-sola.ts                  # Extractor that decomposed reference JSON into src/sola/
+│   └── sola-v5.1-flame-lumi.json  # Upstream reference JSON used by parity tests
 ├── tests/
-│   ├── sola-parity.test.ts              # 1:1 topology + byte-for-byte semantic parity tests
-│   └── modularity.test.ts               # Tear-out, custom plugin injection & KV-cache hygiene tests
+│   ├── sola-parity.test.ts        # 1:1 topology, minifier & byte-for-byte semantic parity tests
+│   └── modularity.test.ts         # Tear-out, plug-in, UUIDv5 stability, minimal preset & hygiene tests
 └── dist/
-    ├── sola-v5.1-flame-lumi.lumiverse.json
-    └── sola-v5.1-flame-lumi.sillytavern.json
 ```
 
-## Quick Start
+## Usage
 
 Requires **Node.js 24+** (native TypeScript execution, zero runtime dependencies).
 
 ```bash
 npm install
 
-# Compile default entry (src/sola/preset.ts) -> dist/
-npm run build
+# Compile default entry (src/sola/preset.ts) with token stats
+node compiler/build.ts --stats
 
-# Compile any custom preset entry module
-node compiler/build.ts --entry ./path/to/my-preset.ts --slug my-preset --target all
+# Compile the lean minimal preset with safe minification & token stats
+node compiler/build.ts --entry src/minimal/preset.ts --minify safe --stats
 
-# Single target builds
-npm run build:lumiverse
-npm run build:sillytavern
+# Minify compiled output (strips {{// comments}} & redundant whitespace)
+node compiler/build.ts --minify safe
+node compiler/build.ts --minify aggressive
 
 # Validate & audit without emitting files
 npm run validate
 
-# Type-check and run test suite
+# Type-check and run full test suite
 npm run typecheck
 npm test
 ```
-
-## Tearing Out or Adding Trackers & Addons
-
-### Tear out a tracker, addon, or extension
-Edit `src/sola/preset.ts` (or compose your own entry file) and filter `trackers`, `addons`, or `extensions`:
-
-```ts
-export const myPreset = definePreset({
-  ...solaV51Preset,
-  slug: 'my-minimal-preset',
-  trackers: defaultTrackers.filter((t) => t.key !== 'd20_roleplay_system' && t.key !== 'time_tracker'),
-  extensions: defaultExtensions.filter((e) => e.key !== 'now_playing'),
-});
-```
-
-Running `npm run build` automatically strips its block, UI switch, `promptVariables` entry, Block `00` reset vars, tracker container slot, kill-switch wipe, audit check, review mod, and turn-roll entry.
-
-### Plug in a custom tracker
-Write a module using `defineTracker(...)` and append it to `trackers`:
-
-```ts
-import { defineTracker } from '../../../compiler/dsl.ts';
-
-export const factionReputationTracker = defineTracker({
-  key: 'faction_reputation',
-  id: '99990000-0000-7000-8000-000000000001',
-  name: 'Faction Reputation 🏛️',
-  switchVar: {
-    id: '99990000-0000-7000-8000-000000000002',
-    name: 'on_faction_reputation',
-    label: 'Faction Reputation 🏛️',
-    defaultValue: 0,
-    description: 'Tracks standing and rumor shifts with major factions.',
-  },
-  optVar: 'sola_opt_reputation',
-  modVar: 'mod_reputation',
-  checkVar: 'check_reputation',
-  turnRoll: {
-    guard: '{{getvar::sola_opt_reputation}}',
-    label: 'Faction Rumor Roll',
-    dice: '1d20',
-  },
-  content: `{{if::{{var::on_faction_reputation}}}}{{trim}}
-{{setvar::mod_reputation::* reputation: reflect faction standing shifts.}}{{trim}}
-{{setvar::check_reputation::* reputation: did standing move only on witnessed acts?}}{{trim}}
-{{setvar::sola_opt_reputation::
-## faction reputation tracker
-I append {{getvar::tracker_location}}:
-<reputation>Guild: [Standing | Rumor]</reputation>}}{{trim}}{{/if}}`,
-});
-```
-
-All hook points wire themselves automatically across both output targets.

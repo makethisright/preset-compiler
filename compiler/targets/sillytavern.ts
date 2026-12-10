@@ -1,8 +1,7 @@
-import type { AssembledPreset } from '../assemble.ts';
+import type { CompiledPreset, PresetDefinition } from '../engine.ts';
 import type {
   LumiverseRawBlock,
   LumiverseV1Preset,
-  ModularPresetDefinition,
   SillyTavernPreset,
   SillyTavernPrompt,
   SillyTavernPromptOrderEntry,
@@ -14,10 +13,6 @@ const ST_MARKER_MAP: Record<string, string> = {
   world_info_before: 'worldInfoBefore',
 };
 
-/**
- * Strips an outer {{if::{{var::...}}}} ... {{/if}} guard from single-toggle blocks
- * when emitting for SillyTavern (where prompt_order[].enabled natively toggles each block).
- */
 function stripOuterConditionalGuard(
   content: string,
   allUiDefaults: Map<string, string | number>,
@@ -70,15 +65,11 @@ function stripOuterConditionalGuard(
   return { content: `${inner}{{trim}}`, inferredEnabled };
 }
 
-/**
- * Emits a SillyTavern Chat Completion preset JSON (`prompts[]` + `prompt_order[]`)
- * from an assembled modular preset.
- */
 export function emitSillyTavern(
-  assembled: AssembledPreset,
-  def: ModularPresetDefinition,
+  compiled: CompiledPreset,
+  def: PresetDefinition,
 ): SillyTavernPreset {
-  const preset: LumiverseV1Preset = assembled.preset;
+  const preset: LumiverseV1Preset = compiled.preset;
   const st = def.sillytavern ?? {};
 
   const uiDefaults = new Map<string, string | number>();
@@ -154,10 +145,10 @@ export function emitSillyTavern(
     ],
     _meta: {
       generatedBy: 'preset-compiler',
-      presetSlug: def.slug ?? 'preset',
+      presetSlug: def.slug,
       presetVersion: preset.presetVersion ?? '1.0.0',
       cacheHygiene: def.cacheHygieneMode ?? 'warn',
-      resetVariablesCount: assembled.context.resetVars.length,
+      resetVariablesCount: compiled.resetVars.length,
     },
   };
 }

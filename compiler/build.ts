@@ -1,28 +1,27 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assembleModularPreset, type AssembledPreset } from './assemble.ts';
+import { compilePreset, type CompiledPreset, type PresetDefinition } from './engine.ts';
+import { estimateTokens, type MinifyMode } from './minify.ts';
+import { simulateLumiverseV1Turn } from './simulator.ts';
 import { emitLumiverse } from './targets/lumiverse.ts';
 import { emitSillyTavern } from './targets/sillytavern.ts';
-import type {
-  LumiverseV1Preset,
-  ModularPresetDefinition,
-  SillyTavernPreset,
-} from './types.ts';
+import type { LumiverseV1Preset, SillyTavernPreset } from './types.ts';
 
 export type BuildTarget = 'all' | 'lumiverse' | 'sillytavern';
 
 export interface BuildOptions {
-  preset: ModularPresetDefinition;
+  preset: PresetDefinition;
   outDir: string;
   slug?: string;
   target?: BuildTarget;
+  minify?: MinifyMode;
   checkOnly?: boolean;
 }
 
 export interface BuildResult {
   ok: boolean;
-  assembled: AssembledPreset;
+  compiled: CompiledPreset;
   lumiverse?: LumiverseV1Preset;
   sillytavern?: SillyTavernPreset;
   writtenFiles: string[];
@@ -30,19 +29,21 @@ export interface BuildResult {
 
 export function buildPreset(options: BuildOptions): BuildResult {
   const target = options.target ?? 'all';
-  const slug = options.slug ?? options.preset.slug ?? 'preset';
-  const assembled = assembleModularPreset(options.preset);
-  const errors = assembled.diagnostics.filter((d) => d.level === 'error');
+  const slug = options.slug ?? options.preset.slug;
+  const compiled = compilePreset(options.preset, {
+    ...(options.minify ? { minify: options.minify } : {}),
+  });
+  const errors = compiled.diagnostics.filter((d) => d.level === 'error');
 
   if (errors.length > 0) {
-    return { ok: false, assembled, writtenFiles: [] };
+    return { ok: false, compiled, writtenFiles: [] };
   }
 
   const lumiverse =
-    target === 'all' || target === 'lumiverse' ? emitLumiverse(assembled) : undefined;
+    target === 'all' || target === 'lumiverse' ? emitLumiverse(compiled) : undefined;
   const sillytavern =
     target === 'all' || target === 'sillytavern'
-      ? emitSillyTavern(assembled, options.preset)
+      ? emitSillyTavern(compiled, options.preset)
       : undefined;
 
   const writtenFiles: string[] = [];
@@ -60,7 +61,7 @@ export function buildPreset(options: BuildOptions): BuildResult {
     }
   }
 
-  return { ok: true, assembled, lumiverse, sillytavern, writtenFiles };
+  return { ok: true, compiled, lumiverse, sillytavern, writtenFiles };
 }
 
 async function runCli(): Promise<void> {
@@ -71,7 +72,9 @@ async function runCli(): Promise<void> {
   let outDir = path.join(rootDir, 'dist');
   let slug: string | undefined;
   let target: BuildTarget = 'all';
+  let minify: MinifyMode | undefined;
   let checkOnly = false;
+  let showStats = false;
   let quiet = false;
 
   for (let i = 0; i < argv.length; i++) {
@@ -88,8 +91,17 @@ async function runCli(): Promise<void> {
         throw new Error(`Invalid --target "${t}" (expected all | lumiverse | sillytavern)`);
       }
       target = t;
+    } else if (arg === '--minify') {
+      const next = argv[i + 1];
+      if (next === 'off' || next === 'safe' || next === 'aggressive') {
+        minify = argv[++i]! as MinifyMode;
+      } else {
+        minify = 'safe';
+      }
     } else if (arg === '--check') {
       checkOnly = true;
+    } else if (arg === '--stats') {
+      showStats = true;
     } else if (arg === '--quiet') {
       quiet = true;
     } else if (arg === '--help' || arg === '-h') {
@@ -98,12 +110,14 @@ async function runCli(): Promise<void> {
           'Usage: node compiler/build.ts [options]',
           '',
           'Options:',
-          '  --entry <path>    Preset entry module (default: ./src/sola/preset.ts)',
-          '  --out <dir>       Output directory (default: ./dist)',
-          '  --slug <name>     Output filename slug (defaults to preset.slug)',
-          '  --target <name>   Target: all | lumiverse | sillytavern (default: all)',
-          '  --check           Validate & audit without emitting files',
-          '  --quiet           Suppress summary output',
+          '  --entry <path>          Preset entry module (default: ./src/sola/preset.ts)',
+          '  --out <dir>             Output directory (default: ./dist)',
+          '  --slug <name>           Output filename slug (defaults to preset.slug)',
+          '  --target <name>         Target: all | lumiverse | sillytavern (default: all)',
+          '  --minify [safe|aggressive|off]  Minify compiled block content',
+          '  --stats                 Simulate default turn and print per-block token breakdown',
+          '  --check                 Validate & audit without emitting files',
+          '  --quiet                 Suppress summary output',
         ].join('\n'),
       );
       process.exit(0);
@@ -113,11 +127,11 @@ async function runCli(): Promise<void> {
   }
 
   const mod = (await import(pathToFileURL(entryPath).href)) as {
-    default?: ModularPresetDefinition;
+    default?: PresetDefinition;
   };
   const presetDef = mod.default;
   if (!presetDef) {
-    throw new Error(`Entry module "${entryPath}" must default-export a ModularPresetDefinition.`);
+    throw new Error(`Entry module "${entryPath}" must default-export a PresetDefinition.`);
   }
 
   const result = buildPreset({
@@ -125,10 +139,11 @@ async function runCli(): Promise<void> {
     outDir,
     slug,
     target,
+    minify,
     checkOnly,
   });
 
-  for (const diag of result.assembled.diagnostics) {
+  for (const diag of result.compiled.diagnostics) {
     const prefix = diag.level === 'error' ? 'ERROR' : 'WARN';
     const src = diag.source ? ` (${diag.source})` : '';
     const stream = diag.level === 'error' ? console.error : console.warn;
@@ -141,21 +156,41 @@ async function runCli(): Promise<void> {
   }
 
   if (!quiet) {
-    const { preset, context } = result.assembled;
-    const totalUiVars = Object.values(preset.promptVariables).reduce(
-      (sum, bag) => sum + Object.keys(bag).length,
-      0,
-    );
+    const { preset, stats } = result.compiled;
+    const saved =
+      stats.rawChars > stats.minifiedChars
+        ? `, minified ${stats.rawChars.toLocaleString()} -> ${stats.minifiedChars.toLocaleString()} chars (-${Math.round(((stats.rawChars - stats.minifiedChars) / stats.rawChars) * 100)}%)`
+        : '';
     console.log(
-      `Compiled "${preset.name}" (schemaVersion=${preset.schemaVersion}): ` +
-        `${preset.blocks.length} blocks, ${presetDef.minds.length} minds, ` +
-        `${presetDef.trackers.length} trackers, ${presetDef.addons.length} addons, ` +
-        `${presetDef.extensions.length} extensions, ${context.resetVars.length} Block-00 reset vars, ` +
-        `${totalUiVars} UI variables`,
+      `Compiled "${preset.name}" (${stats.blocksCount} blocks, ${stats.uiVariablesCount} UI vars, ${stats.resetVariablesCount} reset vars${saved})`,
     );
     for (const file of result.writtenFiles) {
       const size = fs.statSync(file).size;
-      console.log(`  -> ${path.relative(process.cwd(), file)} (${size} bytes)`);
+      console.log(`  -> ${path.relative(process.cwd(), file)} (${size.toLocaleString()} bytes)`);
+    }
+
+    if (showStats) {
+      const sim = simulateLumiverseV1Turn(
+        preset,
+        {},
+        {
+          chatVars: new Map(),
+          builtins: { user: 'User', char: 'Char' },
+          rollFn: () => '14',
+          randomFn: (c) => c[0] ?? '',
+        },
+      );
+      const totalChars = sim.messages.reduce((s, m) => s + m.content.length, 0);
+      console.log(
+        `\nDefault rendered turn: ${totalChars.toLocaleString()} chars (~${estimateTokens(
+          'x'.repeat(totalChars),
+        ).toLocaleString()} tokens) across ${sim.messages.length} emitted blocks:`,
+      );
+      for (const m of sim.messages) {
+        console.log(
+          `  [${m.position.padEnd(12)}] ${String(m.content.length).padStart(6)} chars (~${String(estimateTokens(m.content)).padStart(5)} tok)  ${m.name ?? m.id}`,
+        );
+      }
     }
   }
 }

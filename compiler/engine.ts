@@ -1,0 +1,624 @@
+import { auditCacheHygiene } from './hygiene.ts';
+import { minifyContent, type MinifyMode } from './minify.ts';
+import type {
+  Diagnostic,
+  LumiverseMarker,
+  LumiversePlacementBinding,
+  LumiversePosition,
+  LumiverseRawBlock,
+  LumiverseRole,
+  LumiverseSelectOption,
+  LumiverseV1Preset,
+  LumiverseVariableDef,
+} from './types.ts';
+import { createIdResolver } from './uuid.ts';
+
+// ============================================================================
+// Typed Slot Primitive (Generic Hook Channel — Zero Preset-Specific Logic)
+// ============================================================================
+
+export interface Slot<T> {
+  readonly name: string;
+  readonly _phantom?: T;
+}
+
+export function createSlot<T>(name: string): Slot<T> {
+  return { name };
+}
+
+// ============================================================================
+// Authoring Input Types (Optional IDs — Auto-Generated via UUIDv5!)
+// ============================================================================
+
+export interface VariableInput {
+  id?: string;
+  name: string;
+  label: string;
+  type: 'select' | 'switch' | 'textarea';
+  defaultValue: string | number;
+  description?: string;
+  options?:
+    | Array<{ id?: string; label: string; value: string }>
+    | ((rt: RenderContext) => Array<{ id?: string; label: string; value: string }>);
+  rows?: number;
+  placeholder?: string;
+}
+
+export interface BlockInput {
+  /** Stable logical key (used for deterministic UUIDv5 generation & referencing) */
+  key: string;
+  /** Optional explicit UUID override (auto-generated deterministically if omitted) */
+  id?: string;
+  name: string;
+  role?: LumiverseRole;
+  position?: LumiversePosition;
+  depth?: number;
+  enabled?: boolean;
+  marker?: LumiverseMarker;
+  isLocked?: boolean;
+  color?: string | null;
+  injectionTrigger?: string[];
+  categoryMode?: string | null;
+  characterTagTrigger?: string[];
+  placementBinding?: LumiversePlacementBinding;
+  stashId?: string;
+  /** UI variables attached directly to this block */
+  variables?: VariableInput[];
+  /** Static string or Pass-2 render callback receiving finalized slots & reset vars */
+  content: string | ((rt: RenderContext) => string);
+}
+
+export interface GroupInput {
+  /** Stable logical key (used for deterministic UUIDv5 generation) */
+  key: string;
+  /** Optional explicit UUID override */
+  id?: string;
+  name: string;
+  role?: LumiverseRole;
+  position?: LumiversePosition;
+  depth?: number;
+  enabled?: boolean;
+  isLocked?: boolean;
+  /** Optional header content (static or Pass-2 renderer, e.g. Block 00 state reset!) */
+  content?: string | ((rt: RenderContext) => string);
+  /** UI variables attached to this category group */
+  variables?: VariableInput[];
+  /** Optional display order override for UI variables on this group */
+  variableOrder?: string[];
+}
+
+export interface GroupBuilder {
+  readonly key: string;
+  /** Declare a UI variable on this group (colocated with its block!) */
+  variable(v: VariableInput): this;
+  /** Append a child block to this group */
+  block(b: BlockInput): this;
+  /** Set or replace this group's header content */
+  content(c: string | ((rt: RenderContext) => string)): this;
+  /** Apply nested plugins scoped to this group */
+  use(...plugins: Plugin[]): this;
+}
+
+/**
+ * Pass 1 context passed to every Plugin's `setup(ctx)` function.
+ */
+export interface PluginContext {
+  /** Preset slug */
+  readonly slug: string;
+  /** Define or extend a category group inline (colocated!) */
+  group(spec: GroupInput, configure?: (g: GroupBuilder) => void): GroupBuilder;
+  /** Retrieve an existing group by key (for cross-plugin contributions) */
+  getGroup(key: string): GroupBuilder;
+  /** Register a top-level (ungrouped) block */
+  block(spec: BlockInput): void;
+  /** Contribute an item into any typed user-defined Slot<T> */
+  emit<T>(slot: Slot<T>, item: T, order?: number): void;
+  /** Register runtime variable name(s) that should be wiped on turn reset */
+  registerResetVars(...names: string[]): void;
+  /** Attach a UI variable to an existing group (helper for modular plugins) */
+  groupVariable(groupKey: string, v: VariableInput): void;
+  /** Compose child plugins */
+  use(...plugins: Plugin[]): void;
+}
+
+/**
+ * Pass 2 context passed to lazy `content: (rt) => string` renderers
+ * AFTER all plugins have executed Pass 1.
+ */
+export interface RenderContext {
+  /** Read all items emitted into a typed Slot<T>, sorted by order */
+  read<T>(slot: Slot<T>): T[];
+  /** Every runtime variable written via `setvar` across all blocks + explicit `registerResetVars`, excluding UI vars */
+  resetVars(): string[];
+  /** All UI variable names across the preset */
+  uiVarNames(): ReadonlySet<string>;
+}
+
+/**
+ * THE ONE UNIVERSAL PRIMITIVE.
+ * Minds, trackers, craft modules, Easel addons, kill-switches, extensions,
+ * and entire categories are all just `Plugin`s composed with `.use(...)`.
+ */
+export interface Plugin {
+  readonly name?: string;
+  setup(ctx: PluginContext): void;
+}
+
+export function definePlugin(
+  setupOrName: string | ((ctx: PluginContext) => void),
+  maybeSetup?: (ctx: PluginContext) => void,
+): Plugin {
+  if (typeof setupOrName === 'function') {
+    return { setup: setupOrName };
+  }
+  if (!maybeSetup) {
+    throw new Error(`definePlugin("${setupOrName}") requires a setup function.`);
+  }
+  return { name: setupOrName, setup: maybeSetup };
+}
+
+// ============================================================================
+// Preset Definition & Compilation Engine
+// ============================================================================
+
+export interface PresetMetadata {
+  name: string;
+  description?: string;
+  coverUrl?: string | null;
+  presetVersion?: string | null;
+  lumihubMeta?: Record<string, unknown>;
+  passthroughMetadata?: Record<string, unknown>;
+  createdAt?: number;
+  updatedAt?: number;
+  cacheRevision?: number;
+  source?: Record<string, unknown>;
+  isDefault?: boolean;
+  samplerOverrides?: Record<string, unknown>;
+  customBody?: Record<string, unknown>;
+  promptBehavior?: Record<string, unknown>;
+  completionSettings?: Record<string, unknown>;
+  advancedSettings?: Record<string, unknown>;
+  modelProfiles?: Record<string, unknown>;
+  lastProfileKey?: string | null;
+}
+
+export interface PresetDefinition {
+  /** Stable slug used for deterministic UUIDv5 namespace and output filenames */
+  slug: string;
+  metadata: PresetMetadata;
+  /** Top-level plugins composing the entire preset */
+  plugins: Plugin[];
+  /** Optional explicit legacy UUID map (`"block:<key>"`, `"cat:<key>"`, `"var:<cat>:<name>"`, `"opt:<var>:<val>"`) */
+  legacyIds?: Readonly<Record<string, string>>;
+  /** Optional canonical ordering hint for Block 00 reset variables */
+  resetVarOrder?: readonly string[];
+  /** KV-cache hygiene mode ('strict' | 'warn' | 'off', default 'warn') */
+  cacheHygieneMode?: 'strict' | 'warn' | 'off';
+  /** Content minification mode ('off' | 'safe' | 'aggressive', default 'off') */
+  minify?: MinifyMode;
+  /** SillyTavern generation defaults */
+  sillytavern?: {
+    characterId?: number;
+    temperature?: number;
+    top_p?: number;
+    openai_max_context?: number;
+    openai_max_tokens?: number;
+  };
+}
+
+export function definePreset(def: PresetDefinition): PresetDefinition {
+  return def;
+}
+
+export interface CompiledPreset {
+  preset: LumiverseV1Preset;
+  diagnostics: Diagnostic[];
+  resetVars: string[];
+  stats: {
+    blocksCount: number;
+    uiVariablesCount: number;
+    resetVariablesCount: number;
+    rawChars: number;
+    minifiedChars: number;
+  };
+}
+
+interface InternalGroup {
+  spec: GroupInput;
+  variables: VariableInput[];
+  blocks: BlockInput[];
+}
+
+function extractSetVars(content: string): string[] {
+  return [...new Set([...content.matchAll(/\{\{setvar::([^:}]+)/g)].map((m) => m[1]!.trim()))];
+}
+
+export function compilePreset(
+  def: PresetDefinition,
+  options?: { minify?: MinifyMode; cacheHygieneMode?: 'strict' | 'warn' | 'off' },
+): CompiledPreset {
+  const diagnostics: Diagnostic[] = [];
+  const minifyMode = options?.minify ?? def.minify ?? 'off';
+  const hygieneMode = options?.cacheHygieneMode ?? def.cacheHygieneMode ?? 'warn';
+  const resolveId = createIdResolver(def.slug, def.legacyIds);
+
+  const groups: InternalGroup[] = [];
+  const groupMap = new Map<string, InternalGroup>();
+  const topBlocks: BlockInput[] = [];
+  const slotData = new Map<string, Array<{ item: unknown; order: number; seq: number }>>();
+  const explicitResetVars = new Set<string>();
+  let emitSeq = 0;
+
+  const makeGroupBuilder = (grp: InternalGroup): GroupBuilder => {
+    const builder: GroupBuilder = {
+      key: grp.spec.key,
+      variable(v: VariableInput) {
+        if (!grp.variables.some((existing) => existing.name === v.name)) {
+          grp.variables.push(v);
+        }
+        return builder;
+      },
+      block(b: BlockInput) {
+        grp.blocks.push(b);
+        return builder;
+      },
+      content(c: string | ((rt: RenderContext) => string)) {
+        grp.spec.content = c;
+        return builder;
+      },
+      use(...plugins: Plugin[]) {
+        for (const p of plugins) p.setup(pluginCtx);
+        return builder;
+      },
+    };
+    return builder;
+  };
+
+  const pluginCtx: PluginContext = {
+    slug: def.slug,
+    group(spec: GroupInput, configure?: (g: GroupBuilder) => void): GroupBuilder {
+      let grp = groupMap.get(spec.key);
+      if (!grp) {
+        grp = {
+          spec: { ...spec },
+          variables: [...(spec.variables ?? [])],
+          blocks: [],
+        };
+        groups.push(grp);
+        groupMap.set(spec.key, grp);
+      } else {
+        // Merge extra metadata if re-opened
+        if (spec.content !== undefined) grp.spec.content = spec.content;
+        if (spec.variableOrder) grp.spec.variableOrder = spec.variableOrder;
+        for (const v of spec.variables ?? []) {
+          if (!grp.variables.some((e) => e.name === v.name)) grp.variables.push(v);
+        }
+      }
+      const builder = makeGroupBuilder(grp);
+      if (configure) configure(builder);
+      return builder;
+    },
+    getGroup(key: string): GroupBuilder {
+      const grp = groupMap.get(key);
+      if (!grp) {
+        throw new Error(`Unknown group "${key}" — declare it with ctx.group() first.`);
+      }
+      return makeGroupBuilder(grp);
+    },
+    block(spec: BlockInput) {
+      topBlocks.push(spec);
+    },
+    emit<T>(slot: Slot<T>, item: T, order = 1000) {
+      const list = slotData.get(slot.name) ?? [];
+      list.push({ item, order, seq: emitSeq++ });
+      slotData.set(slot.name, list);
+    },
+    registerResetVars(...names: string[]) {
+      for (const n of names) explicitResetVars.add(n);
+    },
+    groupVariable(groupKey: string, v: VariableInput) {
+      const grp = groupMap.get(groupKey);
+      if (!grp) {
+        diagnostics.push({
+          level: 'error',
+          code: 'UNKNOWN_GROUP',
+          message: `Variable "${v.name}" targets unknown group "${groupKey}".`,
+        });
+        return;
+      }
+      if (!grp.variables.some((e) => e.name === v.name)) {
+        grp.variables.push(v);
+      }
+    },
+    use(...plugins: Plugin[]) {
+      for (const p of plugins) p.setup(pluginCtx);
+    },
+  };
+
+  // ==========================================================================
+  // Pass 1: Execute every plugin's setup(ctx)
+  // ==========================================================================
+  for (const plugin of def.plugins) {
+    plugin.setup(pluginCtx);
+  }
+
+  // Sort each group's UI variables if variableOrder was declared
+  for (const grp of groups) {
+    if (grp.spec.variableOrder) {
+      const orderIdx = new Map(grp.spec.variableOrder.map((n, i) => [n, i]));
+      grp.variables.sort(
+        (a, b) => (orderIdx.get(a.name) ?? 10000) - (orderIdx.get(b.name) ?? 10000),
+      );
+    }
+  }
+
+  // Collect ALL UI variable names across all groups and blocks
+  const uiVarNameSet = new Set<string>();
+  for (const grp of groups) {
+    for (const v of grp.variables) uiVarNameSet.add(v.name);
+    for (const b of grp.blocks) {
+      for (const v of b.variables ?? []) uiVarNameSet.add(v.name);
+    }
+  }
+  for (const b of topBlocks) {
+    for (const v of b.variables ?? []) uiVarNameSet.add(v.name);
+  }
+
+  // Discover all runtime `setvar` variables written by static blocks + explicit registrations
+  const discoveredResetVars = new Set<string>(explicitResetVars);
+  const scanStatic = (c?: string | ((rt: RenderContext) => string)) => {
+    if (typeof c === 'string') {
+      for (const v of extractSetVars(c)) discoveredResetVars.add(v);
+    }
+  };
+  for (const grp of groups) {
+    scanStatic(grp.spec.content);
+    for (const b of grp.blocks) scanStatic(b.content);
+  }
+  for (const b of topBlocks) scanStatic(b.content);
+
+  // Build RenderContext (Pass 2) — first resolve all non-reset dynamic blocks so any
+  // `setvar` emitted by dynamic assembly blocks (like Secret Drawer) is ALSO discovered!
+  const readSlot = <T>(slot: Slot<T>): T[] => {
+    const entries = slotData.get(slot.name);
+    if (!entries) return [];
+    return [...entries]
+      .sort((a, b) => a.order - b.order || a.seq - b.seq)
+      .map((e) => e.item as T);
+  };
+
+  const computeOrderedResetVars = (): string[] => {
+    const safe: string[] = [];
+    const seen = new Set<string>();
+    const add = (v: string) => {
+      if (seen.has(v)) return;
+      if (uiVarNameSet.has(v)) {
+        diagnostics.push({
+          level: 'error',
+          code: 'RESET_WIPES_UI_VAR',
+          message: `Runtime variable "${v}" collides with a UI control variable.`,
+        });
+        return;
+      }
+      seen.add(v);
+      safe.push(v);
+    };
+    for (const v of def.resetVarOrder ?? []) {
+      if (discoveredResetVars.has(v)) add(v);
+    }
+    for (const v of discoveredResetVars) add(v);
+    return safe;
+  };
+
+  let cachedResetVars: string[] | null = null;
+  const rt: RenderContext = {
+    read: readSlot,
+    resetVars: () => {
+      if (!cachedResetVars) {
+        cachedResetVars = computeOrderedResetVars();
+      }
+      return cachedResetVars;
+    },
+    uiVarNames: () => uiVarNameSet,
+  };
+
+  // Pre-render non-group dynamic blocks first so their `setvar` writes feed `discoveredResetVars`
+  const renderedBlockContent = new Map<BlockInput, string>();
+  for (const grp of groups) {
+    for (const b of grp.blocks) {
+      const raw = typeof b.content === 'function' ? b.content(rt) : b.content;
+      renderedBlockContent.set(b, raw);
+      if (typeof b.content === 'function') {
+        for (const v of extractSetVars(raw)) discoveredResetVars.add(v);
+      }
+    }
+  }
+  for (const b of topBlocks) {
+    const raw = typeof b.content === 'function' ? b.content(rt) : b.content;
+    renderedBlockContent.set(b, raw);
+    if (typeof b.content === 'function') {
+      for (const v of extractSetVars(raw)) discoveredResetVars.add(v);
+    }
+  }
+  // Reset cache so group header renderers (e.g. Block 00 state reset!) see ALL discovered vars
+  cachedResetVars = null;
+
+  // ==========================================================================
+  // Pass 2: Materialize LumiverseRawBlock[] with deterministic UUIDv5s & minify
+  // ==========================================================================
+  const materializeVars = (
+    ownerKey: string,
+    vars?: VariableInput[],
+  ): LumiverseVariableDef[] | undefined => {
+    if (!vars || vars.length === 0) return undefined;
+    return vars.map((v) => {
+      const defVar: LumiverseVariableDef = {
+        id: resolveId('var', `${ownerKey}:${v.name}`, v.id),
+        name: v.name,
+        label: v.label,
+        type: v.type,
+        defaultValue: v.defaultValue,
+      };
+      if (v.description !== undefined) defVar.description = v.description;
+      if (v.options !== undefined) {
+        const resolvedOptions = typeof v.options === 'function' ? v.options(rt) : v.options;
+        defVar.options = resolvedOptions.map((o): LumiverseSelectOption => ({
+          id: resolveId('opt', `${v.name}:${o.value}`, o.id),
+          label: o.label,
+          value: o.value,
+        }));
+      }
+      if (v.rows !== undefined) defVar.rows = v.rows;
+      if (v.placeholder !== undefined) defVar.placeholder = v.placeholder;
+      return defVar;
+    });
+  };
+
+  const blocks: LumiverseRawBlock[] = [];
+  const promptVariables: Record<string, Record<string, string | number>> = {};
+  const seenBlockIds = new Set<string>();
+  let rawChars = 0;
+  let minifiedChars = 0;
+
+  const recordPromptVars = (blockId: string, vars?: LumiverseVariableDef[]) => {
+    if (!vars || vars.length === 0) return;
+    const bag: Record<string, string | number> = {};
+    for (const v of vars) bag[v.name] = v.defaultValue;
+    promptVariables[blockId] = bag;
+  };
+
+  const pushBlock = (b: LumiverseRawBlock) => {
+    if (seenBlockIds.has(b.id)) {
+      diagnostics.push({
+        level: 'error',
+        code: 'DUPLICATE_BLOCK_ID',
+        message: `Duplicate block id "${b.id}" on block "${b.name}".`,
+      });
+    }
+    seenBlockIds.add(b.id);
+    blocks.push(b);
+  };
+
+  const finalizeContent = (raw: string): string => {
+    rawChars += raw.length;
+    const final = minifyContent(raw, minifyMode);
+    minifiedChars += final.length;
+    return final;
+  };
+
+  const materializeChild = (b: BlockInput, groupKey: string | null, groupId: string | null) => {
+    const raw = renderedBlockContent.get(b) ?? '';
+    // Skip empty dynamic blocks that intentionally opted out (e.g. turn rolls when 0 roll hooks exist)
+    if (typeof b.content === 'function' && raw.length === 0) return;
+
+    const idKey = groupKey ? `${groupKey}:${b.key}` : b.key;
+    const blockId = resolveId('block', idKey, b.id);
+    const vars = materializeVars(b.key, b.variables);
+
+    const out: LumiverseRawBlock = {
+      id: blockId,
+      name: b.name,
+      role: b.role ?? 'system',
+      content: finalizeContent(raw),
+      enabled: b.enabled ?? true,
+      position: b.position ?? 'pre_history',
+      depth: b.depth ?? 0,
+      marker: b.marker ?? null,
+      isLocked: b.isLocked ?? false,
+      color: b.color ?? null,
+      injectionTrigger: b.injectionTrigger ?? [],
+      group: groupId,
+      categoryMode: b.categoryMode ?? null,
+      characterTagTrigger: b.characterTagTrigger ?? [],
+    };
+    if (vars) {
+      out.variables = vars;
+      recordPromptVars(blockId, vars);
+    }
+    if (b.placementBinding) out.placementBinding = b.placementBinding;
+    if (b.stashId) out.stashId = b.stashId;
+    pushBlock(out);
+  };
+
+  for (const grp of groups) {
+    const catId = resolveId('cat', grp.spec.key, grp.spec.id);
+    const rawHeader =
+      typeof grp.spec.content === 'function'
+        ? grp.spec.content(rt)
+        : (grp.spec.content ?? '');
+    const catVars = materializeVars(grp.spec.key, grp.variables);
+
+    const catBlock: LumiverseRawBlock = {
+      id: catId,
+      name: grp.spec.name,
+      role: grp.spec.role ?? 'system',
+      content: finalizeContent(rawHeader),
+      enabled: grp.spec.enabled ?? true,
+      position: grp.spec.position ?? 'pre_history',
+      depth: grp.spec.depth ?? 0,
+      marker: 'category',
+      isLocked: grp.spec.isLocked ?? false,
+      color: null,
+      injectionTrigger: [],
+      group: null,
+      categoryMode: null,
+      characterTagTrigger: [],
+    };
+    if (catVars) {
+      catBlock.variables = catVars;
+      recordPromptVars(catId, catVars);
+    }
+    pushBlock(catBlock);
+
+    for (const child of grp.blocks) {
+      materializeChild(child, grp.spec.key, catId);
+    }
+  }
+
+  for (const b of topBlocks) {
+    materializeChild(b, null, null);
+  }
+
+  // Run KV-cache hygiene audit
+  diagnostics.push(...auditCacheHygiene(blocks, hygieneMode));
+
+  const finalResetVars = rt.resetVars();
+  const meta = def.metadata;
+
+  const preset: LumiverseV1Preset = {
+    name: meta.name,
+    description: meta.description ?? '',
+    coverUrl: meta.coverUrl ?? null,
+    presetVersion: meta.presetVersion ?? null,
+    lumihubMeta: meta.lumihubMeta ?? {},
+    passthroughMetadata: meta.passthroughMetadata ?? {},
+    schemaVersion: 1,
+    createdAt: meta.createdAt ?? 0,
+    updatedAt: meta.updatedAt ?? 0,
+    cacheRevision: meta.cacheRevision ?? 1,
+    blocks,
+    source: meta.source ?? {},
+    isDefault: meta.isDefault ?? false,
+    samplerOverrides: meta.samplerOverrides ?? {},
+    customBody: meta.customBody ?? { enabled: false, rawJson: '{}' },
+    promptBehavior: meta.promptBehavior ?? {},
+    completionSettings: meta.completionSettings ?? {},
+    advancedSettings: meta.advancedSettings ?? {},
+    modelProfiles: meta.modelProfiles ?? {},
+    lastProfileKey: meta.lastProfileKey ?? null,
+    promptVariables,
+  };
+
+  return {
+    preset,
+    diagnostics,
+    resetVars: finalResetVars,
+    stats: {
+      blocksCount: blocks.length,
+      uiVariablesCount: uiVarNameSet.size,
+      resetVariablesCount: finalResetVars.length,
+      rawChars,
+      minifiedChars,
+    },
+  };
+}

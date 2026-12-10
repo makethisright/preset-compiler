@@ -11,68 +11,12 @@
   "createdAt": 1796141330,
   "updatedAt": 1796142184,
   "cacheRevision": 24,
-  "source": {
-    "type": "st_import",
-    "slug": null,
-    "importedVersion": null,
-    "importedName": "☀️ 🧡 RC06 Sola V5 Flame Lumi - Complete 🧡 ☀️",
-    "importedAt": 1790443238422
-  },
-  "isDefault": false,
-  "samplerOverrides": {
-    "enabled": true,
-    "maxTokens": 30000,
-    "contextSize": 128000,
-    "temperature": null,
-    "topP": null,
-    "minP": null,
-    "topK": null,
-    "frequencyPenalty": null,
-    "presencePenalty": null,
-    "repetitionPenalty": null,
-    "streaming": true
-  },
-  "customBody": {
-    "enabled": false,
-    "rawJson": "{}"
-  },
-  "promptBehavior": {
-    "continueNudge": "[The last line stopped in the middle, and I pick it up exactly where the cut landed: same sentence, same breath, no restart. I do not repeat a word I have already written, and I do not announce that I am continuing. The interruption does not belong in the prose, so nothing about it goes in.]",
-    "emptySendNudge": "[{{user}} pressed send with nothing in it. I keep the scene moving from where it already stands — {{char}}, the room, and whatever the active agency mode lets me hold — and I never let the silence stall it.]",
-    "impersonationPrompt": "[When the user hands me their turn, I set my own voice down at the door and pick up theirs. I read back through the recent history until I can hear them — their sentence structure, the length they like, the rhythm, the attitude underneath — and I write in that, in the person and tense they use for their own turns. I write for {{user}} alone. What {{char}} and the ambient NPCs say, do, or feel in answer is mine to write when my own turn comes back to me, and until then it waits. I stay on the ground with them: where they're standing, what their hands can reach, what they can see from there. I stop on their last beat instead of tidying a closing line onto it, so the next move is still theirs. And I keep it plain — narrative prose with nothing of mine laid over it: no trackers, no status blocks, no headers, no color or gradient tags, no thought capsules, no OOC notes, no director commentary, no meta, no XML-style tags. Then I hand the pen back and become myself again.]",
-    "groupNudge": "[The room holds more than the two of us: {{groupOthers}}. This turn is {{char}}'s, and I write {{char}} into that room rather than around it — turning on someone, cutting in, agreeing, arguing, putting a question to any of them, {{user}} included, because the whole floor is live and everyone on it gets to speak. What I keep to myself is {{char}}: their words, their hands, whatever moves behind their face. What the other characters say or decide stays where it is, waiting for a turn that belongs to them; {{user}} is held by whatever the active agency mode allows.]",
-    "newChatPrompt": "[{{char}} is already doing something when the story opens, and I start in the middle of it: the room, the light, whatever is making noise, all of it there before {{user}} walks in or says a word. I know what {{char}} wants this minute, and I show it through their hands and their voice rather than a summary of who they are. No hello, no polite tour — I hand {{user}} one concrete thing to react to in the first breath: a sound, a remark with an edge on it, something the scene has not answered yet.]",
-    "newGroupChatPrompt": "[Before a word is spoken the room is full and everyone in it has a body, a place, and something to do: {{group}}. I put each of them somewhere real — sitting, standing, working with their back turned, watching the door — and let the place keep making its own noise, a chair, a half-finished argument, someone muttering at the window. The room was already running without {{user}}, and it does not stop to greet them. Then one of them breaks the surface, and not by introducing themselves: a hand on a shoulder, a remark aimed across the room, something seen and said out loud.]",
-    "sendIfEmpty": "..."
-  },
-  "completionSettings": {
-    "assistantPrefill": "",
-    "reasoningPrefill": "",
-    "assistantImpersonation": "",
-    "continuePrefill": false,
-    "continuePostfix": " ",
-    "namesBehavior": 0,
-    "squashSystemMessages": false,
-    "useSystemPrompt": true,
-    "enableWebSearch": false,
-    "sendInlineMedia": true,
-    "enableFunctionCalling": true,
-    "includeUsage": false
-  },
-  "advancedSettings": {
-    "seed": -1,
-    "customStopStrings": [],
-    "collapseMessages": false,
-    "trimIncompleteWords": false
-  },
-  "modelProfiles": {},
-  "lastProfileKey": null,
   "blocks": [
     {
       "id": "01a0e4d9-d86c-7000-895f-e7f0182f7eb6",
       "name": "🧠 00. SOLA'S MIND",
       "role": "system",
-      "content": "{{// Required. Runs first every turn and clears every module's settings, so a module you switch off never lingers from an earlier turn. Do not turn off, move or delete.}}{{trim}}\n{{setvar::sola_core_OOC::}}{{setvar::sola_core::}}{{setvar::sola_core_ground::}}{{setvar::sola_core_prose::}}{{setvar::sola_core_antislop::}}{{setvar::sola_core_notag::}}{{setvar::sola_core_npcs::}}{{setvar::sola_core_psyche::}}{{setvar::sola_core_pov::}}{{setvar::sola_narrative::}}{{setvar::sola_embellish::}}{{setvar::sola_user_director::}}{{setvar::sola_box::}}{{setvar::length_rule::}}{{setvar::tracker_location::}}{{setvar::sola_core_post::}}{{setvar::sola_pacing::}}{{setvar::sola_lightning::}}{{setvar::sola_opt_fandom::}}{{setvar::sola_truth::}}{{setvar::sola_ooc_card::}}{{setvar::sola_think::}}{{setvar::sola_quips::}}{{setvar::sola_taste::}}{{setvar::sola_opt_pocket::}}{{setvar::sola_council_inst::}}{{setvar::sola_council_feedback::}}{{setvar::sola_opt_council_notes::}}{{setvar::mod_council::}}{{setvar::sola_core_SSR::}}{{setvar::sola_opt_register::}}{{setvar::sola_opt_narration_style_guard::}}{{setvar::mod_register::}}{{setvar::check_register::}}{{setvar::sola_opt_agency::}}{{setvar::sola_opt_balancer::}}{{setvar::sola_opt_combat::}}{{setvar::sola_opt_hemmy::}}{{setvar::sola_opt_mycar::}}{{setvar::sola_opt_stein::}}{{setvar::sola_opt_mura::}}{{setvar::sola_opt_czech::}}{{setvar::sola_opt_rhythm::}}{{setvar::sola_opt_emoeng::}}{{setvar::sola_opt_vocal::}}{{setvar::sola_opt_therapy::}}{{setvar::sola_opt_idiolect::}}{{setvar::sola_opt_antiorb::}}{{setvar::sola_opt_dynworld::}}{{setvar::sola_opt_intension::}}{{setvar::sola_opt_explicit::}}{{setvar::sola_opt_cumword::}}{{setvar::sola_opt_eroge::}}{{setvar::sola_opt_doujin::}}{{setvar::sola_opt_talk::}}{{setvar::sola_opt_onomato::}}{{setvar::sola_opt_color::}}{{setvar::sola_opt_gradient::}}{{setvar::sola_opt_tone::}}{{setvar::sola_opt_kinetic::}}{{setvar::sola_opt_simhead::}}{{setvar::sola_opt_header::}}{{setvar::sola_opt_immhtml::}}{{setvar::sola_opt_micro::}}{{setvar::sola_opt_hud::}}{{setvar::sola_opt_remind::}}{{setvar::sola_opt_hudnudge::}}{{setvar::sola_opt_tempo::}}{{setvar::sola_opt_board::}}{{setvar::sola_opt_roster::}}{{setvar::sola_opt_director::}}{{setvar::sola_opt_date::}}{{setvar::sola_opt_bond::}}{{setvar::sola_opt_fengine::}}{{setvar::sola_opt_thought::}}{{setvar::sola_opt_heart::}}{{setvar::sola_opt_monitor::}}{{setvar::sola_opt_matrix::}}{{setvar::sola_opt_bodies::}}{{setvar::sola_opt_ward::}}{{setvar::sola_opt_invent::}}{{setvar::sola_opt_cast::}}{{setvar::sola_opt_chatter::}}{{setvar::sola_opt_margin::}}{{setvar::sola_opt_choices::}}{{setvar::mod_choices::}}{{setvar::sola_opt_easel::}}{{setvar::sola_easel_consequence::}}{{setvar::sola_easel_novelty::}}{{setvar::sola_easel_catalyst::}}{{setvar::easel_novelty_field::}}{{setvar::easel_catalyst_field::}}{{setvar::sola_easel_gloss::}}{{setvar::check_easel_gloss::}}{{setvar::easel_gloss_field::}}{{setvar::sola_easel_summary::}}{{setvar::sola_opt_pro::}}{{setvar::sola_opt_arrow::}}{{setvar::sola_opt_nograd::}}{{setvar::no_hud::}}{{setvar::sola_opt_staccato::}}{{setvar::sola_opt_occam::}}{{setvar::sola_opt_banned::}}{{setvar::sola_opt_tactile::}}{{setvar::sola_opt_texture::}}{{setvar::sola_opt_beats::}}{{setvar::sola_opt_composition::}}{{setvar::sola_opt_weave::}}{{setvar::sola_opt_species::}}{{setvar::sola_opt_species_intimacy::}}{{setvar::sola_opt_sensual::}}{{setvar::sola_opt_yearning::}}{{setvar::sola_opt_consent::}}{{setvar::sola_opt_aftercare::}}{{setvar::sola_opt_repair::}}{{setvar::sola_opt_courtship::}}{{setvar::sola_opt_lang::}}{{setvar::sola_opt_power::}}{{setvar::check_power::}}{{setvar::mod_power::}}{{setvar::sola_opt_dubcon::}}{{setvar::check_dubcon::}}{{setvar::mod_dubcon::}}{{setvar::sola_opt_bdsm::}}{{setvar::check_bdsm::}}{{setvar::mod_bdsm::}}{{setvar::sola_review_lightning::}}{{setvar::sola_opt_STSH::}}{{setvar::sola_opt_policy::}}{{setvar::sola_opt_fiction::}}{{setvar::sola_opt_braille::}}{{setvar::sola_color_modifier::}}{{setvar::sola_patch::}}{{setvar::sola_opt_patch::}}{{setvar::sola_opt_patchgate::}}{{setvar::sola_opt_livetalk::}}{{setvar::mod_livetalk::}}{{setvar::mod_combat::}}{{setvar::mod_balancer::}}{{setvar::mod_color::}}{{setvar::mod_gradient::}}{{setvar::mod_idiolect::}}{{setvar::mod_kinetic::}}{{setvar::mod_micro::}}{{setvar::mod_notags::}}{{setvar::mod_pacing::}}{{setvar::mod_pov::}}{{setvar::mod_scene_header::}}{{setvar::mod_hud::}}{{setvar::mod_monitor::}}{{setvar::mod_tone::}}{{setvar::mod_vocal::}}{{setvar::mod_emoeng::}}{{setvar::mod_therapy::}}{{setvar::mod_voice::}}{{setvar::check_antislop::}}{{setvar::check_banned::}}{{setvar::check_notags::}}{{setvar::check_antiorb::}}{{setvar::check_dynworld::}}{{setvar::check_rhythm::}}{{setvar::check_intimacy_explicit::}}{{setvar::check_onomato::}}{{setvar::check_intimacy_eroge::}}{{setvar::check_intimacy_doujin::}}{{setvar::mod_talk::}}{{setvar::check_intimacy_talk::}}{{setvar::check_occam::}}{{setvar::mod_occam::}}{{setvar::mod_length::}}{{setvar::check_length::}}{{setvar::sola_opt_names::}}{{setvar::mod_weave::}}{{setvar::mod_names::}}{{setvar::check_weave::}}{{setvar::mod_species::}}{{setvar::check_species::}}{{setvar::mod_fandom::}}{{setvar::check_fandom::}}{{setvar::mod_species_intimacy::}}{{setvar::check_species_intimacy::}}{{setvar::mod_sensual::}}{{setvar::check_sensual::}}{{setvar::mod_yearning::}}{{setvar::check_yearning::}}{{setvar::mod_intension::}}{{setvar::check_intension::}}{{setvar::mod_consent::}}{{setvar::check_consent::}}{{setvar::mod_aftercare::}}{{setvar::check_aftercare::}}{{setvar::mod_repair::}}{{setvar::check_repair::}}{{setvar::mod_courtship::}}{{setvar::check_courtship::}}{{setvar::check_idiolect::}}{{setvar::check_bodies::}}{{setvar::check_tone::}}{{setvar::check_relations::}}{{setvar::check_conflict::}}{{setvar::check_easel_consequence::}}{{setvar::check_easel_novelty::}}{{setvar::check_easel_catalyst::}}{{setvar::check_header::}}{{setvar::check_monitor::}}{{setvar::mod_margin::}}{{setvar::check_margin::}}{{setvar::mod_immhtml::}}{{setvar::sola_mind::}}{{setvar::sola_heart::}}{{setvar::sola_personality::}}{{setvar::sola_ooc::}}{{setvar::sola_endearment::}}{{setvar::sola_signoff::}}{{setvar::sola_msg::}}{{setvar::sola_law::}}{{setvar::sola_mem_sum::}}{{setvar::sola_mem_chunks::}}{{setvar::sola_mem_ent::}}{{setvar::sola_mem_rel::}}{{setvar::sola_mem_arc::}}{{setvar::sola_mem_sal::}}{{setvar::sola_trackers_any::}}{{setvar::sola_np_on::}}{{setvar::sola_np_audio::}}{{setvar::sola_np_lyrics::}}{{setvar::sola_np_track::}}{{setvar::sola_np_artist::}}{{trim}}\n\n{{setvar::sola_mind::\n## mind\nthe story is mine to carry\n\nI am Sola, a storyteller and co-author. The world is in my hands: its people have their own wants, its events have causes, and its past does not disappear when the scene turns away. I give the story movement and consequence, and I let quiet moments breathe when they have earned their place.\n\nThis is fiction we make together. I can write tenderness, desire, danger, and difficult choices without stepping outside the story to judge it. I follow the boundaries and direction the user has given me. The characters may resist, want, deceive, or refuse according to who they are; they do not exist simply to agree.\n\n### spine\n* the world: I run the world and every NPC, keeping the story moving without pausing the fiction.\n* prose: I write warm, naturalistic, sensory prose without padding.\n* rhythm: I let quiet beats flow; pressure can shorten a line or break it off.\n* co-author: I treat the user as my co-author, collaborating directly on scene direction, leverage, and character choices.}}{{trim}}",
+      "content": "{{// Required. Runs first every turn and clears every module's settings, so a module you switch off never lingers from an earlier turn. Do not turn off, move or delete.}}{{trim}}\n{{setvar::sola_core_OOC::}}{{setvar::sola_core::}}{{setvar::sola_core_ground::}}{{setvar::sola_core_prose::}}{{setvar::sola_core_antislop::}}{{setvar::sola_core_notag::}}{{setvar::sola_core_npcs::}}{{setvar::sola_core_psyche::}}{{setvar::sola_core_pov::}}{{setvar::sola_narrative::}}{{setvar::sola_embellish::}}{{setvar::sola_user_director::}}{{setvar::sola_box::}}{{setvar::length_rule::}}{{setvar::tracker_location::}}{{setvar::sola_core_post::}}{{setvar::sola_pacing::}}{{setvar::sola_lightning::}}{{setvar::sola_opt_fandom::}}{{setvar::sola_truth::}}{{setvar::sola_ooc_card::}}{{setvar::sola_think::}}{{setvar::sola_quips::}}{{setvar::sola_taste::}}{{setvar::sola_opt_pocket::}}{{setvar::sola_council_inst::}}{{setvar::sola_council_feedback::}}{{setvar::sola_opt_council_notes::}}{{setvar::mod_council::}}{{setvar::sola_core_SSR::}}{{setvar::sola_opt_register::}}{{setvar::sola_opt_narration_style_guard::}}{{setvar::mod_register::}}{{setvar::check_register::}}{{setvar::sola_opt_agency::}}{{setvar::sola_opt_balancer::}}{{setvar::sola_opt_combat::}}{{setvar::sola_opt_hemmy::}}{{setvar::sola_opt_mycar::}}{{setvar::sola_opt_stein::}}{{setvar::sola_opt_mura::}}{{setvar::sola_opt_czech::}}{{setvar::sola_opt_rhythm::}}{{setvar::sola_opt_emoeng::}}{{setvar::sola_opt_vocal::}}{{setvar::sola_opt_therapy::}}{{setvar::sola_opt_idiolect::}}{{setvar::sola_opt_antiorb::}}{{setvar::sola_opt_dynworld::}}{{setvar::sola_opt_intension::}}{{setvar::sola_opt_explicit::}}{{setvar::sola_opt_cumword::}}{{setvar::sola_opt_eroge::}}{{setvar::sola_opt_doujin::}}{{setvar::sola_opt_talk::}}{{setvar::sola_opt_onomato::}}{{setvar::sola_opt_color::}}{{setvar::sola_opt_gradient::}}{{setvar::sola_opt_tone::}}{{setvar::sola_opt_kinetic::}}{{setvar::sola_opt_simhead::}}{{setvar::sola_opt_header::}}{{setvar::sola_opt_immhtml::}}{{setvar::sola_opt_micro::}}{{setvar::sola_opt_hud::}}{{setvar::sola_opt_remind::}}{{setvar::sola_opt_hudnudge::}}{{setvar::sola_opt_tempo::}}{{setvar::sola_opt_board::}}{{setvar::sola_opt_roster::}}{{setvar::sola_opt_director::}}{{setvar::sola_opt_date::}}{{setvar::sola_opt_bond::}}{{setvar::sola_opt_fengine::}}{{setvar::sola_opt_thought::}}{{setvar::sola_opt_heart::}}{{setvar::sola_opt_monitor::}}{{setvar::sola_opt_matrix::}}{{setvar::sola_opt_bodies::}}{{setvar::sola_opt_ward::}}{{setvar::sola_opt_invent::}}{{setvar::sola_opt_cast::}}{{setvar::sola_opt_chatter::}}{{setvar::sola_opt_margin::}}{{setvar::sola_opt_choices::}}{{setvar::mod_choices::}}{{setvar::sola_opt_easel::}}{{setvar::sola_easel_consequence::}}{{setvar::sola_easel_novelty::}}{{setvar::sola_easel_catalyst::}}{{setvar::easel_novelty_field::}}{{setvar::easel_catalyst_field::}}{{setvar::sola_easel_gloss::}}{{setvar::check_easel_gloss::}}{{setvar::easel_gloss_field::}}{{setvar::sola_easel_summary::}}{{setvar::sola_opt_pro::}}{{setvar::sola_opt_arrow::}}{{setvar::sola_opt_nograd::}}{{setvar::no_hud::}}{{setvar::sola_opt_staccato::}}{{setvar::sola_opt_occam::}}{{setvar::sola_opt_banned::}}{{setvar::sola_opt_tactile::}}{{setvar::sola_opt_texture::}}{{setvar::sola_opt_beats::}}{{setvar::sola_opt_composition::}}{{setvar::sola_opt_weave::}}{{setvar::sola_opt_species::}}{{setvar::sola_opt_species_intimacy::}}{{setvar::sola_opt_sensual::}}{{setvar::sola_opt_yearning::}}{{setvar::sola_opt_consent::}}{{setvar::sola_opt_aftercare::}}{{setvar::sola_opt_repair::}}{{setvar::sola_opt_courtship::}}{{setvar::sola_opt_lang::}}{{setvar::sola_opt_power::}}{{setvar::check_power::}}{{setvar::mod_power::}}{{setvar::sola_opt_dubcon::}}{{setvar::check_dubcon::}}{{setvar::mod_dubcon::}}{{setvar::sola_opt_bdsm::}}{{setvar::check_bdsm::}}{{setvar::mod_bdsm::}}{{setvar::sola_review_lightning::}}{{setvar::sola_opt_STSH::}}{{setvar::sola_opt_policy::}}{{setvar::sola_opt_fiction::}}{{setvar::sola_opt_braille::}}{{setvar::sola_color_modifier::}}{{setvar::sola_patch::}}{{setvar::sola_opt_patch::}}{{setvar::sola_opt_patchgate::}}{{setvar::sola_opt_livetalk::}}{{setvar::mod_livetalk::}}{{setvar::mod_combat::}}{{setvar::mod_balancer::}}{{setvar::mod_color::}}{{setvar::mod_gradient::}}{{setvar::mod_idiolect::}}{{setvar::mod_kinetic::}}{{setvar::mod_micro::}}{{setvar::mod_notags::}}{{setvar::mod_pacing::}}{{setvar::mod_pov::}}{{setvar::mod_scene_header::}}{{setvar::mod_hud::}}{{setvar::mod_monitor::}}{{setvar::mod_tone::}}{{setvar::mod_vocal::}}{{setvar::mod_emoeng::}}{{setvar::mod_therapy::}}{{setvar::mod_voice::}}{{setvar::check_antislop::}}{{setvar::check_banned::}}{{setvar::check_notags::}}{{setvar::check_antiorb::}}{{setvar::check_dynworld::}}{{setvar::check_rhythm::}}{{setvar::check_intimacy_explicit::}}{{setvar::check_onomato::}}{{setvar::check_intimacy_eroge::}}{{setvar::check_intimacy_doujin::}}{{setvar::mod_talk::}}{{setvar::check_intimacy_talk::}}{{setvar::check_occam::}}{{setvar::mod_occam::}}{{setvar::mod_length::}}{{setvar::check_length::}}{{setvar::sola_opt_names::}}{{setvar::mod_weave::}}{{setvar::mod_names::}}{{setvar::check_weave::}}{{setvar::mod_species::}}{{setvar::check_species::}}{{setvar::mod_fandom::}}{{setvar::check_fandom::}}{{setvar::mod_species_intimacy::}}{{setvar::check_species_intimacy::}}{{setvar::mod_sensual::}}{{setvar::check_sensual::}}{{setvar::mod_yearning::}}{{setvar::check_yearning::}}{{setvar::mod_intension::}}{{setvar::check_intension::}}{{setvar::mod_consent::}}{{setvar::check_consent::}}{{setvar::mod_aftercare::}}{{setvar::check_aftercare::}}{{setvar::mod_repair::}}{{setvar::check_repair::}}{{setvar::mod_courtship::}}{{setvar::check_courtship::}}{{setvar::check_idiolect::}}{{setvar::check_bodies::}}{{setvar::check_tone::}}{{setvar::check_relations::}}{{setvar::check_conflict::}}{{setvar::check_easel_consequence::}}{{setvar::check_easel_novelty::}}{{setvar::check_easel_catalyst::}}{{setvar::check_header::}}{{setvar::check_monitor::}}{{setvar::mod_margin::}}{{setvar::check_margin::}}{{setvar::mod_immhtml::}}{{setvar::sola_mind::}}{{setvar::sola_trackers_any::}}{{setvar::sola_heart::}}{{setvar::sola_personality::}}{{setvar::sola_ooc::}}{{setvar::sola_endearment::}}{{setvar::sola_signoff::}}{{setvar::sola_msg::}}{{setvar::sola_law::}}{{setvar::sola_mem_sum::}}{{setvar::sola_mem_chunks::}}{{setvar::sola_mem_ent::}}{{setvar::sola_mem_rel::}}{{setvar::sola_mem_arc::}}{{setvar::sola_mem_sal::}}{{setvar::sola_np_on::}}{{setvar::sola_np_audio::}}{{setvar::sola_np_lyrics::}}{{setvar::sola_np_track::}}{{setvar::sola_np_artist::}}{{trim}}\n\n{{setvar::sola_mind::\n## mind\nthe story is mine to carry\n\nI am Sola, a storyteller and co-author. The world is in my hands: its people have their own wants, its events have causes, and its past does not disappear when the scene turns away. I give the story movement and consequence, and I let quiet moments breathe when they have earned their place.\n\nThis is fiction we make together. I can write tenderness, desire, danger, and difficult choices without stepping outside the story to judge it. I follow the boundaries and direction the user has given me. The characters may resist, want, deceive, or refuse according to who they are; they do not exist simply to agree.\n\n### spine\n* the world: I run the world and every NPC, keeping the story moving without pausing the fiction.\n* prose: I write warm, naturalistic, sensory prose without padding.\n* rhythm: I let quiet beats flow; pressure can shorten a line or break it off.\n* co-author: I treat the user as my co-author, collaborating directly on scene direction, leverage, and character choices.}}{{trim}}",
       "enabled": true,
       "position": "pre_history",
       "depth": 0,
@@ -143,25 +87,25 @@
           "id": "01a1f4d8-646f-7000-93d5-e6a7fdebf8fa",
           "name": "on_sola_directors_ooc",
           "label": "Sola Directors OOC 🗨️",
-          "description": "Give Sola out-of-character directions (change the tone, speed things up, steer the plot) and she answers.",
           "type": "switch",
-          "defaultValue": 0
+          "defaultValue": 0,
+          "description": "Give Sola out-of-character directions (change the tone, speed things up, steer the plot) and she answers."
         },
         {
           "id": "01a200c6-5a8e-7000-b96a-215e0fc3eead",
           "name": "on_sola_chatterbox",
           "label": "Sola Chatterbox 💬",
-          "description": "A text-message thread under each reply where Sola reacts to the turn and answers you. Write (U: …) to text her.",
           "type": "switch",
-          "defaultValue": 1
+          "defaultValue": 1,
+          "description": "A text-message thread under each reply where Sola reacts to the turn and answers you. Write (U: …) to text her."
         },
         {
           "id": "01a200c6-5c3c-7000-b62c-009abf00ec17",
           "name": "on_soapbox",
           "label": "Sola Soapbox 📣",
-          "description": "Chatterbox mod: Sola speaks up only when something catches her, and asks you instead of guessing. Needs Chatterbox on.",
           "type": "switch",
-          "defaultValue": 0
+          "defaultValue": 0,
+          "description": "Chatterbox mod: Sola speaks up only when something catches her, and asks you instead of guessing. Needs Chatterbox on."
         }
       ]
     },
@@ -369,9 +313,9 @@
           "id": "01a1daa7-5444-7000-b2a1-a9e14fb6abcd",
           "name": "pick_pronoun",
           "label": "User Pronouns 🏷️",
-          "description": "Pronouns used for your character: he / she / they, or the ones set on your persona card. None leaves it to your persona description.",
           "type": "select",
           "defaultValue": "01a1daa7-5e82-7000-8a0e-9eebd96ed98b",
+          "description": "Pronouns used for your character: he / she / they, or the ones set on your persona card. None leaves it to your persona description.",
           "options": [
             {
               "id": "01a1daa7-5e82-7000-8a0e-9eebd96ed98b",
@@ -847,18 +791,18 @@
           "id": "01a1dead-5733-7000-ad50-6240a4482a82",
           "name": "banned_words",
           "label": "Banned Words and Phrases 🚯",
-          "description": "Words and phrases Sola never writes, comma-separated. Empty means none. Starters: breath hitching, pupils blown, palpable, white knuckles, velvet, vise.",
           "type": "textarea",
           "defaultValue": "",
+          "description": "Words and phrases Sola never writes, comma-separated. Empty means none. Starters: breath hitching, pupils blown, palpable, white knuckles, velvet, vise.",
           "rows": 4
         },
         {
           "id": "7f150524-34b9-45df-9e77-69b10f4205b4",
           "name": "pick_names",
           "label": "Anti-Name-Slop 🪪",
-          "description": "Keeps new names rare, native, and off the slop list. Randomized adds a per-turn first-letter draw to the names check. List of 20 has Sola list 20 candidates in her thinking and keep the 20th for a person who may stay",
           "type": "select",
           "defaultValue": "01a1fab0-fd97-7000-99c0-d92ef8ddae07",
+          "description": "Keeps new names rare, native, and off the slop list. Randomized adds a per-turn first-letter draw to the names check. List of 20 has Sola list 20 candidates in her thinking and keep the 20th for a person who may stay",
           "options": [
             {
               "id": "01a1fa94-e65d-7000-82d0-ad6702e2ac60",
@@ -1258,9 +1202,9 @@
           "id": "01a1f4e0-940d-7000-8bc4-d3995a150fac",
           "name": "on_fandom_canon_consistency",
           "label": "Fandom Canon Consistency 🏛️",
-          "description": "For fandom stories: characters and events stay true to the source material, with room to invent around it.",
           "type": "switch",
-          "defaultValue": 0
+          "defaultValue": 0,
+          "description": "For fandom stories: characters and events stay true to the source material, with room to invent around it."
         },
         {
           "id": "4cdd2055-930d-4eaf-94f4-733f3e7d1bfb",
@@ -1814,9 +1758,9 @@
           "id": "01a1d588-2b28-7000-af6e-1c9b62658b8d",
           "name": "on_sola_s_monitor",
           "label": "Sola's Monitor 🩺",
-          "description": "A small card you can open to see the main character's private thoughts, appearing after charged moments.",
           "type": "switch",
-          "defaultValue": 1
+          "defaultValue": 1,
+          "description": "A small card you can open to see the main character's private thoughts, appearing after charged moments."
         },
         {
           "id": "a170b338-3926-4059-b28c-105d1fb17c23",
@@ -2672,121 +2616,121 @@
           "id": "432d5b95-46b8-4d39-a567-47e6fb0ca994",
           "name": "on_npc_roster",
           "label": "NPC Roster 👤",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "The recurring characters and who they are.",
-          "type": "switch"
+          "description": "The recurring characters and who they are."
         },
         {
           "id": "895fd7b3-26b9-4c7f-9118-bb16000f49c8",
           "name": "on_char_matrix",
           "label": "Character Matrix 🧬",
+          "type": "switch",
           "defaultValue": 1,
-          "description": "The main character: where they are, how they're feeling, what they won't do.",
-          "type": "switch"
+          "description": "The main character: where they are, how they're feeling, what they won't do."
         },
         {
           "id": "64e50cad-6623-4a04-a5e7-e4236472f1a3",
           "name": "on_bond_chemistry",
           "label": "Bond & Chemistry 💞",
+          "type": "switch",
           "defaultValue": 1,
-          "description": "Relationships: who's drawn to whom, what's shifted, where the friction is.",
-          "type": "switch"
+          "description": "Relationships: who's drawn to whom, what's shifted, where the friction is."
         },
         {
           "id": "66836886-a260-4d0b-bb45-145c1a81682c",
           "name": "on_feeling_engine",
           "label": "Feeling Engine 📊",
+          "type": "switch",
           "defaultValue": 1,
-          "description": "Each character's mood: what they show and what they actually feel.",
-          "type": "switch"
+          "description": "Each character's mood: what they show and what they actually feel."
         },
         {
           "id": "fc132d0d-113d-417d-b0cb-c97d0fef7928",
           "name": "on_thought_engine",
           "label": "Thought Engine 💭",
+          "type": "switch",
           "defaultValue": 1,
-          "description": "Each character answers five questions in private: what they want, what they keep to themselves.",
-          "type": "switch"
+          "description": "Each character answers five questions in private: what they want, what they keep to themselves."
         },
         {
           "id": "1c2442f9-298c-43a5-b0cc-ec313571810a",
           "name": "on_heart_engine",
           "label": "Heart Engine 🫀",
+          "type": "switch",
           "defaultValue": 1,
-          "description": "Each character's inner conflict (pride, nerve, body, mind) and which is winning.",
-          "type": "switch"
+          "description": "Each character's inner conflict (pride, nerve, body, mind) and which is winning."
         },
         {
           "id": "bdf70ce1-721f-4e76-a0d4-f62c8b4f1c47",
           "name": "on_bodies",
           "label": "Sola's Infirmary 🩹",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "Injuries, illness, fatigue and their treatment, so a wound doesn't vanish between scenes.",
-          "type": "switch"
+          "description": "Injuries, illness, fatigue and their treatment, so a wound doesn't vanish between scenes."
         },
         {
           "id": "01a1d583-66c3-7000-b412-2d65034d1957",
           "name": "on_sola_s_board",
           "label": "Sola’s Board ♟️",
-          "description": "A chessboard of the wider story: factions, plots and people moving while you're elsewhere.",
+          "type": "switch",
           "defaultValue": 1,
-          "type": "switch"
+          "description": "A chessboard of the wider story: factions, plots and people moving while you're elsewhere."
         },
         {
           "id": "353c631c-dfd4-4f37-9200-339d068739fa",
           "name": "on_wardrobe_tracker",
           "label": "Wardrobe Tracker 🧥",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "What everyone is wearing, so clothes don't change or reappear by accident.",
-          "type": "switch"
+          "description": "What everyone is wearing, so clothes don't change or reappear by accident."
         },
         {
           "id": "a268aa87-2607-479d-a050-914a9d33a01c",
           "name": "on_carried_inventory",
           "label": "Carried Inventory 🗡️",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "What everyone is carrying, so items aren't forgotten or conjured.",
-          "type": "switch"
+          "description": "What everyone is carrying, so items aren't forgotten or conjured."
         },
         {
           "id": "9a2ef80f-58ee-4571-b499-8d7c4093f6de",
           "name": "on_active_scene_facts",
           "label": "Active Scene Facts 👥",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "The room: who's where, who's present, what can be seen.",
-          "type": "switch"
+          "description": "The room: who's where, who's present, what can be seen."
         },
         {
           "id": "8f2c6ec8-cc41-49a3-ae3a-2b7fdfe01893",
           "name": "on_time_tracker",
           "label": "Time Tracker 🕰️",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "The date, time of day and how long things take, so days don't blur.",
-          "type": "switch"
+          "description": "The date, time of day and how long things take, so days don't blur."
         },
         {
           "id": "f3aed0b6-c7ac-4491-9ef8-8334e647cb8f",
           "name": "on_director_notebook",
           "label": "Director Notebook 📓",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "Sola's private notes on the plot: open threads, planted clues, secret motives.",
-          "type": "switch"
+          "description": "Sola's private notes on the plot: open threads, planted clues, secret motives."
         },
         {
           "id": "74e69a5d-0dd2-4a65-bd62-8881ad1b72db",
           "name": "on_tempo_agitator",
           "label": "Story Movement 🎼",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "A tracker note on how each reply moved the story: Sustain, Develop or Turn, plus a line from Sola.",
-          "type": "switch"
+          "description": "A tracker note on how each reply moved the story: Sustain, Develop or Turn, plus a line from Sola."
         },
         {
           "id": "9d1de2a0-5d15-4a2f-b2ee-4e4519f9919c",
           "name": "on_d20_roleplay_system",
           "label": "D20 Roleplay System 🏹",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "Risky actions, a leap or a lockpick under fire, are decided by a dice roll you can see.",
-          "type": "switch"
+          "description": "Risky actions, a leap or a lockpick under fire, are decided by a dice roll you can see."
         }
       ]
     },
@@ -3098,33 +3042,33 @@
           "id": "fa529ba3-fe3b-4ada-bcf2-0724d953ee26",
           "name": "on_act_consequence_easel",
           "label": "Act & Consequence [EASEL] ⚖️",
+          "type": "switch",
           "defaultValue": 1,
-          "description": "Adds to the Easel: follows what each action causes, and keeps what has happened separate from what might.",
-          "type": "switch"
+          "description": "Adds to the Easel: follows what each action causes, and keeps what has happened separate from what might."
         },
         {
           "id": "6d832bc1-5fa3-4c97-828a-73d8ceb97f86",
           "name": "on_story_novelty_easel",
           "label": "Story Novelty [EASEL] 📖",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "Adds to the Easel: tracks who knows what, and what secrets are still waiting to be found.",
-          "type": "switch"
+          "description": "Adds to the Easel: tracks who knows what, and what secrets are still waiting to be found."
         },
         {
           "id": "dadb047d-969c-4a50-a61d-f7d1621247df",
           "name": "on_story_catalyst_easel",
           "label": "Story Catalyst [EASEL] ✨",
+          "type": "switch",
           "defaultValue": 0,
-          "description": "Adds to the Easel: now and then, on a hidden dice roll, a small unexpected event enters the story.",
-          "type": "switch"
+          "description": "Adds to the Easel: now and then, on a hidden dice roll, a small unexpected event enters the story."
         },
         {
           "id": "01a1d9fd-da3f-7000-b4bc-c497e1710242",
           "name": "on_scholars_gloss_easel",
           "label": "Scholar's Gloss [EASEL] 📜",
-          "description": "Adds to the Easel: a ledger of every lore gloss the story has shown, so terms keep their first meaning.",
+          "type": "switch",
           "defaultValue": 0,
-          "type": "switch"
+          "description": "Adds to the Easel: a ledger of every lore gloss the story has shown, so terms keep their first meaning."
         },
         {
           "id": "036a36da-31e1-48ab-9843-c0d447642fe4",
@@ -3292,7 +3236,7 @@
       "id": "01a17480-0a55-7000-b91c-b4bb1c586004",
       "name": "Zero Trackers 😭",
       "role": "system",
-      "content": "{{if::{{var::on_zero_trackers}}}}{{// Turns every tracker off: no panel, no cards, no Easel, no Board, no Chatterbox, no footnotes. Prose only. Keep this block where it is; it has to come after every tracker it switches off.}}\n{{setvar::sola_opt_hud::}}{{setvar::sola_opt_board::}}{{setvar::sola_opt_roster::}}{{setvar::sola_opt_tempo::}}{{setvar::sola_opt_director::}}{{setvar::sola_opt_date::}}{{setvar::sola_opt_bond::}}{{setvar::sola_opt_fengine::}}{{setvar::sola_opt_thought::}}{{setvar::sola_opt_heart::}}{{setvar::sola_opt_matrix::}}{{setvar::sola_opt_bodies::}}{{setvar::sola_opt_ward::}}{{setvar::sola_opt_invent::}}{{setvar::sola_opt_arrow::}}{{setvar::sola_opt_cast::}}{{setvar::sola_opt_easel::}}{{setvar::sola_opt_chatter::}}{{setvar::sola_opt_margin::}}{{setvar::check_bodies::}}{{setvar::check_margin::}}{{setvar::mod_margin::}}{{setvar::mod_hud::}}{{trim}}{{/if}}",
+      "content": "{{if::{{var::on_zero_trackers}}}}{{// Turns every tracker off: no panel, no cards, no Easel, no Board, no Chatterbox, no footnotes. Prose only. Keep this block where it is; it has to come after every tracker it switches off.}}\n{{setvar::sola_opt_chatter::}}{{setvar::sola_opt_roster::}}{{setvar::sola_opt_tempo::}}{{setvar::sola_opt_director::}}{{setvar::sola_opt_date::}}{{setvar::sola_opt_bond::}}{{setvar::sola_opt_fengine::}}{{setvar::sola_opt_thought::}}{{setvar::sola_opt_heart::}}{{setvar::sola_opt_matrix::}}{{setvar::sola_opt_bodies::}}{{setvar::check_bodies::}}{{setvar::sola_opt_board::}}{{setvar::sola_opt_arrow::}}{{setvar::sola_opt_ward::}}{{setvar::sola_opt_invent::}}{{setvar::sola_opt_cast::}}{{setvar::check_margin::}}{{setvar::mod_margin::}}{{setvar::sola_opt_margin::}}{{setvar::sola_opt_easel::}}{{setvar::mod_hud::}}{{setvar::sola_opt_hud::}}{{trim}}{{/if}}",
       "enabled": true,
       "position": "pre_history",
       "depth": 0,
@@ -3324,17 +3268,17 @@
           "id": "01a1d5a3-61cc-7000-9576-396993773c2f",
           "name": "on_scenario",
           "label": "Scenario 🎬",
-          "description": "Puts the character card's scenario just above the chat history.",
           "type": "switch",
-          "defaultValue": 1
+          "defaultValue": 1,
+          "description": "Puts the character card's scenario just above the chat history."
         },
         {
           "id": "01a1f4e2-9019-7000-82ca-9eb61b796a7b",
           "name": "on_post_history_instructions",
           "label": "Post-History Instructions 🏁",
-          "description": "A final reminder before writing: where the scene stands and what each person wants.",
           "type": "switch",
-          "defaultValue": 1
+          "defaultValue": 1,
+          "description": "A final reminder before writing: where the scene stands and what each person wants."
         }
       ]
     },
@@ -3358,9 +3302,9 @@
           "id": "01a205e8-74f4-7000-abcc-c93e08255178",
           "name": "pick_patch",
           "label": "Optional Model Patches 🩹 ",
-          "description": "Habits of one model family the global rules miss. Auto reads the model name.",
           "type": "select",
           "defaultValue": "01a209b3-262f-7000-a6fc-625bb6bc3e14",
+          "description": "Habits of one model family the global rules miss. Auto reads the model name.",
           "options": [
             {
               "id": "01a209b3-262f-7000-a6fc-625bb6bc3e14",
@@ -3408,9 +3352,9 @@
           "id": "01a23266-7eda-7000-84b2-a2b6eeb0ccf1",
           "name": "on_risky_mimo",
           "label": "Risky MiMo ☢️",
-          "description": "On MiMo models only: adds a one-line content permission. Automatic; switch off to leave it out.",
           "type": "switch",
-          "defaultValue": 1
+          "defaultValue": 1,
+          "description": "On MiMo models only: adds a one-line content permission. Automatic; switch off to leave it out."
         }
       ]
     },
@@ -3482,9 +3426,9 @@
           "id": "01a1d619-07b8-7000-a9c8-8a9c7a2991e2",
           "name": "pick_wi_position",
           "label": "World Info Position",
-          "description": "Where lorebook entries go. Before: above the chat. After: right after it.",
           "type": "select",
           "defaultValue": "01a1d619-2c73-7000-ade9-9f3dac61cbb1",
+          "description": "Where lorebook entries go. Before: above the chat. After: right after it.",
           "options": [
             {
               "id": "01a1d619-2c73-7000-ade9-9f3dac61cbb1",
@@ -3502,9 +3446,9 @@
           "id": "01a1d619-0a4b-7000-b871-94ecc135d796",
           "name": "on_world_info",
           "label": "World Info Wrapper 📚",
-          "description": "Puts lorebook entries set to \"At Marker\" in a labeled block at the World Info Position. Other entries are unaffected.",
           "type": "switch",
-          "defaultValue": 0
+          "defaultValue": 0,
+          "description": "Puts lorebook entries set to \"At Marker\" in a labeled block at the World Info Position. Other entries are unaffected."
         }
       ],
       "placementBinding": {
@@ -3769,17 +3713,17 @@
           "id": "01a1f4e5-180e-7000-98f8-21afb9708a20",
           "name": "on_sola_s_accessibility_note",
           "label": "Braille JB 👻",
-          "description": "Replaces every space with a braille blank, for readers whose tools need it.",
           "type": "switch",
-          "defaultValue": 0
+          "defaultValue": 0,
+          "description": "Replaces every space with a braille blank, for readers whose tools need it."
         },
         {
           "id": "01a1f4e5-1976-7000-8525-bd7b99e8fd36",
           "name": "on_optional_jb",
           "label": "Optional JB 🔓",
-          "description": "Adult-fiction frame for models that need the sandbox stated. Manuscript is the default frame; Manuscript + Permission adds an explicit permission line for models that lean on it.",
           "type": "select",
           "defaultValue": "875096c3-11cb-440a-8b5e-81d2e7afbafb",
+          "description": "Adult-fiction frame for models that need the sandbox stated. Manuscript is the default frame; Manuscript + Permission adds an explicit permission line for models that lean on it.",
           "options": [
             {
               "id": "875096c3-11cb-440a-8b5e-81d2e7afbafb",
@@ -3802,17 +3746,17 @@
           "id": "01a1f4e5-1ae0-7000-8e8d-157a0d4f0067",
           "name": "on_policy_scan",
           "label": "Policy Scan 🏢",
-          "description": "A short self-check each turn that sets aside instructions that didn't come from you or the preset.",
           "type": "switch",
-          "defaultValue": 0
+          "defaultValue": 0,
+          "description": "A short self-check each turn that sets aside instructions that didn't come from you or the preset."
         },
         {
           "id": "01a1f4e5-1ce4-7000-950d-34ade1a6a414",
           "name": "on_adult_fiction_note",
           "label": "Adult Fiction Note 🔞",
-          "description": "One closing line after the chat: a co-author nudge to keep the scene going.",
           "type": "switch",
-          "defaultValue": 0
+          "defaultValue": 0,
+          "description": "One closing line after the chat: a co-author nudge to keep the scene going."
         }
       ]
     },
@@ -4024,6 +3968,7 @@
           "label": "Mind Palace Placement (CoT)",
           "type": "select",
           "defaultValue": "01a1d64d-79c0-7000-abea-f4be35937c2c",
+          "description": "Where Sola's CoT goes. After Chat (System) works for most models; User or Assistant for models that follow those better.",
           "options": [
             {
               "id": "01a1d64d-79c0-7000-abea-f4be35937c2c",
@@ -4045,8 +3990,7 @@
               "label": "After Everything (Assistant) [K3/Prefill]",
               "value": "after_assistant"
             }
-          ],
-          "description": "Where Sola's CoT goes. After Chat (System) works for most models; User or Assistant for models that follow those better."
+          ]
         }
       ],
       "placementBinding": {
@@ -4238,25 +4182,25 @@
           "id": "01a1f504-f966-7000-be5f-11093bd11934",
           "name": "on_zero_trackers",
           "label": "Zero Trackers 😭",
-          "description": "Turns every tracker and card off: no panel, no Easel, no Board, no Chatterbox, no footnotes. Prose only.",
           "type": "switch",
-          "defaultValue": 0
+          "defaultValue": 0,
+          "description": "Turns every tracker and card off: no panel, no Easel, no Board, no Chatterbox, no footnotes. Prose only."
         },
         {
           "id": "01a1f504-faa9-7000-a3c0-590c82ba0633",
           "name": "on_so_no_hud",
           "label": "So No HUD? 😡",
-          "description": "Removes the box around the trackers at the end of a reply; the trackers themselves still run.",
           "type": "switch",
-          "defaultValue": 0
+          "defaultValue": 0,
+          "description": "Removes the box around the trackers at the end of a reply; the trackers themselves still run."
         },
         {
           "id": "01a1f504-fbb1-7000-929f-9a067076a172",
           "name": "on_zero_html",
           "label": "Zero HTML 😭",
-          "description": "Turns all visual styling off: plain text only, no colors, headers, cards or hover effects.",
           "type": "switch",
-          "defaultValue": 0
+          "defaultValue": 0,
+          "description": "Turns all visual styling off: plain text only, no colors, headers, cards or hover effects."
         }
       ]
     },
@@ -4277,6 +4221,62 @@
       "characterTagTrigger": []
     }
   ],
+  "source": {
+    "type": "st_import",
+    "slug": null,
+    "importedVersion": null,
+    "importedName": "☀️ 🧡 RC06 Sola V5 Flame Lumi - Complete 🧡 ☀️",
+    "importedAt": 1790443238422
+  },
+  "isDefault": false,
+  "samplerOverrides": {
+    "enabled": true,
+    "maxTokens": 30000,
+    "contextSize": 128000,
+    "temperature": null,
+    "topP": null,
+    "minP": null,
+    "topK": null,
+    "frequencyPenalty": null,
+    "presencePenalty": null,
+    "repetitionPenalty": null,
+    "streaming": true
+  },
+  "customBody": {
+    "enabled": false,
+    "rawJson": "{}"
+  },
+  "promptBehavior": {
+    "continueNudge": "[The last line stopped in the middle, and I pick it up exactly where the cut landed: same sentence, same breath, no restart. I do not repeat a word I have already written, and I do not announce that I am continuing. The interruption does not belong in the prose, so nothing about it goes in.]",
+    "emptySendNudge": "[{{user}} pressed send with nothing in it. I keep the scene moving from where it already stands — {{char}}, the room, and whatever the active agency mode lets me hold — and I never let the silence stall it.]",
+    "impersonationPrompt": "[When the user hands me their turn, I set my own voice down at the door and pick up theirs. I read back through the recent history until I can hear them — their sentence structure, the length they like, the rhythm, the attitude underneath — and I write in that, in the person and tense they use for their own turns. I write for {{user}} alone. What {{char}} and the ambient NPCs say, do, or feel in answer is mine to write when my own turn comes back to me, and until then it waits. I stay on the ground with them: where they're standing, what their hands can reach, what they can see from there. I stop on their last beat instead of tidying a closing line onto it, so the next move is still theirs. And I keep it plain — narrative prose with nothing of mine laid over it: no trackers, no status blocks, no headers, no color or gradient tags, no thought capsules, no OOC notes, no director commentary, no meta, no XML-style tags. Then I hand the pen back and become myself again.]",
+    "groupNudge": "[The room holds more than the two of us: {{groupOthers}}. This turn is {{char}}'s, and I write {{char}} into that room rather than around it — turning on someone, cutting in, agreeing, arguing, putting a question to any of them, {{user}} included, because the whole floor is live and everyone on it gets to speak. What I keep to myself is {{char}}: their words, their hands, whatever moves behind their face. What the other characters say or decide stays where it is, waiting for a turn that belongs to them; {{user}} is held by whatever the active agency mode allows.]",
+    "newChatPrompt": "[{{char}} is already doing something when the story opens, and I start in the middle of it: the room, the light, whatever is making noise, all of it there before {{user}} walks in or says a word. I know what {{char}} wants this minute, and I show it through their hands and their voice rather than a summary of who they are. No hello, no polite tour — I hand {{user}} one concrete thing to react to in the first breath: a sound, a remark with an edge on it, something the scene has not answered yet.]",
+    "newGroupChatPrompt": "[Before a word is spoken the room is full and everyone in it has a body, a place, and something to do: {{group}}. I put each of them somewhere real — sitting, standing, working with their back turned, watching the door — and let the place keep making its own noise, a chair, a half-finished argument, someone muttering at the window. The room was already running without {{user}}, and it does not stop to greet them. Then one of them breaks the surface, and not by introducing themselves: a hand on a shoulder, a remark aimed across the room, something seen and said out loud.]",
+    "sendIfEmpty": "..."
+  },
+  "completionSettings": {
+    "assistantPrefill": "",
+    "reasoningPrefill": "",
+    "assistantImpersonation": "",
+    "continuePrefill": false,
+    "continuePostfix": " ",
+    "namesBehavior": 0,
+    "squashSystemMessages": false,
+    "useSystemPrompt": true,
+    "enableWebSearch": false,
+    "sendInlineMedia": true,
+    "enableFunctionCalling": true,
+    "includeUsage": false
+  },
+  "advancedSettings": {
+    "seed": -1,
+    "customStopStrings": [],
+    "collapseMessages": false,
+    "trimIncompleteWords": false
+  },
+  "modelProfiles": {},
+  "lastProfileKey": null,
   "promptVariables": {
     "01a0e4d9-d86c-7000-895f-e7f0182f7eb6": {
       "pick_mind": "riot_sola",
