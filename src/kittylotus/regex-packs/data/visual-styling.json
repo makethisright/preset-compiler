@@ -1,0 +1,664 @@
+[
+  {
+    "key": "visual_styling:visuals_vt_ancient_0",
+    "_origOrder": 90,
+    "actions": [],
+    "description": "Theme-safe single-span [[vt:ancient]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[vt:ancient\\]\\]([\\s\\S]*?)\\[\\[/vt(?::ancient)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VT · Ancient",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-family:\"Cinzel\",Georgia,\"Times New Roman\",serif;color:#d4af37;letter-spacing:.055em;font-style:italic;text-shadow:0 0 .08em currentColor;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 220,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_vt_neon_1",
+    "_origOrder": 91,
+    "actions": [],
+    "description": "Theme-safe single-span [[vt:neon]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[vt:neon\\]\\]([\\s\\S]*?)\\[\\[/vt(?::neon)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VT · Neon",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-family:ui-monospace,\"SFMono-Regular\",Consolas,\"Courier New\",monospace;color:#4deaff;letter-spacing:.035em;text-shadow:0 0 .14em currentColor,0 0 .42em currentColor;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 223,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_vt_handwritten_2",
+    "_origOrder": 92,
+    "actions": [],
+    "description": "Theme-safe single-span [[vt:handwritten]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[vt:handwritten\\]\\]([\\s\\S]*?)\\[\\[/vt(?::handwritten)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VT · Handwritten",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-family:\"Segoe Print\",\"Bradley Hand\",cursive;color:#d7b48a;font-size:.94em;font-style:italic;opacity:.92;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 224,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_vt_digital_3",
+    "_origOrder": 93,
+    "actions": [],
+    "description": "Theme-safe single-span [[vt:digital]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[vt:digital\\]\\]([\\s\\S]*?)\\[\\[/vt(?::digital)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VT · Digital",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-family:\"Courier New\",ui-monospace,monospace;color:#63ff7a;letter-spacing:.025em;text-shadow:0 0 .12em currentColor;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 226,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_vt_weathered_4",
+    "_origOrder": 94,
+    "actions": [],
+    "description": "Theme-safe single-span [[vt:weathered]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[vt:weathered\\]\\]([\\s\\S]*?)\\[\\[/vt(?::weathered)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VT · Weathered",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;color:#a99582;opacity:.72;font-style:italic;letter-spacing:.018em;text-decoration-thickness:.06em;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 227,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_vt_blood_5",
+    "_origOrder": 95,
+    "actions": [],
+    "description": "Theme-safe single-span [[vt:blood]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[vt:blood\\]\\]([\\s\\S]*?)\\[\\[/vt(?::blood)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VT · Blood",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-family:Georgia,\"Times New Roman\",serif;color:#a83b3b;font-style:italic;opacity:.94;text-shadow:.035em .045em .025em currentColor;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 229,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_arcane_6",
+    "_origOrder": 97,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:arcane]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:arcane\\]\\]([\\s\\S]*?)\\[\\[/ve(?::arcane)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Arcane",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-style:italic;letter-spacing:.028em;text-shadow:0 0 .16em currentColor,0 0 .46em currentColor;'>$1</span>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 230,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_surge_7",
+    "_origOrder": 98,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:surge]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:surge\\]\\]([\\s\\S]*?)\\[\\[/ve(?::surge)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Surge",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;letter-spacing:.018em;text-shadow:-.028em 0 currentColor,.028em 0 currentColor,0 0 .18em currentColor;'>$1</span>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 232,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_memory_8",
+    "_origOrder": 99,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:memory]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:memory\\]\\]([\\s\\S]*?)\\[\\[/ve(?::memory)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Memory",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;opacity:.62;font-style:italic;text-shadow:.035em .025em .12em currentColor;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 233,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_crossed_9",
+    "_origOrder": 100,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:crossed]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:crossed\\]\\]([\\s\\S]*?)\\[\\[/ve(?::crossed)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Crossed",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;opacity:.72;text-decoration:line-through;text-decoration-thickness:.07em;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 235,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_fear_10",
+    "_origOrder": 101,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:fear]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:fear\\]\\]([\\s\\S]*?)\\[\\[/ve(?::fear)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Fear",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-style:italic;letter-spacing:.045em;text-shadow:0 0 .11em currentColor;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 236,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_haze_11",
+    "_origOrder": 102,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:haze]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:haze\\]\\]([\\s\\S]*?)\\[\\[/ve(?::haze)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Haze",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;opacity:.72;filter:blur(.35px);'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 238,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_rage_12",
+    "_origOrder": 103,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:rage]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:rage\\]\\]([\\s\\S]*?)\\[\\[/ve(?::rage)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Rage",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-style:italic;letter-spacing:.012em;text-shadow:-.035em 0 currentColor,.035em 0 currentColor;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 239,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_whisper_13",
+    "_origOrder": 105,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:whisper]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:whisper\\]\\]([\\s\\S]*?)\\[\\[/ve(?::whisper)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Whisper",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-size:.9em;letter-spacing:.055em;opacity:.72;font-style:italic;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 241,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_chaos_14",
+    "_origOrder": 106,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:chaos]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:chaos\\]\\]([\\s\\S]*?)\\[\\[/ve(?::chaos)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Chaos",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;opacity:.94;filter:blur(.12px);text-shadow:.035em 0 currentColor,-.025em .015em currentColor;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 242,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_corruption_15",
+    "_origOrder": 107,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:corruption]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:corruption\\]\\]([\\s\\S]*?)\\[\\[/ve(?::corruption)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Corruption",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;opacity:.82;filter:blur(.22px);text-shadow:.04em 0 currentColor,-.04em 0 currentColor;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 243,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_ve_ghost_16",
+    "_origOrder": 108,
+    "actions": [],
+    "description": "Theme-safe single-span [[ve:ghost]] inline effect; preserves normal paragraph flow and inherited color.",
+    "disabled": false,
+    "find_regex": "\\[\\[ve:ghost\\]\\]([\\s\\S]*?)\\[\\[/ve(?::ghost)?\\]\\]",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VE · Ghost",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;opacity:.48;text-shadow:.055em 0 .08em currentColor,-.035em 0 .12em currentColor;'>$1</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 245,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_vd_shout_17",
+    "_origOrder": 109,
+    "actions": [],
+    "description": "Theme-safe single-span [[vd:shout]] dialogue effect. Collapses outer/inner legacy color wrappers into one span and preserves captured dialogue color.",
+    "disabled": false,
+    "find_regex": "(?:<font\\b[^>]*\\bcolor=[\\\"\\']([^\\\"\\']+)[\\\"\\'][^>]*>\\s*\\[\\[vd:shout\\]\\]([\\s\\S]*?)\\[\\[/vd(?::shout)?\\]\\]\\s*</font>|<span\\b[^>]*style=[\\\"\\'][^\\\"\\']*?\\bcolor\\s*:\\s*([^;\\\"\\']+)[^\\\"\\']*[\\\"\\'][^>]*>\\s*\\[\\[vd:shout\\]\\]([\\s\\S]*?)\\[\\[/vd(?::shout)?\\]\\]\\s*</span>|\\[\\[vd:shout\\]\\](?:<font\\b[^>]*\\bcolor=[\\\"\\']([^\\\"\\']+)[\\\"\\'][^>]*>([\\s\\S]*?)</font>|<span\\b[^>]*style=[\\\"\\'][^\\\"\\']*?\\bcolor\\s*:\\s*([^;\\\"\\']+)[^\\\"\\']*[\\\"\\'][^>]*>([\\s\\S]*?)</span>|([\\s\\S]*?))\\[\\[/vd(?::shout)?\\]\\])",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VD · Shout",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;letter-spacing:.032em;text-shadow:0 0 .08em currentColor;color:$1$3$5$7;'>$2$4$6$8$9</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 246,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_vd_whisper_18",
+    "_origOrder": 110,
+    "actions": [],
+    "description": "Theme-safe single-span [[vd:whisper]] dialogue effect. Collapses outer/inner legacy color wrappers into one span and preserves captured dialogue color.",
+    "disabled": false,
+    "find_regex": "(?:<font\\b[^>]*\\bcolor=[\\\"\\']([^\\\"\\']+)[\\\"\\'][^>]*>\\s*\\[\\[vd:whisper\\]\\]([\\s\\S]*?)\\[\\[/vd(?::whisper)?\\]\\]\\s*</font>|<span\\b[^>]*style=[\\\"\\'][^\\\"\\']*?\\bcolor\\s*:\\s*([^;\\\"\\']+)[^\\\"\\']*[\\\"\\'][^>]*>\\s*\\[\\[vd:whisper\\]\\]([\\s\\S]*?)\\[\\[/vd(?::whisper)?\\]\\]\\s*</span>|\\[\\[vd:whisper\\]\\](?:<font\\b[^>]*\\bcolor=[\\\"\\']([^\\\"\\']+)[\\\"\\'][^>]*>([\\s\\S]*?)</font>|<span\\b[^>]*style=[\\\"\\'][^\\\"\\']*?\\bcolor\\s*:\\s*([^;\\\"\\']+)[^\\\"\\']*[\\\"\\'][^>]*>([\\s\\S]*?)</span>|([\\s\\S]*?))\\[\\[/vd(?::whisper)?\\]\\])",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VD · Whisper",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-size:.92em;font-style:italic;opacity:.74;color:$1$3$5$7;'>$2$4$6$8$9</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 248,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "visual_styling:visuals_vd_snarl_19",
+    "_origOrder": 111,
+    "actions": [],
+    "description": "Theme-safe single-span [[vd:snarl]] dialogue effect. Collapses outer/inner legacy color wrappers into one span and preserves captured dialogue color.",
+    "disabled": false,
+    "find_regex": "(?:<font\\b[^>]*\\bcolor=[\\\"\\']([^\\\"\\']+)[\\\"\\'][^>]*>\\s*\\[\\[vd:snarl\\]\\]([\\s\\S]*?)\\[\\[/vd(?::snarl)?\\]\\]\\s*</font>|<span\\b[^>]*style=[\\\"\\'][^\\\"\\']*?\\bcolor\\s*:\\s*([^;\\\"\\']+)[^\\\"\\']*[\\\"\\'][^>]*>\\s*\\[\\[vd:snarl\\]\\]([\\s\\S]*?)\\[\\[/vd(?::snarl)?\\]\\]\\s*</span>|\\[\\[vd:snarl\\]\\](?:<font\\b[^>]*\\bcolor=[\\\"\\']([^\\\"\\']+)[\\\"\\'][^>]*>([\\s\\S]*?)</font>|<span\\b[^>]*style=[\\\"\\'][^\\\"\\']*?\\bcolor\\s*:\\s*([^;\\\"\\']+)[^\\\"\\']*[\\\"\\'][^>]*>([\\s\\S]*?)</span>|([\\s\\S]*?))\\[\\[/vd(?::snarl)?\\]\\])",
+    "flags": "gi",
+    "folder": "Visual Styling · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Visual Styling"
+      }
+    },
+    "min_depth": null,
+    "name": "💬 [VISUALS] VD · Snarl",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<span style='background:transparent;display:inline;font-style:italic;letter-spacing:.018em;text-shadow:.028em 0 currentColor;color:$1$3$5$7;'>$2$4$6$8$9</span>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 249,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  }
+]

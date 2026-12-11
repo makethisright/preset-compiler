@@ -161,8 +161,10 @@ async function runCli(): Promise<void> {
       stats.rawChars > stats.minifiedChars
         ? `, minified ${stats.rawChars.toLocaleString()} -> ${stats.minifiedChars.toLocaleString()} chars (-${Math.round(((stats.rawChars - stats.minifiedChars) / stats.rawChars) * 100)}%)`
         : '';
+    const regexNote =
+      stats.regexScriptsCount > 0 ? `, ${stats.regexScriptsCount} regex scripts` : '';
     console.log(
-      `Compiled "${preset.name}" (${stats.blocksCount} blocks, ${stats.uiVariablesCount} UI vars, ${stats.resetVariablesCount} reset vars${saved})`,
+      `Compiled "${preset.name}" (${stats.blocksCount} blocks, ${stats.uiVariablesCount} UI vars, ${stats.resetVariablesCount} reset vars${regexNote}${saved})`,
     );
     for (const file of result.writtenFiles) {
       const size = fs.statSync(file).size;

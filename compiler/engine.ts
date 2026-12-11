@@ -6,10 +6,13 @@ import type {
   LumiversePlacementBinding,
   LumiversePosition,
   LumiverseRawBlock,
+  LumiverseRegexScript,
   LumiverseRole,
   LumiverseSelectOption,
   LumiverseV1Preset,
   LumiverseVariableDef,
+  LumiverseVariableType,
+  LumiverseVariableValue,
 } from './types.ts';
 import { createIdResolver } from './uuid.ts';
 
@@ -34,15 +37,48 @@ export interface VariableInput {
   id?: string;
   name: string;
   label: string;
-  type: 'select' | 'switch' | 'textarea';
-  defaultValue: string | number;
+  type: LumiverseVariableType;
+  defaultValue?: LumiverseVariableValue;
+  /** Logical option `value` (or array for multiselect) resolved to its materialized option `id` */
+  defaultOption?: string | string[];
+  /** Optional saved preset override stored in `promptVariables` when distinct from `defaultValue` */
+  initialValue?: LumiverseVariableValue;
+  /** Logical option `value` (or array) for `promptVariables` when distinct from `defaultOption` */
+  initialOption?: string | string[];
   description?: string;
   options?:
     | Array<{ id?: string; label: string; value: string }>
     | ((rt: RenderContext) => Array<{ id?: string; label: string; value: string }>);
+  min?: number;
+  max?: number;
+  step?: number;
+  separator?: string;
   rows?: number;
   placeholder?: string;
 }
+
+export interface PlacementBindingInput {
+  /** Explicit variable UUID (legacy) or omit and set `variableName` for deterministic UUIDv5 resolution */
+  variableId?: string;
+  /** Logical variable name resolved automatically to its materialized UUID */
+  variableName?: string;
+  /** Keyed by explicit option ID or logical option `value` (resolved automatically to option ID) */
+  options: Record<
+    string,
+    {
+      role: LumiverseRole;
+      position: LumiversePosition;
+      depth: number;
+    }
+  >;
+}
+
+export type RegexScriptInput = Omit<LumiverseRegexScript, 'script_id'> & {
+  /** Stable logical key used for deterministic UUIDv5 `script_id` generation */
+  key?: string;
+  /** Optional explicit `script_id` override */
+  script_id?: string;
+};
 
 export interface BlockInput {
   /** Stable logical key (used for deterministic UUIDv5 generation & referencing) */
@@ -60,7 +96,7 @@ export interface BlockInput {
   injectionTrigger?: string[];
   categoryMode?: string | null;
   characterTagTrigger?: string[];
-  placementBinding?: LumiversePlacementBinding;
+  placementBinding?: PlacementBindingInput;
   stashId?: string;
   /** UI variables attached directly to this block */
   variables?: VariableInput[];
@@ -79,6 +115,12 @@ export interface GroupInput {
   depth?: number;
   enabled?: boolean;
   isLocked?: boolean;
+  color?: string | null;
+  categoryMode?: string | null;
+  injectionTrigger?: string[];
+  characterTagTrigger?: string[];
+  /** Auto-generate `savedChildEnabled` map from materialized child blocks */
+  savedChildEnabled?: boolean;
   /** Optional header content (static or Pass-2 renderer, e.g. Block 00 state reset!) */
   content?: string | ((rt: RenderContext) => string);
   /** UI variables attached to this category group */
@@ -180,6 +222,7 @@ export interface PresetMetadata {
   advancedSettings?: Record<string, unknown>;
   modelProfiles?: Record<string, unknown>;
   lastProfileKey?: string | null;
+  extensions?: Record<string, unknown>;
 }
 
 export interface PresetDefinition {
@@ -188,7 +231,9 @@ export interface PresetDefinition {
   metadata: PresetMetadata;
   /** Top-level plugins composing the entire preset */
   plugins: Plugin[];
-  /** Optional explicit legacy UUID map (`"block:<key>"`, `"cat:<key>"`, `"var:<cat>:<name>"`, `"opt:<var>:<val>"`) */
+  /** Optional static or Pass-2 slot-collected regex scripts (emitted to `regex_scripts` & `extensions.regex_scripts`) */
+  regexScripts?: RegexScriptInput[] | ((rt: RenderContext) => RegexScriptInput[]);
+  /** Optional explicit legacy UUID map (`"block:<key>"`, `"cat:<key>"`, `"var:<cat>:<name>"`, `"opt:<var>:<val>"`, `"regex:<key>"`) */
   legacyIds?: Readonly<Record<string, string>>;
   /** Optional canonical ordering hint for Block 00 reset variables */
   resetVarOrder?: readonly string[];
@@ -218,6 +263,7 @@ export interface CompiledPreset {
     blocksCount: number;
     uiVariablesCount: number;
     resetVariablesCount: number;
+    regexScriptsCount: number;
     rawChars: number;
     minifiedChars: number;
   };
@@ -245,6 +291,9 @@ export function compilePreset(
   const groups: InternalGroup[] = [];
   const groupMap = new Map<string, InternalGroup>();
   const topBlocks: BlockInput[] = [];
+  const topLevelEntries: Array<
+    { kind: 'group'; group: InternalGroup } | { kind: 'block'; block: BlockInput }
+  > = [];
   const slotData = new Map<string, Array<{ item: unknown; order: number; seq: number }>>();
   const explicitResetVars = new Set<string>();
   let emitSeq = 0;
@@ -286,10 +335,18 @@ export function compilePreset(
         };
         groups.push(grp);
         groupMap.set(spec.key, grp);
+        topLevelEntries.push({ kind: 'group', group: grp });
       } else {
         // Merge extra metadata if re-opened
         if (spec.content !== undefined) grp.spec.content = spec.content;
         if (spec.variableOrder) grp.spec.variableOrder = spec.variableOrder;
+        if (spec.savedChildEnabled !== undefined) grp.spec.savedChildEnabled = spec.savedChildEnabled;
+        if (spec.color !== undefined) grp.spec.color = spec.color;
+        if (spec.categoryMode !== undefined) grp.spec.categoryMode = spec.categoryMode;
+        if (spec.injectionTrigger !== undefined) grp.spec.injectionTrigger = spec.injectionTrigger;
+        if (spec.characterTagTrigger !== undefined) {
+          grp.spec.characterTagTrigger = spec.characterTagTrigger;
+        }
         for (const v of spec.variables ?? []) {
           if (!grp.variables.some((e) => e.name === v.name)) grp.variables.push(v);
         }
@@ -307,6 +364,7 @@ export function compilePreset(
     },
     block(spec: BlockInput) {
       topBlocks.push(spec);
+      topLevelEntries.push({ kind: 'block', block: spec });
     },
     emit<T>(slot: Slot<T>, item: T, order = 1000) {
       const list = slotData.get(slot.name) ?? [];
@@ -446,45 +504,182 @@ export function compilePreset(
   // ==========================================================================
   // Pass 2: Materialize LumiverseRawBlock[] with deterministic UUIDv5s & minify
   // ==========================================================================
+  interface MaterializedVarBag {
+    defs: LumiverseVariableDef[];
+    initialValues: Record<string, LumiverseVariableValue>;
+  }
+
+  const allMaterializedVarsByName = new Map<string, LumiverseVariableDef>();
+
+  const resolveOptionRef = (
+    ref: string,
+    options: LumiverseSelectOption[] | undefined,
+    context: { code: string; source: string; label: string },
+  ): string => {
+    if (!options || options.length === 0) {
+      diagnostics.push({
+        level: 'error',
+        code: context.code,
+        source: context.source,
+        message: `${context.label} "${ref}" cannot be resolved because no options are defined.`,
+      });
+      return ref;
+    }
+    const byValue = options.find((o) => o.value === ref);
+    if (byValue) return byValue.id;
+    const byId = options.find((o) => o.id === ref);
+    if (byId) return byId.id;
+    diagnostics.push({
+      level: 'error',
+      code: context.code,
+      source: context.source,
+      message: `${context.label} "${ref}" does not match any option value or id.`,
+    });
+    return ref;
+  };
+
+  const resolveOptionOrList = (
+    ref: string | string[],
+    options: LumiverseSelectOption[] | undefined,
+    context: { code: string; source: string; label: string },
+  ): string | string[] =>
+    Array.isArray(ref)
+      ? ref.map((item) => resolveOptionRef(item, options, context))
+      : resolveOptionRef(ref, options, context);
+
+  const fallbackDefaultValue = (type: VariableInput['type']): LumiverseVariableValue => {
+    if (type === 'multiselect') return [];
+    if (type === 'switch' || type === 'number' || type === 'slider') return 0;
+    return '';
+  };
+
   const materializeVars = (
     ownerKey: string,
     vars?: VariableInput[],
-  ): LumiverseVariableDef[] | undefined => {
+  ): MaterializedVarBag | undefined => {
     if (!vars || vars.length === 0) return undefined;
-    return vars.map((v) => {
-      const defVar: LumiverseVariableDef = {
-        id: resolveId('var', `${ownerKey}:${v.name}`, v.id),
-        name: v.name,
-        label: v.label,
-        type: v.type,
-        defaultValue: v.defaultValue,
-      };
-      if (v.description !== undefined) defVar.description = v.description;
+    const initialValues: Record<string, LumiverseVariableValue> = {};
+    const defs = vars.map((v) => {
+      let options: LumiverseSelectOption[] | undefined;
       if (v.options !== undefined) {
         const resolvedOptions = typeof v.options === 'function' ? v.options(rt) : v.options;
-        defVar.options = resolvedOptions.map((o): LumiverseSelectOption => ({
+        options = resolvedOptions.map((o): LumiverseSelectOption => ({
           id: resolveId('opt', `${v.name}:${o.value}`, o.id),
           label: o.label,
           value: o.value,
         }));
       }
+
+      const defaultValue: LumiverseVariableValue =
+        v.defaultOption !== undefined
+          ? resolveOptionOrList(v.defaultOption, options, {
+              code: 'UNRESOLVED_OPTION_REF',
+              source: `${ownerKey}:${v.name}`,
+              label: `Variable "${v.name}" defaultOption`,
+            })
+          : (v.defaultValue ?? fallbackDefaultValue(v.type));
+
+      const initialValue: LumiverseVariableValue =
+        v.initialOption !== undefined
+          ? resolveOptionOrList(v.initialOption, options, {
+              code: 'UNRESOLVED_OPTION_REF',
+              source: `${ownerKey}:${v.name}`,
+              label: `Variable "${v.name}" initialOption`,
+            })
+          : v.initialValue !== undefined
+            ? v.initialValue
+            : defaultValue;
+
+      const defVar: LumiverseVariableDef = {
+        id: resolveId('var', `${ownerKey}:${v.name}`, v.id),
+        name: v.name,
+        label: v.label,
+        type: v.type,
+        defaultValue,
+      };
+      if (v.description !== undefined) defVar.description = v.description;
+      if (options !== undefined) defVar.options = options;
+      if (v.min !== undefined) defVar.min = v.min;
+      if (v.max !== undefined) defVar.max = v.max;
+      if (v.step !== undefined) defVar.step = v.step;
+      if (v.separator !== undefined) defVar.separator = v.separator;
       if (v.rows !== undefined) defVar.rows = v.rows;
       if (v.placeholder !== undefined) defVar.placeholder = v.placeholder;
+
+      if (allMaterializedVarsByName.has(v.name)) {
+        diagnostics.push({
+          level: 'error',
+          code: 'DUPLICATE_VARIABLE_NAME',
+          source: ownerKey,
+          message: `Duplicate UI variable name "${v.name}" declared on "${ownerKey}".`,
+        });
+      }
+      initialValues[v.name] = initialValue;
+      allMaterializedVarsByName.set(v.name, defVar);
       return defVar;
     });
+    return { defs, initialValues };
+  };
+
+  const pendingPlacementBindings: Array<{
+    block: LumiverseRawBlock;
+    input: PlacementBindingInput;
+    localVars?: LumiverseVariableDef[];
+  }> = [];
+
+  const resolvePlacementBinding = (
+    blockName: string,
+    input: PlacementBindingInput,
+    localVars?: LumiverseVariableDef[],
+  ): LumiversePlacementBinding => {
+    const targetVar = input.variableName
+      ? (localVars?.find((v) => v.name === input.variableName) ??
+        allMaterializedVarsByName.get(input.variableName))
+      : input.variableId
+        ? (localVars?.find((v) => v.id === input.variableId) ??
+          [...allMaterializedVarsByName.values()].find((v) => v.id === input.variableId))
+        : undefined;
+
+    if (!targetVar) {
+      if (input.variableName) {
+        diagnostics.push({
+          level: 'error',
+          code: 'UNRESOLVED_PLACEMENT_VAR',
+          source: blockName,
+          message: `placementBinding on "${blockName}" references unknown variable "${input.variableName}".`,
+        });
+      } else {
+        diagnostics.push({
+          level: 'warning',
+          code: 'UNRESOLVED_PLACEMENT_VAR',
+          source: blockName,
+          message: `placementBinding on "${blockName}" references unmatched variableId "${input.variableId ?? ''}".`,
+        });
+      }
+      return { variableId: input.variableId ?? '', options: { ...input.options } };
+    }
+
+    const resolvedOptions: LumiversePlacementBinding['options'] = {};
+    for (const [optKey, placement] of Object.entries(input.options)) {
+      const resolvedKey = resolveOptionRef(optKey, targetVar.options, {
+        code: 'UNRESOLVED_PLACEMENT_OPTION',
+        source: blockName,
+        label: `placementBinding option on "${blockName}" (variable "${targetVar.name}")`,
+      });
+      resolvedOptions[resolvedKey] = placement;
+    }
+    return { variableId: targetVar.id, options: resolvedOptions };
   };
 
   const blocks: LumiverseRawBlock[] = [];
-  const promptVariables: Record<string, Record<string, string | number>> = {};
+  const promptVariables: Record<string, Record<string, LumiverseVariableValue>> = {};
   const seenBlockIds = new Set<string>();
   let rawChars = 0;
   let minifiedChars = 0;
 
-  const recordPromptVars = (blockId: string, vars?: LumiverseVariableDef[]) => {
-    if (!vars || vars.length === 0) return;
-    const bag: Record<string, string | number> = {};
-    for (const v of vars) bag[v.name] = v.defaultValue;
-    promptVariables[blockId] = bag;
+  const recordPromptVars = (blockId: string, bag?: MaterializedVarBag) => {
+    if (!bag || bag.defs.length === 0) return;
+    promptVariables[blockId] = { ...bag.initialValues };
   };
 
   const pushBlock = (b: LumiverseRawBlock) => {
@@ -506,14 +701,18 @@ export function compilePreset(
     return final;
   };
 
-  const materializeChild = (b: BlockInput, groupKey: string | null, groupId: string | null) => {
+  const materializeChild = (
+    b: BlockInput,
+    groupKey: string | null,
+    groupId: string | null,
+  ): LumiverseRawBlock | null => {
     const raw = renderedBlockContent.get(b) ?? '';
     // Skip empty dynamic blocks that intentionally opted out (e.g. turn rolls when 0 roll hooks exist)
-    if (typeof b.content === 'function' && raw.length === 0) return;
+    if (typeof b.content === 'function' && raw.length === 0) return null;
 
     const idKey = groupKey ? `${groupKey}:${b.key}` : b.key;
     const blockId = resolveId('block', idKey, b.id);
-    const vars = materializeVars(b.key, b.variables);
+    const varBag = materializeVars(b.key, b.variables);
 
     const out: LumiverseRawBlock = {
       id: blockId,
@@ -531,22 +730,35 @@ export function compilePreset(
       categoryMode: b.categoryMode ?? null,
       characterTagTrigger: b.characterTagTrigger ?? [],
     };
-    if (vars) {
-      out.variables = vars;
-      recordPromptVars(blockId, vars);
+    if (varBag) {
+      out.variables = varBag.defs;
+      recordPromptVars(blockId, varBag);
     }
-    if (b.placementBinding) out.placementBinding = b.placementBinding;
+    if (b.placementBinding) {
+      pendingPlacementBindings.push({
+        block: out,
+        input: b.placementBinding,
+        localVars: varBag?.defs,
+      });
+    }
     if (b.stashId) out.stashId = b.stashId;
     pushBlock(out);
+    return out;
   };
 
-  for (const grp of groups) {
+  for (const entry of topLevelEntries) {
+    if (entry.kind === 'block') {
+      materializeChild(entry.block, null, null);
+      continue;
+    }
+
+    const grp = entry.group;
     const catId = resolveId('cat', grp.spec.key, grp.spec.id);
     const rawHeader =
       typeof grp.spec.content === 'function'
         ? grp.spec.content(rt)
         : (grp.spec.content ?? '');
-    const catVars = materializeVars(grp.spec.key, grp.variables);
+    const catVarBag = materializeVars(grp.spec.key, grp.variables);
 
     const catBlock: LumiverseRawBlock = {
       id: catId,
@@ -558,26 +770,61 @@ export function compilePreset(
       depth: grp.spec.depth ?? 0,
       marker: 'category',
       isLocked: grp.spec.isLocked ?? false,
-      color: null,
-      injectionTrigger: [],
+      color: grp.spec.color ?? null,
+      injectionTrigger: grp.spec.injectionTrigger ?? [],
       group: null,
-      categoryMode: null,
-      characterTagTrigger: [],
+      categoryMode: grp.spec.categoryMode ?? null,
+      characterTagTrigger: grp.spec.characterTagTrigger ?? [],
     };
-    if (catVars) {
-      catBlock.variables = catVars;
-      recordPromptVars(catId, catVars);
+    if (catVarBag) {
+      catBlock.variables = catVarBag.defs;
+      recordPromptVars(catId, catVarBag);
     }
     pushBlock(catBlock);
 
+    const savedChildEnabled: Record<string, boolean> = {};
     for (const child of grp.blocks) {
-      materializeChild(child, grp.spec.key, catId);
+      const materialized = materializeChild(child, grp.spec.key, catId);
+      if (materialized && grp.spec.savedChildEnabled) {
+        savedChildEnabled[materialized.id] = materialized.enabled;
+      }
+    }
+    if (grp.spec.savedChildEnabled) {
+      catBlock.savedChildEnabled = savedChildEnabled;
     }
   }
 
-  for (const b of topBlocks) {
-    materializeChild(b, null, null);
+  // Resolve deferred placementBindings now that ALL block/group variables exist
+  for (const pending of pendingPlacementBindings) {
+    pending.block.placementBinding = resolvePlacementBinding(
+      pending.block.name,
+      pending.input,
+      pending.localVars,
+    );
   }
+
+  // Materialize optional regex_scripts (with stable, position-independent UUIDv5 script_id resolution)
+  const rawRegexInputs =
+    typeof def.regexScripts === 'function' ? def.regexScripts(rt) : (def.regexScripts ?? []);
+  const seenRegexIds = new Set<string>();
+  const materializedRegexScripts: LumiverseRegexScript[] = rawRegexInputs.map((r) => {
+    const { key, script_id, ...rest } = r;
+    const resolvedKey = key ?? `${r.folder ?? 'default'}:${r.name}`;
+    const resolvedId = resolveId('regex', resolvedKey, script_id);
+    if (resolvedId && seenRegexIds.has(resolvedId)) {
+      diagnostics.push({
+        level: 'error',
+        code: 'DUPLICATE_REGEX_SCRIPT_ID',
+        source: r.name,
+        message: `Duplicate regex script_id "${resolvedId}" on script "${r.name}" (provide a unique \`key\`).`,
+      });
+    }
+    if (resolvedId) seenRegexIds.add(resolvedId);
+    return {
+      ...rest,
+      script_id: resolvedId,
+    };
+  });
 
   // Run KV-cache hygiene audit
   diagnostics.push(...auditCacheHygiene(blocks, hygieneMode));
@@ -607,6 +854,17 @@ export function compilePreset(
     modelProfiles: meta.modelProfiles ?? {},
     lastProfileKey: meta.lastProfileKey ?? null,
     promptVariables,
+    ...(materializedRegexScripts.length > 0
+      ? {
+          regex_scripts: materializedRegexScripts,
+          extensions: {
+            ...(meta.extensions ?? {}),
+            regex_scripts: materializedRegexScripts,
+          },
+        }
+      : meta.extensions
+        ? { extensions: meta.extensions }
+        : {}),
   };
 
   return {
@@ -617,6 +875,7 @@ export function compilePreset(
       blocksCount: blocks.length,
       uiVariablesCount: uiVarNameSet.size,
       resetVariablesCount: finalResetVars.length,
+      regexScriptsCount: materializedRegexScripts.length,
       rawChars,
       minifiedChars,
     },

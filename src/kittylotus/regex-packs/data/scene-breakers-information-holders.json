@@ -1,0 +1,645 @@
+[
+  {
+    "key": "scene_breakers_information_holders:thoughts_remove_ephemeral_cutaways_from_prompt_0",
+    "_origOrder": 13,
+    "actions": [],
+    "description": "Keep reader-only passing thoughts out of subsequent prompt and recalled-memory context.",
+    "disabled": false,
+    "find_regex": "<!--[\\s\\u2800]*KL_THOUGHT_START[\\s\\u2800]*-->(?:(?!<!--[\\s\\u2800]*KL_THOUGHT_(?:START|END)[\\s\\u2800]*-->)[\\s\\S])*<!--[\\s\\u2800]*KL_THOUGHT_END[\\s\\u2800]*-->",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "imported_script_id": "kl-scene-thought-cleanup",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🧠 [Thoughts] Remove ephemeral cutaways from prompt",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "memory"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 9,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_exclude_reader_only_inserts_from_prompt_and_memory_1",
+    "_origOrder": 14,
+    "actions": [],
+    "description": "Remove completed subtext, rumor and explicitly counterfactual What If packets from subsequent prompt and recalled memory; canonical scene prose remains untouched.",
+    "disabled": false,
+    "find_regex": "(?:\\[KL_(SUBTEXT|RUMOR)_START\\](?:(?!\\[KL_(?:SUBTEXT|RUMOR)_(?:START|END)\\])[\\s\\S])*\\[KL_\\1_END\\]|<!--[\\s\\u2800]*KL_WHATIF_START[\\s\\u2800]*-->(?:(?!<!--[\\s\\u2800]*KL_WHATIF_(?:START|END)[\\s\\u2800]*-->)[\\s\\S])*<!--[\\s\\u2800]*KL_WHATIF_END[\\s\\u2800]*-->)",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-presentation-cleanup",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖 [Scene Breakers] Exclude reader-only inserts from prompt and memory",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "memory"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 10,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "scene_breakers_information_holders:thoughts_epigraph_reveal_2",
+    "_origOrder": 194,
+    "actions": [],
+    "description": "Ornate eye-medallion reliquary with native closed disclosure; subjective passing thought, not shared knowledge.",
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_THOUGHT_START\\s*-->\\s*\\{\\s*\"character\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"thought\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*\\}\\s*<!--\\s*KL_THOUGHT_END\\s*-->",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "imported_script_id": "kl-scene-thought",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🧠 [Thoughts] Epigraph reveal",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-epigraph-wrap\"><style>.kl-epigraph-wrap{margin:1.2em 0;font-family:Georgia,'Times New Roman',serif}.kl-epigraph-sum{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:.75em;letter-spacing:.15em;text-transform:uppercase;opacity:.65;transition:opacity .2s ease;user-select:none}.kl-epigraph-sum::-webkit-details-marker{display:none}.kl-epigraph-sum:hover{opacity:1}.kl-epigraph-page{margin-top:.8em;padding:3.5em 2em;background:rgba(128,128,128,.04);border-top:1px solid rgba(128,128,128,.2);border-bottom:1px solid rgba(128,128,128,.2);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.kl-epigraph-quote{font-size:1.3em;font-style:italic;line-height:1.6;max-width:80%;margin:.8em 0}.kl-epigraph-attr{font-size:.7em;letter-spacing:.2em;text-transform:uppercase;opacity:.5;margin-top:.5em;font-style:normal}@media(max-width:450px){.kl-epigraph-page{padding:2.2em 1em}.kl-epigraph-quote{max-width:100%}}@media(prefers-color-scheme:light){.kl-epigraph-wrap .kl-epigraph-page{background:rgba(250,248,252,.17);border-top-color:rgba(72,65,81,.26);border-bottom-color:rgba(72,65,81,.26)}}:is(html,body)[data-theme=\"light\"] .kl-epigraph-wrap .kl-epigraph-page,:is(html,body)[data-theme=\"lavender\"] .kl-epigraph-wrap .kl-epigraph-page{background:rgba(250,248,252,.17);border-top-color:rgba(72,65,81,.26);border-bottom-color:rgba(72,65,81,.26)}@media(prefers-reduced-motion:reduce){.kl-epigraph-sum{transition:none}}</style><details><summary class=\"kl-epigraph-sum\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M12 4v16M8 19h8M5 6c0 5 2.5 8 7 8s7-3 7-8\"/><circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\"/></svg><span>Automatic Thought // $1</span></summary><div class=\"kl-epigraph-page\"><svg width=\"28\" height=\"14\" viewBox=\"0 0 28 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.45\"><path d=\"M0 7h9M19 7h9M14 2l1.5 3.5L19 7l-3.5 1.5L14 12l-1.5-3.5L9 7l3.5-1.5z\"/></svg><div class=\"kl-epigraph-quote\">“$2”</div><div class=\"kl-epigraph-attr\">— $1</div></div></details></div>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 359,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_subtext_between_the_lines_validated_shell_3",
+    "_origOrder": 195,
+    "actions": [],
+    "description": "Render only a complete root with a title and exactly 1–3 fully shaped, bounded exchange packets; preserve those packets for the child renderer. No arbitrary body wildcard.",
+    "disabled": false,
+    "find_regex": "\\[KL_SUBTEXT_START\\][ \\t]*\\r?\\n\\{[ \\t]*\"title\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,52})\"[ \\t]*\\}[ \\t]*\\r?\\n((?:\\[KL_SUBTEXT_EXCHANGE_START\\][ \\t]*\\r?\\n\\{[ \\t]*\"moment\"[ \\t]*:[ \\t]*\"[^\"\\\\<>{}\\x00-\\x1f]{1,52}\"[ \\t]*,[ \\t]*\"speaker\"[ \\t]*:[ \\t]*\"[^\"\\\\<>{}\\x00-\\x1f]{1,40}\"[ \\t]*,[ \\t]*\"receiver\"[ \\t]*:[ \\t]*\"[^\"\\\\<>{}\\x00-\\x1f]{1,40}\"[ \\t]*,[ \\t]*\"quote\"[ \\t]*:[ \\t]*\"[^\"\\\\<>{}\\x00-\\x1f]{1,220}\"[ \\t]*,[ \\t]*\"reply\"[ \\t]*:[ \\t]*\"[^\"\\\\<>{}\\x00-\\x1f]{1,220}\"[ \\t]*,[ \\t]*\"intended\"[ \\t]*:[ \\t]*\"[^\"\\\\<>{}\\x00-\\x1f]{1,200}\"[ \\t]*,[ \\t]*\"received\"[ \\t]*:[ \\t]*\"[^\"\\\\<>{}\\x00-\\x1f]{1,200}\"[ \\t]*,[ \\t]*\"withheld\"[ \\t]*:[ \\t]*\"[^\"\\\\<>{}\\x00-\\x1f]{1,200}\"[ \\t]*\\}[ \\t]*\\r?\\n\\[KL_SUBTEXT_EXCHANGE_END\\][ \\t]*\\r?\\n){1,3})\\[KL_SUBTEXT_END\\]",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-subtext-shell",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] Subtext · Between the lines · validated shell",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-scene-shell kl-subtext\"><style>.kl-scene-shell{--kls-bg:#111016;--kls-panel:#1b1922;--kls-ink:#eee8f4;--kls-muted:#b5a9c4;--kls-violet:#a59bdc;--kls-cyan:#77bbc8;--kls-line:#48414f;display:block;max-width:820px;margin:20px auto;min-width:0;padding:1px;background:linear-gradient(132deg,rgba(165,155,220,.76) 0%,rgba(130,116,160,.24) 48%,rgba(119,187,200,.73) 100%);clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px));color:var(--fg,var(--kls-ink));font:14px/1.55 system-ui,sans-serif;box-sizing:border-box;overflow-wrap:anywhere;isolation:isolate}.kl-scene-shell *, .kl-scene-shell *::before,.kl-scene-shell *::after{box-sizing:border-box;min-width:0}.kl-scene-shell .kl-card{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));background:linear-gradient(115deg,#1b1923 0%,#111016 76%);padding:15px 19px 20px;display:block;min-width:0}.kl-scene-shell .kl-card>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:3px 0 14px;border-bottom:1px solid var(--kls-line);outline-offset:4px}.kl-scene-shell summary::-webkit-details-marker{display:none}.kl-scene-shell summary:focus-visible{outline:2px solid var(--kls-cyan);outline-offset:3px}.kl-scene-shell .kl-tab:has(input:focus-visible){outline:1px solid rgba(119,187,200,.65);outline-offset:-2px}.kl-scene-shell .kl-head{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}.kl-scene-shell .kl-kicker{color:var(--kls-cyan);font:10px/1.45 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.13em}.kl-scene-shell .kl-title{font:normal 17px/1.3 Georgia,serif;color:var(--fg,var(--kls-ink));overflow-wrap:anywhere}.kl-scene-shell .kl-caret{width:9px;height:9px;border-right:1px solid var(--kls-cyan);border-bottom:1px solid var(--kls-cyan);transform:rotate(45deg);flex:none;margin:0 5px 4px;opacity:.8}.kl-scene-shell .kl-card[open]>.kl-summary .kl-caret{transform:rotate(225deg);margin-top:9px}.kl-scene-shell .kl-body{position:relative;padding-top:15px;overflow:hidden}.kl-scene-shell .kl-watermark{position:absolute;pointer-events:none;top:66px;right:-70px;width:min(76%,380px);height:260px;opacity:.105;color:var(--kls-violet);z-index:0;overflow:hidden}.kl-scene-shell .kl-watermark svg{width:100%;height:100%;stroke:currentColor;fill:none;display:block}.kl-scene-shell .kl-body>*:not(.kl-watermark){position:relative;z-index:1}.kl-scene-shell .kl-quote{font:italic clamp(17px,2.6vw,21px)/1.48 Georgia,serif;margin:0;color:var(--fg,var(--kls-ink));overflow-wrap:anywhere}.kl-scene-shell .kl-micro{color:var(--kls-muted);font:10px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}.kl-scene-shell .kl-support{font:12px/1.55 system-ui,sans-serif;color:var(--muted,var(--kls-muted))}.kl-scene-shell .kl-small-rule{border-top:1px solid var(--kls-line)}@media(max-width:450px){.kl-scene-shell{margin:13px 0}.kl-scene-shell .kl-card{padding:12px 13px 17px}.kl-scene-shell .kl-watermark{top:100px;width:310px;right:-85px;opacity:.085}}@media(prefers-reduced-motion:reduce){.kl-scene-shell *{animation:none!important;transition:none!important}}.kl-scene-shell .kl-sub-tabs{display:grid;--kl-n:1;grid-template-columns:repeat(var(--kl-n),minmax(0,1fr));column-gap:3px;row-gap:0}.kl-scene-shell .kl-sub-tabs:has(>.kl-sub-unit:nth-child(2) .kl-tab-moment:not(:empty)){--kl-n:2}.kl-scene-shell .kl-sub-tabs:has(>.kl-sub-unit:nth-child(3) .kl-tab-moment:not(:empty)){--kl-n:3}.kl-scene-shell .kl-sub-unit{display:contents}.kl-scene-shell .kl-sub-unit:has(.kl-tab-moment:empty){display:none}.kl-scene-shell .kl-sub-unit>.kl-tab{display:flex;position:relative;align-items:baseline;gap:7px;padding:10px 7px 12px;grid-row:1;min-width:0;cursor:pointer;color:var(--kls-muted);border-bottom:1px solid var(--kls-line);font:12px/1.35 system-ui,sans-serif;overflow-wrap:anywhere}.kl-scene-shell .kl-sub-unit:nth-child(1)>.kl-tab{grid-column:1}.kl-scene-shell .kl-sub-unit:nth-child(2)>.kl-tab{grid-column:2}.kl-scene-shell .kl-sub-unit:nth-child(3)>.kl-tab{grid-column:3}.kl-scene-shell .kl-tab:has(input:checked){border-bottom:1px solid var(--kls-cyan);box-shadow:inset 0 -1px 0 rgba(119,187,200,.48);background:linear-gradient(180deg,rgba(119,187,200,.055),rgba(119,187,200,.015));color:var(--fg,var(--kls-ink))}.kl-scene-shell .kl-tab input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.kl-scene-shell .kl-tab .kl-tab-idx{color:var(--kls-cyan);font:10px/1.35 ui-monospace,monospace;opacity:.7;display:none}.kl-scene-shell .kl-tab .kl-tab-moment{display:block;min-width:0;white-space:normal}.kl-scene-shell .kl-sub-pane{grid-row:2;grid-column:1/-1;display:none;padding:18px 0 8px;min-width:0}.kl-scene-shell .kl-sub-unit:has(input:checked)>.kl-sub-pane{display:block}.kl-scene-shell .kl-sub-pair{color:var(--kls-cyan);margin:0 0 14px}.kl-scene-shell .kl-sub-lines{display:grid;gap:10px;margin:0 0 22px}.kl-scene-shell .kl-sub-line{display:grid;grid-template-columns:minmax(55px,94px) 1fr;gap:9px;align-items:start}.kl-scene-shell .kl-sub-line strong{font:11px/1.45 ui-monospace,monospace;color:var(--kls-muted);padding-top:6px;overflow-wrap:anywhere}.kl-scene-shell .kl-sub-line p{margin:0;font:italic clamp(16px,2.4vw,21px)/1.45 Georgia,serif}.kl-scene-shell .kl-sub-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--kls-line);margin:10px 0 11px;border-top:1px solid var(--kls-line);border-bottom:1px solid var(--kls-line)}.kl-scene-shell .kl-sub-reading{padding:14px 13px 16px;background:rgba(45,40,55,.82)}.kl-scene-shell .kl-sub-reading p{font:14px/1.58 Georgia,serif;margin:5px 0 0;overflow-wrap:anywhere}.kl-scene-shell .kl-sub-unsaid{margin:0;color:var(--kls-muted);font:12px/1.6 system-ui,sans-serif}.kl-scene-shell .kl-sub-unsaid span{font:10px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;margin-right:8px}@media(max-width:450px){.kl-scene-shell .kl-sub-matrix{grid-template-columns:1fr}.kl-scene-shell .kl-sub-reading{padding:12px}.kl-scene-shell .kl-sub-line{grid-template-columns:minmax(45px,65px) 1fr;gap:8px}.kl-scene-shell .kl-sub-unit>.kl-tab{padding:9px 4px;font-size:11px}}\n/* KL V7.2: isolate narrative annotations from user/theme justified prose. */\n.kl-scene-shell,.kl-scene-shell *:not(svg):not(path){text-align:left!important;text-align-last:left!important}\n</style><details class=\"kl-card kl-sub-card\"><summary class=\"kl-summary\"><span class=\"kl-head\"><span class=\"kl-kicker\">Between the lines</span><span class=\"kl-title\">$1</span></span><span class=\"kl-caret\" aria-hidden=\"true\"></span></summary><div class=\"kl-body\"><span class=\"kl-watermark\" aria-hidden=\"true\"><svg aria-hidden=\"true\" class=\"svg-prism\" fill=\"none\" focusable=\"false\" viewbox=\"274 7 208 168\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M26 97h223M26 91h181M26 103h181\" opacity=\".45\"></path><path d=\"m23 97 11-7v14Z\"></path><path d=\"M79 78v38m7-32v26m7-20v14M124 86v22m7-16v10M170 78v38m7-32v26m7-20v14M216 86v22m7-16v10\" opacity=\".4\"></path><ellipse cx=\"362\" cy=\"164\" opacity=\".35\" rx=\"113\" ry=\"12\"></ellipse><path d=\"M251 164h222M270 160v8m17-11v14m17-17v20m17-22v24m17-25v26m17-26v26m17-26v26m17-25v24m17-22v20m17-17v14m17-11v8\" opacity=\".4\"></path><circle cx=\"362\" cy=\"95\" r=\"72\" stroke-dasharray=\"1 7\"></circle><path d=\"M291 50a84 84 0 0 1 142 0M282 145a92 92 0 0 0 160 0\" opacity=\".5\"></path><path d=\"m362 22 80 132H282ZM362 22l-18 95 98 37M344 117l-62 37M344 117l18-95\" stroke-width=\"1.7\"></path><path d=\"m362 37 65 108H297Z\" opacity=\".35\"></path><path d=\"M250 97h91\" stroke-width=\"2\"></path><path d=\"m344 97 356-65\" stroke=\"var(--c1,currentColor)\"></path><path d=\"m344 97 373-40\" stroke=\"var(--c2,currentColor)\"></path><path d=\"m344 97 391-13\" stroke=\"var(--c3,currentColor)\"></path><path d=\"m344 97 391 14\" stroke=\"var(--c4,currentColor)\"></path><path d=\"m344 97 373 41\" stroke=\"var(--c5,currentColor)\"></path><path d=\"m344 97 356 66\" stroke=\"var(--c6,currentColor)\"></path><path d=\"M679 23v18m17 7v18m17 9v18m0 9v18m-17 9v18m-17 7v18\" opacity=\".45\"></path><circle cx=\"362\" cy=\"22\" fill=\"var(--surface,Canvas)\" r=\"4\"></circle><circle cx=\"282\" cy=\"154\" fill=\"var(--surface,Canvas)\" r=\"3\"></circle><circle cx=\"442\" cy=\"154\" fill=\"var(--surface,Canvas)\" r=\"3\"></circle><path d=\"m362 2 4 7-4 7-4-7ZM256 154l-7 4-7-4 7-4ZM468 154l7 4 7-4-7-4Z\"></path></svg></span><div class=\"kl-sub-tabs\">[KL_SUBTEXT_READY:{{random::0::1::2::3::4::5::6::7::8::9::a::b::c::d::e::f}}{{random::0::1::2::3::4::5::6::7::8::9::a::b::c::d::e::f}}{{random::0::1::2::3::4::5::6::7::8::9::a::b::c::d::e::f}}{{random::0::1::2::3::4::5::6::7::8::9::a::b::c::d::e::f}}{{random::0::1::2::3::4::5::6::7::8::9::a::b::c::d::e::f}}{{random::0::1::2::3::4::5::6::7::8::9::a::b::c::d::e::f}}{{random::0::1::2::3::4::5::6::7::8::9::a::b::c::d::e::f}}{{random::0::1::2::3::4::5::6::7::8::9::a::b::c::d::e::f}}]$2[/KL_SUBTEXT_READY]</div></div></details></div>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 360,
+    "substitute_macros": "after",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_subtext_first_radio_pane_validated_only_4",
+    "_origOrder": 197,
+    "actions": [],
+    "description": "Validated only. Forward-anchored first pass renders exchange 1 and optional exchange 2; emits a cursor for exchange 3. Never renders orphan packets.",
+    "disabled": false,
+    "find_regex": "\\[KL_SUBTEXT_READY:([0-9a-f]{8})\\]\\s*\\[KL_SUBTEXT_EXCHANGE_START\\][ \\t]*\\r?\\n\\{[ \\t]*\"moment\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,52})\"[ \\t]*,[ \\t]*\"speaker\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,40})\"[ \\t]*,[ \\t]*\"receiver\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,40})\"[ \\t]*,[ \\t]*\"quote\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,220})\"[ \\t]*,[ \\t]*\"reply\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,220})\"[ \\t]*,[ \\t]*\"intended\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,200})\"[ \\t]*,[ \\t]*\"received\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,200})\"[ \\t]*,[ \\t]*\"withheld\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,200})\"[ \\t]*\\}[ \\t]*\\r?\\n\\[KL_SUBTEXT_EXCHANGE_END\\](?:\\s*\\[KL_SUBTEXT_EXCHANGE_START\\][ \\t]*\\r?\\n\\{[ \\t]*\"moment\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,52})\"[ \\t]*,[ \\t]*\"speaker\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,40})\"[ \\t]*,[ \\t]*\"receiver\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,40})\"[ \\t]*,[ \\t]*\"quote\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,220})\"[ \\t]*,[ \\t]*\"reply\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,220})\"[ \\t]*,[ \\t]*\"intended\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,200})\"[ \\t]*,[ \\t]*\"received\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,200})\"[ \\t]*,[ \\t]*\"withheld\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,200})\"[ \\t]*\\}[ \\t]*\\r?\\n\\[KL_SUBTEXT_EXCHANGE_END\\])?",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-subtext-exchange",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] Subtext · First radio pane (validated only)",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "[KL_SUBTEXT_READY:$1]<div class=\"kl-sub-unit\"><label class=\"kl-tab\"><input type=\"radio\" name=\"kl-sub-$1\" checked><span class=\"kl-tab-moment\">$2</span></label><section class=\"kl-sub-pane\"><p class=\"kl-micro kl-sub-pair\">◇ $3 → $4</p><div class=\"kl-sub-lines\"><div class=\"kl-sub-line\"><strong>$3</strong><p>“$5”</p></div><div class=\"kl-sub-line\"><strong>$4</strong><p>“$6”</p></div></div><div class=\"kl-micro\">Beneath the exchange</div><div class=\"kl-sub-matrix\"><div class=\"kl-sub-reading\"><span class=\"kl-micro\">◆ Intended</span><p>$7</p></div><div class=\"kl-sub-reading\"><span class=\"kl-micro\">◇ Received</span><p>$8</p></div></div><p class=\"kl-sub-unsaid\"><span>Left unsaid</span>$9</p></section></div><div class=\"kl-sub-unit\"><label class=\"kl-tab\"><input type=\"radio\" name=\"kl-sub-$1\"><span class=\"kl-tab-moment\">$10</span></label><section class=\"kl-sub-pane\"><p class=\"kl-micro kl-sub-pair\">◇ $11 → $12</p><div class=\"kl-sub-lines\"><div class=\"kl-sub-line\"><strong>$11</strong><p>“$13”</p></div><div class=\"kl-sub-line\"><strong>$12</strong><p>“$14”</p></div></div><div class=\"kl-micro\">Beneath the exchange</div><div class=\"kl-sub-matrix\"><div class=\"kl-sub-reading\"><span class=\"kl-micro\">◆ Intended</span><p>$15</p></div><div class=\"kl-sub-reading\"><span class=\"kl-micro\">◇ Received</span><p>$16</p></div></div><p class=\"kl-sub-unsaid\"><span>Left unsaid</span>$17</p></section></div>[KL_SUBTEXT_EXTRA:$1]",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 361,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_subtext_additional_radio_panes_validated_only_5",
+    "_origOrder": 200,
+    "actions": [],
+    "description": "Validated only. Forward-anchored third exchange; consumes cursor emitted by the first pass. No variable-length lookbehind.",
+    "disabled": false,
+    "find_regex": "\\[KL_SUBTEXT_EXTRA:([0-9a-f]{8})\\]\\s*\\[KL_SUBTEXT_EXCHANGE_START\\][ \\t]*\\r?\\n\\{[ \\t]*\"moment\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,52})\"[ \\t]*,[ \\t]*\"speaker\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,40})\"[ \\t]*,[ \\t]*\"receiver\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,40})\"[ \\t]*,[ \\t]*\"quote\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,220})\"[ \\t]*,[ \\t]*\"reply\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,220})\"[ \\t]*,[ \\t]*\"intended\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,200})\"[ \\t]*,[ \\t]*\"received\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,200})\"[ \\t]*,[ \\t]*\"withheld\"[ \\t]*:[ \\t]*\"([^\"\\\\<>{}\\x00-\\x1f]{1,200})\"[ \\t]*\\}[ \\t]*\\r?\\n\\[KL_SUBTEXT_EXCHANGE_END\\]",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-subtext-exchange",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] Subtext · Additional radio panes (validated only)",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-sub-unit\"><label class=\"kl-tab\"><input type=\"radio\" name=\"kl-sub-$1\"><span class=\"kl-tab-moment\">$2</span></label><section class=\"kl-sub-pane\"><p class=\"kl-micro kl-sub-pair\">◇ $3 → $4</p><div class=\"kl-sub-lines\"><div class=\"kl-sub-line\"><strong>$3</strong><p>“$5”</p></div><div class=\"kl-sub-line\"><strong>$4</strong><p>“$6”</p></div></div><div class=\"kl-micro\">Beneath the exchange</div><div class=\"kl-sub-matrix\"><div class=\"kl-sub-reading\"><span class=\"kl-micro\">◆ Intended</span><p>$7</p></div><div class=\"kl-sub-reading\"><span class=\"kl-micro\">◇ Received</span><p>$8</p></div></div><p class=\"kl-sub-unsaid\"><span>Left unsaid</span>$9</p></section></div>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 362,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_rumor_validated_relay_ledger_shell_6",
+    "_origOrder": 202,
+    "actions": [],
+    "description": "Wraps a complete bounded rumor packet with 2–6 structurally valid own-boundary hops in a responsive engraved constellation and attributed reference assertion; leaves hops for the next display rule.",
+    "disabled": false,
+    "find_regex": "\\[KL_RUMOR_START\\]\\s*\\{\\s*\"title\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]{1,100})\"\\s*,\\s*\"baseline_supplier\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]{1,90})\"\\s*,\\s*\"baseline\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]{1,400})\"\\s*,\\s*\"truth_status\"\\s*:\\s*\"(established|contested|unknown)\"\\s*,\\s*\"truth_basis\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]{1,240})\"\\s*\\}\\s*((?:\\[KL_RUMOR_HOP_START\\]\\s*\\{\\s*\"source\"\\s*:\\s*\"[^\"\\\\<>{}\\x00-\\x1f]{1,90}\"\\s*,\\s*\"recipient\"\\s*:\\s*\"[^\"\\\\<>{}\\x00-\\x1f]{1,90}\"\\s*,\\s*\"source_prior\"\\s*:\\s*\"[^\"\\\\<>{}\\x00-\\x1f]{1,360}\"\\s*,\\s*\"version\"\\s*:\\s*\"[^\"\\\\<>{}\\x00-\\x1f]{1,360}\"\\s*,\\s*\"change\"\\s*:\\s*\"[^\"\\\\<>{}\\x00-\\x1f]{1,280}\"\\s*,\\s*\"basis\"\\s*:\\s*\"[^\"\\\\<>{}\\x00-\\x1f]{1,240}\"\\s*\\}\\s*\\[KL_RUMOR_HOP_END\\]\\s*){2,6})\\[KL_RUMOR_END\\]",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-rumor-shell",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] Rumor · Validated relay ledger shell",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-scene-shell kl-rumor\"><style>.kl-scene-shell{--kls-bg:#111016;--kls-panel:#1b1922;--kls-ink:#eee8f4;--kls-muted:#b5a9c4;--kls-violet:#a59bdc;--kls-cyan:#77bbc8;--kls-line:#48414f;display:block;max-width:820px;margin:20px auto;min-width:0;padding:1px;background:linear-gradient(132deg,rgba(165,155,220,.76) 0%,rgba(130,116,160,.24) 48%,rgba(119,187,200,.73) 100%);clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px));color:var(--fg,var(--kls-ink));font:14px/1.55 system-ui,sans-serif;box-sizing:border-box;overflow-wrap:anywhere;isolation:isolate}.kl-scene-shell *, .kl-scene-shell *::before,.kl-scene-shell *::after{box-sizing:border-box;min-width:0}.kl-scene-shell .kl-card{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));background:linear-gradient(115deg,#1b1923 0%,#111016 76%);padding:15px 19px 20px;display:block;min-width:0}.kl-scene-shell .kl-card>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:3px 0 14px;border-bottom:1px solid var(--kls-line);outline-offset:4px}.kl-scene-shell summary::-webkit-details-marker{display:none}.kl-scene-shell summary:focus-visible,.kl-scene-shell label:focus-within{outline:2px solid var(--kls-cyan);outline-offset:3px}.kl-scene-shell .kl-head{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}.kl-scene-shell .kl-kicker{color:var(--kls-cyan);font:10px/1.45 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.13em}.kl-scene-shell .kl-title{font:normal 17px/1.3 Georgia,serif;color:var(--fg,var(--kls-ink));overflow-wrap:anywhere}.kl-scene-shell .kl-caret{width:9px;height:9px;border-right:1px solid var(--kls-cyan);border-bottom:1px solid var(--kls-cyan);transform:rotate(45deg);flex:none;margin:0 5px 4px;opacity:.8}.kl-scene-shell .kl-card[open]>.kl-summary .kl-caret{transform:rotate(225deg);margin-top:9px}.kl-scene-shell .kl-body{position:relative;padding-top:15px;overflow:hidden}.kl-scene-shell .kl-watermark{position:absolute;pointer-events:none;top:66px;right:-70px;width:min(76%,380px);height:260px;opacity:.105;color:var(--kls-violet);z-index:0;overflow:hidden}.kl-scene-shell .kl-watermark svg{width:100%;height:100%;stroke:currentColor;fill:none;display:block}.kl-scene-shell .kl-body>*:not(.kl-watermark){position:relative;z-index:1}.kl-scene-shell .kl-quote{font:italic clamp(17px,2.6vw,21px)/1.48 Georgia,serif;margin:0;color:var(--fg,var(--kls-ink));overflow-wrap:anywhere}.kl-scene-shell .kl-micro{color:var(--kls-muted);font:10px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}.kl-scene-shell .kl-support{font:12px/1.55 system-ui,sans-serif;color:var(--muted,var(--kls-muted))}.kl-scene-shell .kl-small-rule{border-top:1px solid var(--kls-line)}@media(max-width:450px){.kl-scene-shell{margin:13px 0}.kl-scene-shell .kl-card{padding:12px 13px 17px}.kl-scene-shell .kl-watermark{top:100px;width:310px;right:-85px;opacity:.085}}@media(prefers-reduced-motion:reduce){.kl-scene-shell *{animation:none!important;transition:none!important}}.kl-scene-shell .kl-rumor-base{border-bottom:1px solid var(--kls-line);padding:0 0 16px;margin:0 0 19px}.kl-scene-shell .kl-rumor-base .kl-micro{color:var(--kls-cyan);display:block;margin:0 0 7px}.kl-scene-shell .kl-rumor-base .kl-quote{margin-bottom:10px}.kl-scene-shell .kl-rumor-base .kl-support{font-size:11px}.kl-scene-shell .kl-rumor-base .kl-truth{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--kls-cyan);margin-right:7px;vertical-align:middle}.kl-scene-shell .kl-rumor-edges{display:grid;gap:12px}.kl-scene-shell .kl-rumor-edges>.kl-micro{margin-bottom:0}.kl-scene-shell .kl-rumor-hop{position:relative;padding:10px 15px 15px;min-width:0;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));border:1px solid rgba(130,121,152,.46);background:rgba(63,56,75,.38)}.kl-scene-shell .kl-rumor-route{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin:0 0 9px;font:600 12px/1.4 system-ui,sans-serif}.kl-scene-shell .kl-rumor-route .kl-dir{color:var(--kls-cyan);font-size:15px;line-height:1}.kl-scene-shell .kl-rumor-hop .kl-quote{font-size:clamp(16px,2.3vw,20px);margin:0 0 12px}.kl-scene-shell .kl-change{margin:0;font:12px/1.55 system-ui,sans-serif;color:var(--kls-muted)}.kl-scene-shell .kl-change span{display:block;margin:0 0 4px;color:var(--kls-cyan);font:9px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em}.kl-scene-shell .kl-evidence{margin-top:11px;border-top:1px solid var(--kls-line);padding-top:10px}.kl-scene-shell .kl-evidence>summary{display:block;color:var(--kls-muted);font:11px/1.5 system-ui,sans-serif;cursor:pointer;list-style:none}.kl-scene-shell .kl-evidence>summary:before{content:'◇';color:var(--kls-cyan);padding-right:9px}.kl-scene-shell .kl-evidence .kl-evidence-text{padding-top:11px;font:12px/1.6 system-ui,sans-serif;color:var(--kls-muted)}.kl-scene-shell .kl-evidence .kl-evidence-text p{margin:0 0 8px;overflow-wrap:anywhere}.kl-scene-shell .kl-evidence strong{color:var(--fg,var(--kls-ink))}@media(max-width:450px){.kl-scene-shell .kl-rumor-hop{padding:10px 12px 13px}}\n/* KL V7.2: isolate narrative annotations from user/theme justified prose. */\n.kl-scene-shell,.kl-scene-shell *:not(svg):not(path){text-align:left!important;text-align-last:left!important}\n</style><details class=\"kl-card kl-rumor-card\"><summary class=\"kl-summary\"><span class=\"kl-head\"><span class=\"kl-kicker\">The telephone game</span><span class=\"kl-title\">$1</span></span><span class=\"kl-caret\" aria-hidden=\"true\"></span></summary><div class=\"kl-body\"><span class=\"kl-watermark\" aria-hidden=\"true\"><svg aria-hidden=\"true\" class=\"svg-network\" fill=\"none\" focusable=\"false\" viewbox=\"225 13 230 170\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M26 95H116M564 95H654M44 86L26 95L44 104M636 86L654 95L636 104\" stroke=\"currentColor\" stroke-width=\"1.2\"></path>\n<path d=\"M58 94C95 34 176 24 228 59M622 94C585 34 504 24 452 59M59 103C103 150 183 164 231 133M621 103C577 150 497 164 449 133\" opacity=\".5\" stroke=\"currentColor\"></path>\n<path d=\"M77 96C116 56 161 51 192 64C157 60 124 80 117 96C140 111 163 124 196 122C158 141 115 131 77 96ZM603 96C564 56 519 51 488 64C523 60 556 80 563 96C540 111 517 124 484 122C522 141 565 131 603 96Z\" opacity=\".45\" stroke=\"currentColor\"></path>\n<path d=\"M111 76C126 77 130 65 120 62C111 61 107 70 115 77M149 126C160 113 176 119 173 129C170 137 159 136 159 127M569 76C554 77 550 65 560 62C569 61 573 70 565 77M531 126C520 113 504 119 507 129C510 137 521 136 521 127\" stroke=\"currentColor\"></path>\n<path d=\"M340 17L416 42L454 96L416 150L340 174L264 150L226 96L264 42Z\" opacity=\".5\" stroke=\"currentColor\"></path>\n<path d=\"M264 42L340 96L416 42M226 96H454M264 150L340 96L416 150M340 17V174M264 42L264 150L416 42L416 150Z\" opacity=\".27\" stroke=\"currentColor\"></path>\n<circle cx=\"340\" cy=\"96\" r=\"51\" stroke=\"currentColor\" stroke-width=\"1.2\"></circle><circle cx=\"340\" cy=\"96\" opacity=\".7\" r=\"58\" stroke=\"currentColor\" stroke-dasharray=\"1 6\"></circle><circle cx=\"340\" cy=\"96\" opacity=\".4\" r=\"43\" stroke=\"currentColor\"></circle>\n<path d=\"M313 96C320 73 360 73 367 96C360 119 320 119 313 96Z\" stroke=\"currentColor\"></path><path d=\"M305 87C314 61 366 61 375 87M305 105C314 131 366 131 375 105\" opacity=\".6\" stroke=\"currentColor\"></path><circle cx=\"340\" cy=\"96\" r=\"9\" stroke=\"currentColor\"></circle><circle cx=\"340\" cy=\"96\" fill=\"currentColor\" r=\"3\"></circle>\n<path d=\"M340 5L345 13L340 21L335 13ZM340 171L345 179L340 187L335 179ZM214 96L221 91L228 96L221 101ZM452 96L459 91L466 96L459 101Z\" fill=\"currentColor\" opacity=\".8\"></path>\n<circle cx=\"264\" cy=\"42\" r=\"10\" stroke=\"currentColor\"></circle><circle cx=\"264\" cy=\"42\" fill=\"currentColor\" r=\"4\"></circle><circle cx=\"416\" cy=\"42\" r=\"10\" stroke=\"currentColor\"></circle><circle cx=\"416\" cy=\"42\" fill=\"currentColor\" r=\"4\"></circle><circle cx=\"264\" cy=\"150\" r=\"10\" stroke=\"currentColor\"></circle><circle cx=\"264\" cy=\"150\" fill=\"currentColor\" r=\"4\"></circle><circle cx=\"416\" cy=\"150\" r=\"10\" stroke=\"currentColor\"></circle><circle cx=\"416\" cy=\"150\" fill=\"currentColor\" r=\"4\"></circle>\n<path d=\"M278 53L299 68L292 67M402 53L382 68L384 61M279 140L300 124L293 125M401 140L380 125L382 132M237 96H270L264 91M443 96H410L416 101\" stroke=\"currentColor\" stroke-width=\"1.2\"></path>\n<path d=\"M173 24L176 31L183 34L176 37L173 44L170 37L163 34L170 31ZM507 24L510 31L517 34L510 37L507 44L504 37L497 34L504 31ZM190 151L193 157L199 160L193 163L190 169L187 163L181 160L187 157ZM490 151L493 157L499 160L493 163L490 169L487 163L481 160L487 157Z\" opacity=\".6\" stroke=\"currentColor\"></path>\n<path d=\"M200 96H208M472 96H480M340 31V36M340 156V161\" stroke=\"currentColor\"></path><circle cx=\"199\" cy=\"63\" fill=\"currentColor\" r=\"2\"></circle><circle cx=\"481\" cy=\"63\" fill=\"currentColor\" r=\"2\"></circle><circle cx=\"200\" cy=\"132\" fill=\"currentColor\" r=\"2\"></circle><circle cx=\"480\" cy=\"132\" fill=\"currentColor\" r=\"2\"></circle>\n</svg></span><div class=\"kl-rumor-base\"><span class=\"kl-micro\">$2’s first account</span><p class=\"kl-quote\">“$3”</p><p class=\"kl-support\"><span class=\"kl-truth\"></span>$4 · $5</p></div><div class=\"kl-rumor-edges\"><span class=\"kl-micro\">Retellings</span>[KL_RUMOR_READY]$6[/KL_RUMOR_READY]</div></div></details></div>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 363,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_rumor_validated_directed_relay_7",
+    "_origOrder": 204,
+    "actions": [],
+    "description": "Renders each explicitly named source-to-recipient edge, attributed transmitted version, exact mutation, and keyboard-accessible prior/evidence reveal. Shared names encode graph identity; row order encodes no chronology.",
+    "disabled": false,
+    "find_regex": "(?<=\\[KL_RUMOR_READY\\](?:(?!\\[/KL_RUMOR_READY\\])[\\s\\S])*?)\\[KL_RUMOR_HOP_START\\]\\s*\\{\\s*\"source\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]{1,90})\"\\s*,\\s*\"recipient\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]{1,90})\"\\s*,\\s*\"source_prior\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]{1,360})\"\\s*,\\s*\"version\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]{1,360})\"\\s*,\\s*\"change\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]{1,280})\"\\s*,\\s*\"basis\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]{1,240})\"\\s*\\}\\s*\\[KL_RUMOR_HOP_END\\]",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-rumor-hop",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] Rumor · Validated directed relay",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<article class=\"kl-rumor-hop\"><div class=\"kl-rumor-route\"><span>$1</span><span class=\"kl-dir\">→</span><span>$2</span></div><p class=\"kl-quote\">“$4”</p><p class=\"kl-change\"><span>The change</span>$5</p><details class=\"kl-evidence\"><summary>Source &amp; evidence</summary><div class=\"kl-evidence-text\"><p><strong>What $1 knew before:</strong> $3</p><p><strong>Why this link is attributed:</strong> $6</p></div></details></article>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 364,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_what_if_alternate_scene_footnote_8",
+    "_origOrder": 206,
+    "actions": [],
+    "description": "Ornate split-road SVG cabinet with a clearly noncanonical, native click-open counterfactual; no send actions.",
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_WHATIF_START\\s*-->\\s*\\{\\s*\"title\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]+)\"\\s*,\\s*\"actual\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]+)\"\\s*,\\s*\"alternative\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]+)\"\\s*,\\s*\"pivot\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]+)\"\\s*,\\s*\"outcome\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]+)\"\\s*,\\s*\"tradeoff\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]+)\"\\s*,\\s*\"return\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]+)\"\\s*\\}\\s*<!--\\s*KL_WHATIF_END\\s*-->",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-whatif",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] What If · Alternate scene footnote",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-scene-shell kl-whatif\"><style>.kl-scene-shell{--kls-bg:#111016;--kls-panel:#1b1922;--kls-ink:#eee8f4;--kls-muted:#b5a9c4;--kls-violet:#a59bdc;--kls-cyan:#77bbc8;--kls-line:#48414f;display:block;max-width:820px;margin:20px auto;min-width:0;padding:1px;background:linear-gradient(132deg,rgba(165,155,220,.76) 0%,rgba(130,116,160,.24) 48%,rgba(119,187,200,.73) 100%);clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px));color:var(--fg,var(--kls-ink));font:14px/1.55 system-ui,sans-serif;box-sizing:border-box;overflow-wrap:anywhere;isolation:isolate}.kl-scene-shell *, .kl-scene-shell *::before,.kl-scene-shell *::after{box-sizing:border-box;min-width:0}.kl-scene-shell .kl-card{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));background:linear-gradient(115deg,#1b1923 0%,#111016 76%);padding:15px 19px 20px;display:block;min-width:0}.kl-scene-shell .kl-card>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:3px 0 14px;border-bottom:1px solid var(--kls-line);outline-offset:4px}.kl-scene-shell summary::-webkit-details-marker{display:none}.kl-scene-shell summary:focus-visible,.kl-scene-shell label:focus-within{outline:2px solid var(--kls-cyan);outline-offset:3px}.kl-scene-shell .kl-head{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}.kl-scene-shell .kl-kicker{color:var(--kls-cyan);font:10px/1.45 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.13em}.kl-scene-shell .kl-title{font:normal 17px/1.3 Georgia,serif;color:var(--fg,var(--kls-ink));overflow-wrap:anywhere}.kl-scene-shell .kl-caret{width:9px;height:9px;border-right:1px solid var(--kls-cyan);border-bottom:1px solid var(--kls-cyan);transform:rotate(45deg);flex:none;margin:0 5px 4px;opacity:.8}.kl-scene-shell .kl-card[open]>.kl-summary .kl-caret{transform:rotate(225deg);margin-top:9px}.kl-scene-shell .kl-body{position:relative;padding-top:15px;overflow:hidden}.kl-scene-shell .kl-watermark{position:absolute;pointer-events:none;top:66px;right:-70px;width:min(76%,380px);height:260px;opacity:.105;color:var(--kls-violet);z-index:0;overflow:hidden}.kl-scene-shell .kl-watermark svg{width:100%;height:100%;stroke:currentColor;fill:none;display:block}.kl-scene-shell .kl-body>*:not(.kl-watermark){position:relative;z-index:1}.kl-scene-shell .kl-quote{font:italic clamp(17px,2.6vw,21px)/1.48 Georgia,serif;margin:0;color:var(--fg,var(--kls-ink));overflow-wrap:anywhere}.kl-scene-shell .kl-micro{color:var(--kls-muted);font:10px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}.kl-scene-shell .kl-support{font:12px/1.55 system-ui,sans-serif;color:var(--muted,var(--kls-muted))}.kl-scene-shell .kl-small-rule{border-top:1px solid var(--kls-line)}@media(max-width:450px){.kl-scene-shell{margin:13px 0}.kl-scene-shell .kl-card{padding:12px 13px 17px}.kl-scene-shell .kl-watermark{top:100px;width:310px;right:-85px;opacity:.085}}@media(prefers-reduced-motion:reduce){.kl-scene-shell *{animation:none!important;transition:none!important}}.kl-scene-shell .kl-not-canon{display:inline-block;padding:6px 9px;background:rgba(165,155,220,.12);border:1px solid rgba(165,155,220,.45);clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));font:10px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--kls-violet);white-space:nowrap}.kl-scene-shell .kl-whatif-compare{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;gap:10px;padding:4px 0 17px;border-bottom:1px solid var(--kls-line)}.kl-scene-shell .kl-whatif-compare .kl-micro{display:block;margin-bottom:6px}.kl-scene-shell .kl-whatif-compare p{font:16px/1.45 Georgia,serif;margin:0}.kl-scene-shell .kl-whatif-fork{width:36px;height:42px;color:var(--kls-violet);opacity:.7}.kl-scene-shell .kl-whatif-fork svg{width:100%;height:100%;stroke:currentColor;fill:none}.kl-scene-shell .kl-whatif-pivot{font:12px/1.55 system-ui,sans-serif;color:var(--kls-muted);margin:11px 0 0}.kl-scene-shell .kl-whatif-pivot b{color:var(--fg,var(--kls-ink));font-weight:600}.kl-scene-shell .kl-whatif-prose{position:relative;padding:23px 15px 21px;margin:15px 0 0;background:rgba(48,42,58,.19);border-block:1px solid var(--kls-line);overflow:hidden;min-width:0}.kl-scene-shell .kl-whatif-watermark{position:absolute;pointer-events:none;right:-50px;top:18px;width:255px;height:230px;color:var(--kls-violet);opacity:.12}.kl-scene-shell .kl-whatif-watermark svg{width:100%;height:100%;stroke:currentColor;fill:none}.kl-scene-shell .kl-whatif-prose>div:not(.kl-whatif-watermark){position:relative;z-index:1}.kl-scene-shell .kl-whatif-prose p{font:16px/1.7 Georgia,serif;color:var(--fg,var(--kls-ink));margin:9px 0 0;overflow-wrap:anywhere}.kl-scene-shell .kl-whatif-end{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:13px 0 0}.kl-scene-shell .kl-whatif-end p{font:12px/1.6 system-ui,sans-serif;color:var(--kls-muted);margin:0}.kl-scene-shell .kl-whatif-end strong{display:block;color:var(--kls-cyan);font:10px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}@media(max-width:450px){.kl-scene-shell .kl-whatif-compare{grid-template-columns:1fr;gap:10px}.kl-scene-shell .kl-whatif-fork{transform:rotate(90deg);height:28px;margin:0 auto}.kl-scene-shell .kl-whatif-end{grid-template-columns:1fr;gap:9px}.kl-scene-shell .kl-whatif-prose{padding:17px 8px}.kl-scene-shell .kl-whatif-watermark{right:-85px}}\n/* KL V7.2: isolate narrative annotations from user/theme justified prose. */\n.kl-scene-shell,.kl-scene-shell *:not(svg):not(path){text-align:left!important;text-align-last:left!important}\n</style><details class=\"kl-card kl-whatif-card\"><summary class=\"kl-summary\"><span class=\"kl-head\"><span class=\"kl-title\">$1</span></span><span class=\"kl-not-canon\">Not canon</span><span class=\"kl-caret\" aria-hidden=\"true\"></span></summary><div class=\"kl-body\"><div class=\"kl-whatif-compare\"><div><span class=\"kl-micro\">On the page</span><p>$2</p></div><span aria-hidden=\"true\" class=\"kl-whatif-fork\"><svg fill=\"none\" viewbox=\"0 0 76 62\"><path d=\"M10 31H34Q47 31 61 13M34 31Q47 31 61 49\" stroke=\"currentColor\" stroke-width=\"1.6\"></path><circle cx=\"10\" cy=\"31\" fill=\"currentColor\" r=\"3\"></circle><circle cx=\"61\" cy=\"13\" r=\"3\" stroke=\"currentColor\"></circle><circle cx=\"61\" cy=\"49\" r=\"3\" stroke=\"currentColor\"></circle></svg></span><div><span class=\"kl-micro\">On another road</span><p>$3</p></div></div><p class=\"kl-whatif-pivot\"><b>At the hinge</b> · $4</p><div class=\"kl-whatif-prose\"><div class=\"kl-whatif-watermark\" aria-hidden=\"true\"><svg aria-hidden=\"true\" class=\"svg-fork\" fill=\"none\" focusable=\"false\" viewbox=\"50 17 120 104\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"><path d=\"M110 6v20m0 90v18M8 70h31m142 0h31\" opacity=\".45\"></path><path d=\"M110 12 168 45v50l-58 33-58-33V45Z\"></path><path d=\"m110 20 51 29v42l-51 29-51-29V49Z\" stroke-dasharray=\"2 5\"></path><path d=\"M110 108V77q0-19-28-25M110 77q0-19 28-25M80 45l-4 13 14-2m40 0 14 2-4-13\" stroke-width=\"2\"></path><circle cx=\"110\" cy=\"105\" r=\"4\"></circle><circle cx=\"76\" cy=\"47\" r=\"15\"></circle><circle cx=\"144\" cy=\"47\" r=\"15\" stroke-dasharray=\"2 3\"></circle><path d=\"m76 40 5 7-5 7-5-7zm68 0 5 7-5 7-5-7zM41 30Q8 12 14 36t28 7M179 30q33-18 27 6t-28 7M41 110q-33 18-27-6t28-7M179 110q33 18 27-6t-28-7\"></path><path d=\"M15 70q7-16 15 0-8 16-15 0Zm175 0q7-16 15 0-8 16-15 0Z\"></path></g></svg></div><div><span class=\"kl-micro\">On another page</span><p>$5</p></div></div><div class=\"kl-whatif-end\"><p><strong>What it might cost</strong>$6</p><p><strong>Back in the story</strong>$7</p></div></div></details></div>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 365,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_remove_internal_render_gates_9",
+    "_origOrder": 208,
+    "actions": [],
+    "description": "Strip display-only readiness tokens after child passes.",
+    "disabled": false,
+    "find_regex": "\\[(?:KL_SUBTEXT_READY:[0-9a-f]{8}|KL_SUBTEXT_EXTRA:[0-9a-f]{8}|/KL_SUBTEXT_READY|KL_RUMOR_READY|/KL_RUMOR_READY)\\]",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-whatif",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] Remove internal render gates",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 366,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ],
+    "trim_strings": false
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_thought_streaming_placeholder_10",
+    "_origOrder": 210,
+    "actions": [],
+    "description": "Displays a gentle loading shell while the root packet is still incomplete.",
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_THOUGHT_START\\s*-->(?:(?!<!--\\s*KL_THOUGHT_END\\s*-->)[\\s\\S])*$",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-whatif",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🏷️[Scene Breakers] Thought · Streaming placeholder",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "\n\n<!-- KL_STREAM_GUARD_THOUGHT_START -->\n<div class=\"kl-v72-guard-island\" style=\"display:flow-root;clear:both;min-width:0;max-width:100%;text-align:left!important;text-align-last:left!important\">\n<style>.kl-sb-pending{--kls-ink:#eee8f4;--kls-cyan:#77bbc8;--kls-violet:#a59bdc;box-sizing:border-box;max-width:820px;min-height:76px;margin:18px auto;padding:1px;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px));background:linear-gradient(115deg,rgba(165,155,220,.67),rgba(119,187,200,.67))}.kl-sb-pending .kl-sb-pending-in{min-height:74px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));background:#15131b;display:flex;align-items:center;gap:13px;padding:14px 18px}.kl-sb-pending .kl-sb-lines{display:flex;flex:1;flex-direction:column;gap:8px}.kl-sb-pending .kl-sb-lines b{font:normal 13px/1.3 Georgia,serif;color:var(--fg,var(--kls-ink))}.kl-sb-pending .kl-sb-lines i{display:block;height:3px;width:52%;max-width:190px;background:linear-gradient(90deg,rgba(165,155,220,.12),rgba(119,187,200,.58),rgba(165,155,220,.12));background-size:200% 100%;animation:kl-sb-trace 2s ease-in-out infinite;border-radius:3px}.kl-sb-pending .kl-sb-orbit{width:20px;height:20px;flex:none;border:1px solid rgba(165,155,220,.25);border-top-color:#77bbc8;border-radius:50%;animation:kl-sb-roll 1.4s linear infinite}@keyframes kl-sb-roll{to{transform:rotate(360deg)}}@keyframes kl-sb-trace{to{background-position:200% 0}}@media(prefers-reduced-motion:reduce){.kl-sb-pending *{animation:none!important}}</style><div class=\"kl-sb-pending\" role=\"status\" aria-label=\"Reading a private thought…\"><div class=\"kl-sb-pending-in\"><span class=\"kl-sb-orbit\" aria-hidden=\"true\"></span><span class=\"kl-sb-lines\"><b>Reading a private thought…</b><i aria-hidden=\"true\"></i></span></div></div>\n</div>\n<!-- KL_STREAM_GUARD_THOUGHT_END -->\n\n",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 367,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ],
+    "trim_strings": false
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_subtext_streaming_placeholder_11",
+    "_origOrder": 212,
+    "actions": [],
+    "description": "Displays a gentle loading shell while the root packet is still incomplete.",
+    "disabled": false,
+    "find_regex": "\\[KL_SUBTEXT_START\\](?:(?!\\[KL_SUBTEXT_END\\])[\\s\\S])*$",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-whatif",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🏷️[Scene Breakers] Subtext · Streaming placeholder",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "\n\n<!-- KL_STREAM_GUARD_SUBTEXT_START -->\n<div class=\"kl-v72-guard-island\" style=\"display:flow-root;clear:both;min-width:0;max-width:100%;text-align:left!important;text-align-last:left!important\">\n<style>.kl-sb-pending{--kls-ink:#eee8f4;--kls-cyan:#77bbc8;--kls-violet:#a59bdc;box-sizing:border-box;max-width:820px;min-height:76px;margin:18px auto;padding:1px;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px));background:linear-gradient(115deg,rgba(165,155,220,.67),rgba(119,187,200,.67))}.kl-sb-pending .kl-sb-pending-in{min-height:74px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));background:#15131b;display:flex;align-items:center;gap:13px;padding:14px 18px}.kl-sb-pending .kl-sb-lines{display:flex;flex:1;flex-direction:column;gap:8px}.kl-sb-pending .kl-sb-lines b{font:normal 13px/1.3 Georgia,serif;color:var(--fg,var(--kls-ink))}.kl-sb-pending .kl-sb-lines i{display:block;height:3px;width:52%;max-width:190px;background:linear-gradient(90deg,rgba(165,155,220,.12),rgba(119,187,200,.58),rgba(165,155,220,.12));background-size:200% 100%;animation:kl-sb-trace 2s ease-in-out infinite;border-radius:3px}.kl-sb-pending .kl-sb-orbit{width:20px;height:20px;flex:none;border:1px solid rgba(165,155,220,.25);border-top-color:#77bbc8;border-radius:50%;animation:kl-sb-roll 1.4s linear infinite}@keyframes kl-sb-roll{to{transform:rotate(360deg)}}@keyframes kl-sb-trace{to{background-position:200% 0}}@media(prefers-reduced-motion:reduce){.kl-sb-pending *{animation:none!important}}</style><div class=\"kl-sb-pending\" role=\"status\" aria-label=\"Finding the meaning beneath…\"><div class=\"kl-sb-pending-in\"><span class=\"kl-sb-orbit\" aria-hidden=\"true\"></span><span class=\"kl-sb-lines\"><b>Finding the meaning beneath…</b><i aria-hidden=\"true\"></i></span></div></div>\n</div>\n<!-- KL_STREAM_GUARD_SUBTEXT_END -->\n\n",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 368,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ],
+    "trim_strings": false
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_rumor_streaming_placeholder_12",
+    "_origOrder": 214,
+    "actions": [],
+    "description": "Displays a gentle loading shell while the root packet is still incomplete.",
+    "disabled": false,
+    "find_regex": "\\[KL_RUMOR_START\\](?:(?!\\[KL_RUMOR_END\\])[\\s\\S])*$",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-whatif",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🏷️[Scene Breakers] Rumor · Streaming placeholder",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "\n\n<!-- KL_STREAM_GUARD_RUMOR_START -->\n<div class=\"kl-v72-guard-island\" style=\"display:flow-root;clear:both;min-width:0;max-width:100%;text-align:left!important;text-align-last:left!important\">\n<style>.kl-sb-pending{--kls-ink:#eee8f4;--kls-cyan:#77bbc8;--kls-violet:#a59bdc;box-sizing:border-box;max-width:820px;min-height:76px;margin:18px auto;padding:1px;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px));background:linear-gradient(115deg,rgba(165,155,220,.67),rgba(119,187,200,.67))}.kl-sb-pending .kl-sb-pending-in{min-height:74px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));background:#15131b;display:flex;align-items:center;gap:13px;padding:14px 18px}.kl-sb-pending .kl-sb-lines{display:flex;flex:1;flex-direction:column;gap:8px}.kl-sb-pending .kl-sb-lines b{font:normal 13px/1.3 Georgia,serif;color:var(--fg,var(--kls-ink))}.kl-sb-pending .kl-sb-lines i{display:block;height:3px;width:52%;max-width:190px;background:linear-gradient(90deg,rgba(165,155,220,.12),rgba(119,187,200,.58),rgba(165,155,220,.12));background-size:200% 100%;animation:kl-sb-trace 2s ease-in-out infinite;border-radius:3px}.kl-sb-pending .kl-sb-orbit{width:20px;height:20px;flex:none;border:1px solid rgba(165,155,220,.25);border-top-color:#77bbc8;border-radius:50%;animation:kl-sb-roll 1.4s linear infinite}@keyframes kl-sb-roll{to{transform:rotate(360deg)}}@keyframes kl-sb-trace{to{background-position:200% 0}}@media(prefers-reduced-motion:reduce){.kl-sb-pending *{animation:none!important}}</style><div class=\"kl-sb-pending\" role=\"status\" aria-label=\"Tracing the retellings…\"><div class=\"kl-sb-pending-in\"><span class=\"kl-sb-orbit\" aria-hidden=\"true\"></span><span class=\"kl-sb-lines\"><b>Tracing the retellings…</b><i aria-hidden=\"true\"></i></span></div></div>\n</div>\n<!-- KL_STREAM_GUARD_RUMOR_END -->\n\n",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 369,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ],
+    "trim_strings": false
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_whatif_streaming_placeholder_13",
+    "_origOrder": 215,
+    "actions": [],
+    "description": "Displays a gentle loading shell while the root packet is still incomplete.",
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_WHATIF_START\\s*-->(?:(?!<!--\\s*KL_WHATIF_END\\s*-->)[\\s\\S])*$",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-whatif",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🏷️[Scene Breakers] Whatif · Streaming placeholder",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "\n\n<!-- KL_STREAM_GUARD_WHATIF_START -->\n<div class=\"kl-v72-guard-island\" style=\"display:flow-root;clear:both;min-width:0;max-width:100%;text-align:left!important;text-align-last:left!important\">\n<style>.kl-sb-pending{--kls-ink:#eee8f4;--kls-cyan:#77bbc8;--kls-violet:#a59bdc;box-sizing:border-box;max-width:820px;min-height:76px;margin:18px auto;padding:1px;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px));background:linear-gradient(115deg,rgba(165,155,220,.67),rgba(119,187,200,.67))}.kl-sb-pending .kl-sb-pending-in{min-height:74px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));background:#15131b;display:flex;align-items:center;gap:13px;padding:14px 18px}.kl-sb-pending .kl-sb-lines{display:flex;flex:1;flex-direction:column;gap:8px}.kl-sb-pending .kl-sb-lines b{font:normal 13px/1.3 Georgia,serif;color:var(--fg,var(--kls-ink))}.kl-sb-pending .kl-sb-lines i{display:block;height:3px;width:52%;max-width:190px;background:linear-gradient(90deg,rgba(165,155,220,.12),rgba(119,187,200,.58),rgba(165,155,220,.12));background-size:200% 100%;animation:kl-sb-trace 2s ease-in-out infinite;border-radius:3px}.kl-sb-pending .kl-sb-orbit{width:20px;height:20px;flex:none;border:1px solid rgba(165,155,220,.25);border-top-color:#77bbc8;border-radius:50%;animation:kl-sb-roll 1.4s linear infinite}@keyframes kl-sb-roll{to{transform:rotate(360deg)}}@keyframes kl-sb-trace{to{background-position:200% 0}}@media(prefers-reduced-motion:reduce){.kl-sb-pending *{animation:none!important}}</style><div class=\"kl-sb-pending\" role=\"status\" aria-label=\"Opening another possibility…\"><div class=\"kl-sb-pending-in\"><span class=\"kl-sb-orbit\" aria-hidden=\"true\"></span><span class=\"kl-sb-lines\"><b>Opening another possibility…</b><i aria-hidden=\"true\"></i></span></div></div>\n</div>\n<!-- KL_STREAM_GUARD_WHATIF_END -->\n\n",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 370,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ],
+    "trim_strings": false
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_subtext_invalid_packet_fallback_14",
+    "_origOrder": 216,
+    "actions": [],
+    "description": "Suppress complete but invalid raw packet after validated renderers have had a chance.",
+    "disabled": false,
+    "find_regex": "\\[KL_SUBTEXT_START\\](?:(?!\\[KL_SUBTEXT_END\\])[\\s\\S])*\\[KL_SUBTEXT_END\\]",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-whatif",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] Subtext · Invalid packet fallback",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-sb-failed\" style=\"margin:14px auto;padding:12px 15px;max-width:820px;border-left:2px solid #77bbc8;color:var(--muted,#b5a9c4);font:12px/1.5 system-ui,sans-serif\">Annotation unavailable · incomplete or invalid packet.</div>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 371,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ],
+    "trim_strings": false
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_rumor_invalid_packet_fallback_15",
+    "_origOrder": 217,
+    "actions": [],
+    "description": "Suppress complete but invalid raw packet after validated renderers have had a chance.",
+    "disabled": false,
+    "find_regex": "\\[KL_RUMOR_START\\](?:(?!\\[KL_RUMOR_END\\])[\\s\\S])*\\[KL_RUMOR_END\\]",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-whatif",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] Rumor · Invalid packet fallback",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-sb-failed\" style=\"margin:14px auto;padding:12px 15px;max-width:820px;border-left:2px solid #77bbc8;color:var(--muted,#b5a9c4);font:12px/1.5 system-ui,sans-serif\">Annotation unavailable · incomplete or invalid packet.</div>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 372,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ],
+    "trim_strings": false
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_thought_invalid_packet_fallback_16",
+    "_origOrder": 218,
+    "actions": [],
+    "description": "Suppress complete but invalid raw packet after validated renderers have had a chance.",
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_THOUGHT_START\\s*-->(?:(?!<!--\\s*KL_THOUGHT_END\\s*-->)[\\s\\S])*<!--\\s*KL_THOUGHT_END\\s*-->",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-whatif",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] Thought · Invalid packet fallback",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-sb-failed\" style=\"margin:14px auto;padding:12px 15px;max-width:820px;border-left:2px solid #77bbc8;color:var(--muted,#b5a9c4);font:12px/1.5 system-ui,sans-serif\">Annotation unavailable · incomplete or invalid packet.</div>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 373,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ],
+    "trim_strings": false
+  },
+  {
+    "key": "scene_breakers_information_holders:scene_breakers_whatif_invalid_packet_fallback_17",
+    "_origOrder": 219,
+    "actions": [],
+    "description": "Suppress complete but invalid raw packet after validated renderers have had a chance.",
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_WHATIF_START\\s*-->(?:(?!<!--\\s*KL_WHATIF_END\\s*-->)[\\s\\S])*<!--\\s*KL_WHATIF_END\\s*-->",
+    "flags": "g",
+    "folder": "Scene Breakers & Information Holders · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kl-scene-whatif",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Breakers & Information Holders"
+      }
+    },
+    "min_depth": null,
+    "name": "🔖[Scene Breakers] Whatif · Invalid packet fallback",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-sb-failed\" style=\"margin:14px auto;padding:12px 15px;max-width:820px;border-left:2px solid #77bbc8;color:var(--muted,#b5a9c4);font:12px/1.5 system-ui,sans-serif\">Annotation unavailable · incomplete or invalid packet.</div>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 374,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ],
+    "trim_strings": false
+  }
+]

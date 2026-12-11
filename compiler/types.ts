@@ -1,6 +1,35 @@
 export type LumiversePosition = 'pre_history' | 'in_history' | 'post_history';
-export type LumiverseRole = 'system' | 'user' | 'assistant';
-export type LumiverseMarker = 'category' | 'world_info_after' | 'chat_history' | null;
+export type LumiverseRole =
+  | 'system'
+  | 'user'
+  | 'assistant'
+  | 'assistant_append'
+  | 'user_append';
+export type LumiverseMarker =
+  | 'category'
+  | 'main_prompt'
+  | 'nsfw_prompt'
+  | 'scenario'
+  | 'world_info_before'
+  | 'world_info_after'
+  | 'persona_description'
+  | 'char_description'
+  | 'char_personality'
+  | 'chat_history'
+  | 'dialogue_examples'
+  | 'enhance_definitions'
+  | null;
+
+export type LumiverseVariableType =
+  | 'select'
+  | 'multiselect'
+  | 'switch'
+  | 'slider'
+  | 'number'
+  | 'text'
+  | 'textarea';
+
+export type LumiverseVariableValue = string | number | string[];
 
 export interface Diagnostic {
   level: 'error' | 'warning';
@@ -19,10 +48,14 @@ export interface LumiverseVariableDef {
   id: string;
   name: string;
   label: string;
-  type: 'select' | 'switch' | 'textarea';
-  defaultValue: string | number;
+  type: LumiverseVariableType;
+  defaultValue: LumiverseVariableValue;
   description?: string;
   options?: LumiverseSelectOption[];
+  min?: number;
+  max?: number;
+  step?: number;
+  separator?: string;
   rows?: number;
   placeholder?: string;
 }
@@ -56,7 +89,30 @@ export interface LumiverseRawBlock {
   characterTagTrigger: string[];
   variables?: LumiverseVariableDef[];
   placementBinding?: LumiversePlacementBinding;
+  savedChildEnabled?: Record<string, boolean>;
   stashId?: string;
+}
+
+export interface LumiverseRegexScript {
+  script_id: string;
+  name: string;
+  find_regex: string;
+  replace_string: string;
+  flags?: string;
+  placement: string[];
+  disabled: boolean;
+  folder?: string | null;
+  scope?: string;
+  scope_id?: string | null;
+  sort_order?: number;
+  target?: string;
+  substitute_macros?: number;
+  min_depth?: number | null;
+  max_depth?: number | null;
+  actions?: unknown[];
+  description?: string;
+  metadata?: Record<string, unknown>;
+  owner_extension_identifier?: string | null;
 }
 
 export interface LumiverseV1Preset {
@@ -80,8 +136,12 @@ export interface LumiverseV1Preset {
   advancedSettings: Record<string, unknown>;
   modelProfiles: Record<string, unknown>;
   lastProfileKey: string | null;
-  promptVariables: Record<string, Record<string, string | number>>;
+  promptVariables: Record<string, Record<string, LumiverseVariableValue>>;
+  regex_scripts?: LumiverseRegexScript[];
+  extensions?: Record<string, unknown>;
 }
+
+export type SillyTavernRole = 'system' | 'user' | 'assistant';
 
 export interface SillyTavernPrompt {
   identifier: string;
@@ -89,7 +149,7 @@ export interface SillyTavernPrompt {
   system_prompt: boolean;
   enabled: boolean;
   marker: boolean;
-  role: LumiverseRole;
+  role: SillyTavernRole;
   content: string;
   injection_position: 0 | 1;
   injection_depth: number;

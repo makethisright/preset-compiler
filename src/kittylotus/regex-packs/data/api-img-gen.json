@@ -1,0 +1,100 @@
+[
+  {
+    "key": "api_img_gen:api_image_gen_style_prompt_injector_0",
+    "_origOrder": 20,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "<scene_image_request>\\s*([A-Za-z0-9 ,.'():;_\\-]{8,600})\\s*</scene_image_request>",
+    "flags": "gi",
+    "folder": "Api Img Gen · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Api Img Gen"
+      }
+    },
+    "min_depth": null,
+    "name": "🖼️ [Api Image Gen] Style Prompt Injector",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<scene_image>{{getchatvar::kl_image_prefix}}$1</scene_image>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 28,
+    "substitute_macros": "raw",
+    "target": [
+      "response"
+    ]
+  },
+  {
+    "key": "api_img_gen:api_image_gen_modify_me_1",
+    "_origOrder": 21,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "<scene_image>\\s*([A-Za-z0-9 ,.'():;_\\-]{8,1200})\\s*</scene_image>",
+    "flags": "gi",
+    "folder": "Api Img Gen · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "regex_evidence": {},
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Api Img Gen"
+      }
+    },
+    "min_depth": null,
+    "name": "🖼️ [Api Image Gen] (MODIFY ME)",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<!-- UI_START -->\n<figure class=\"lotus-api-image\">\n  <img\n    src=\"https://DOMAIN/image/{prompt}?api={api_base}&key={api_key}&model={model}&width={w}&height={h}\"\n    alt=\"Generated scene illustration\"\n    loading=\"lazy\"\n    referrerpolicy=\"no-referrer\"\n    style=\"display:block;width:100%;max-width:500px;height:500;margin:14px auto;border-radius:14px;object-fit:contain;\"\n  />\n</figure>\n<!-- UI_END -->",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 31,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "api_img_gen:api_image_gen_scrubber_2",
+    "_origOrder": 22,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "\\s*<scene_image\\b[^>]*>[\\s\\S]*?</scene_image\\s*>\\s*",
+    "flags": "gi",
+    "folder": "Api Img Gen · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Api Img Gen"
+      }
+    },
+    "min_depth": null,
+    "name": "🖼️ [Api Image Gen] Scrubber",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "memory"
+    ],
+    "replace_string": "",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 35,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  }
+]

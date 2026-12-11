@@ -55,11 +55,17 @@ export function auditCacheHygiene(
     if (block.position === 'pre_history' && block.content) {
       const hits = findDynamicMacros(block.content, forbiddenMacros);
       if (hits.length > 0) {
+        const preview = hits
+          .map((h) => {
+            const singleLine = h.replace(/\s+/g, ' ');
+            return singleLine.length > 64 ? `${singleLine.slice(0, 61)}...` : singleLine;
+          })
+          .join(', ');
         diagnostics.push({
           level,
           code: 'KV_DYNAMIC_MACRO_IN_PRE_HISTORY',
           source: block.name,
-          message: `pre_history block "${block.name}" contains dynamic macro(s): ${hits.join(', ')}.`,
+          message: `pre_history block "${block.name}" contains dynamic macro(s): ${preview}.`,
         });
       }
     }

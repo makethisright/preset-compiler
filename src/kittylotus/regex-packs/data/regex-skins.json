@@ -1,0 +1,332 @@
+[
+  {
+    "key": "regex_skins:regex_skins_psyche_telemetry_0",
+    "_origOrder": 79,
+    "actions": [],
+    "description": "Psyche Telemetry Original Signal, low-light material treatment: darker dossier surfaces with the original violet/cyan accents. Enable this one skin; display only.",
+    "disabled": false,
+    "find_regex": "/\\*@@RX_DOSSIER_SKIN@@\\*/",
+    "flags": "g",
+    "folder": "Regex Skins · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "skin_id": "psyche-original-signal",
+      "skin_hook": "/*@@RX_DOSSIER_SKIN@@*/",
+      "skin_type": "single_dossier_resolver",
+      "skin_label": "Psyche Telemetry · Original Signal (Low Light)",
+      "skin_pack": "KittyLotus Psyche Telemetry",
+      "enable_exactly_one": true,
+      "source_palette": "KittyLotus Psych Ledger native UI",
+      "compatible_family": "KittyLotus Dossier + Scene Trace + Executive Telemetry",
+      "material_revision": "low-light: same diagnostic colors, darker surfaces",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Regex Skins"
+      }
+    },
+    "min_depth": null,
+    "name": "🎨 [Regex Skins] Psyche Telemetry",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": "  --rxd-bg:#050507;\n  --rxd-bg-2:#0a0a0e;\n  --rxd-panel:#101014;\n  --rxd-panel-soft:#0b0b0f;\n  --rxd-header:linear-gradient(135deg,#060609 0%,#0b0b10 65%,#15151b 100%);\n  --rxd-line:#29292f;\n  --rxd-line-soft:#202026;\n  --rxd-text:#eeecf2;\n  --rxd-muted:#b5b2bf;\n  --rxd-accent:#9892d4;\n  --rxd-accent-soft:rgba(152,146,212,.055);\n  --rxd-accent-line:rgba(152,146,212,.42);\n  --rxd-blush:#aaa3e4;\n  --rxd-rose:#d78aab;\n  --rxd-lilac:#9892d4;\n  --rxd-sky:#56b6c2;\n  --rxd-mint:#75c8ba;\n  --rxd-label:#73d0dc;\n  --rxd-chip-bg:#17171c;\n  --rxd-chip-border:rgba(152,146,212,.38);\n  --rxd-chip-text:#eeecf2;\n  --rxd-radius-card:8px;\n  --rxd-radius-inner:6px;\n  --rxd-radius-pill:999px;\n  --rxd-cut:8px;\n  --rxd-shadow:0 28px 90px rgba(0,0,0,.78),0 0 28px rgba(86,182,194,.028);\n  --rxd-shadow-soft:0 10px 28px rgba(0,0,0,.60),inset 0 1px rgba(255,255,255,.018);\n  --rxd-serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;\n  --rxd-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 196,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "regex_skins:regex_skins_bare_white_lines_1",
+    "_origOrder": 81,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "/\\*@@RX_DOSSIER_SKIN@@\\*/",
+    "flags": "g",
+    "folder": "Regex Skins · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "skin_id": "bare-white-lines",
+      "skin_hook": "/*@@RX_DOSSIER_SKIN@@*/",
+      "skin_type": "single_dossier_resolver",
+      "skin_label": "Bare White Lines",
+      "compatible_family": "KittyLotus dossier V3/V3.1",
+      "enable_exactly_one": true,
+      "legacy_source_family": "KittyLotus-Multimodal Regex Skins for Lumiverse",
+      "imported_script_id": "kl_dossier_skin_bare_white_lines_v3_1",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Regex Skins"
+      }
+    },
+    "min_depth": null,
+    "name": "🎨 [Regex Skins] Bare White Lines",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": "--rxd-accent:#ffffff;\n  --rxd-accent-soft:rgba(255,255,255,.08);\n  --rxd-accent-line:rgba(255,255,255,.48);\n  --rxd-blush:#ffffff;\n  --rxd-rose:#ffffff;\n  --rxd-lilac:#f2f2f2;\n  --rxd-sky:#ffffff;\n  --rxd-mint:#ffffff;\n  --rxd-bg:rgba(0,0,0,.02);\n  --rxd-bg-2:rgba(255,255,255,.01);\n  --rxd-panel:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.02));\n  --rxd-panel-soft:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));\n  --rxd-header:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.02));\n  --rxd-line:rgba(255,255,255,.20);\n  --rxd-line-soft:rgba(255,255,255,.14);\n  --rxd-text:#ffffff;\n  --rxd-muted:#ececec;\n  --rxd-label:#f7f7f7;\n  --rxd-chip-bg:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.08));\n  --rxd-chip-border:rgba(255,255,255,.48);\n  --rxd-chip-text:#ffffff;\n  --rxd-radius-card:0px;\n  --rxd-radius-inner:0px;\n  --rxd-radius-pill:0px;\n  --rxd-cut:0px;\n  --rxd-shadow:inset 0 1px rgba(255,255,255,.30),inset 0 -1px rgba(255,255,255,.30);\n  --rxd-shadow-soft:inset 0 1px rgba(255,255,255,.05),inset 0 -1px rgba(255,255,255,.05);",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 201,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "regex_skins:regex_skins_dusty_pink_2",
+    "_origOrder": 82,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "/\\*@@RX_DOSSIER_SKIN@@\\*/",
+    "flags": "gi",
+    "folder": "Regex Skins · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Regex Skins"
+      }
+    },
+    "min_depth": null,
+    "name": "🎨 [Regex Skins] Dusty Pink",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": "--rxd-accent:#e2aec7;\n--rxd-accent-soft:rgba(226,174,199,.16);\n--rxd-accent-line:rgba(226,174,199,.56);\n\n--rxd-blush:#f3c8da;\n--rxd-rose:#d991b1;\n--rxd-lilac:#d8c3d0;\n--rxd-sky:#e4d2da;\n--rxd-mint:#c9d9d3;\n--rxd-bg:rgba(5,5,7,.99);\n--rxd-bg-2:rgba(13,11,14,.985);\n--rxd-panel:\n  linear-gradient(\n    180deg,\n    rgba(23,19,22,.97),\n    rgba(9,8,10,.99)\n  );\n\n--rxd-panel-soft:\n  linear-gradient(\n    180deg,\n    rgba(255,255,255,.055),\n    rgba(226,174,199,.025)\n  );\n--rxd-header:\n  linear-gradient(\n    90deg,\n    rgba(226,174,199,.20),\n    rgba(12,10,13,.97) 46%,\n    rgba(240,198,218,.16)\n  );\n--rxd-line:rgba(226,174,199,.36);\n--rxd-line-soft:rgba(248,222,234,.115);\n--rxd-text:#fff9fc;\n--rxd-muted:#c5b8be;\n--rxd-label:#efc7d8;\n--rxd-chip-bg:\n  linear-gradient(\n    135deg,\n    rgba(245,207,224,.98),\n    rgba(224,174,198,.96),\n    rgba(239,198,217,.98)\n  );\n\n--rxd-chip-border:rgba(255,235,244,.68);\n--rxd-chip-text:#261d22;\n--rxd-radius-card:18px;\n--rxd-radius-inner:14px;\n--rxd-radius-pill:999px;\n--rxd-cut:12px;\n--rxd-shadow:\n  0 22px 48px rgba(0,0,0,.62),\n  0 0 25px rgba(226,174,199,.10),\n  inset 0 1px rgba(255,255,255,.065);\n\n--rxd-shadow-soft:\n  0 12px 28px rgba(0,0,0,.46),\n  0 0 10px rgba(226,174,199,.065),\n  inset 0 1px rgba(255,255,255,.045);",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 204,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "regex_skins:regex_skins_default_purple_3",
+    "_origOrder": 83,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "/\\*@@RX_DOSSIER_SKIN@@\\*/",
+    "flags": "g",
+    "folder": "Regex Skins · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "skin_id": "default-purple",
+      "skin_hook": "/*@@RX_DOSSIER_SKIN@@*/",
+      "skin_type": "single_dossier_resolver",
+      "skin_label": "Default Purple",
+      "compatible_family": "KittyLotus dossier V3/V3.1",
+      "enable_exactly_one": true,
+      "legacy_source_family": "KittyLotus-Multimodal Regex Skins for Lumiverse",
+      "imported_script_id": "kl_dossier_skin_default_purple_v3_1",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Regex Skins"
+      }
+    },
+    "min_depth": null,
+    "name": "🎨 [Regex Skins] Default Purple",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": "--rxd-accent:#a58cf2;\n  --rxd-accent-soft:rgba(165,140,242,.15);\n  --rxd-accent-line:rgba(165,140,242,.50);\n  --rxd-blush:#ff9eb8;\n  --rxd-rose:#ff6f9e;\n  --rxd-lilac:#c7a6ff;\n  --rxd-sky:#8edcff;\n  --rxd-mint:#7ee2c1;\n  --rxd-bg:rgba(8,6,15,.98);\n  --rxd-bg-2:rgba(18,14,29,.97);\n  --rxd-panel:linear-gradient(180deg,rgba(22,18,34,.94),rgba(13,10,23,.96));\n  --rxd-panel-soft:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));\n  --rxd-header:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));\n  --rxd-line:rgba(192,176,230,.18);\n  --rxd-line-soft:rgba(192,176,230,.12);\n  --rxd-text:#f7f3ff;\n  --rxd-muted:#c8bddb;\n  --rxd-label:#dfd2ff;\n  --rxd-chip-bg:linear-gradient(135deg,rgba(150,121,217,.35),rgba(104,121,179,.28));\n  --rxd-chip-border:rgba(202,187,241,.36);\n  --rxd-chip-text:#f8f3ff;\n  --rxd-radius-card:20px;\n  --rxd-radius-inner:16px;\n  --rxd-radius-pill:999px;\n  --rxd-cut:14px;\n  --rxd-shadow:0 18px 44px rgba(0,0,0,.35),0 0 24px rgba(134,102,210,.08);\n  --rxd-shadow-soft:0 10px 24px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.04);",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 207,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "regex_skins:regex_skins_pastel_vn_4",
+    "_origOrder": 85,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "/\\*@@RX_DOSSIER_SKIN@@\\*/",
+    "flags": "g",
+    "folder": "Regex Skins · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "skin_id": "pastel-vn-dream",
+      "skin_hook": "/*@@RX_DOSSIER_SKIN@@*/",
+      "skin_type": "single_dossier_resolver",
+      "skin_label": "Pastel VN Dream",
+      "compatible_family": "KittyLotus dossier V3/V3.1",
+      "enable_exactly_one": true,
+      "legacy_source_family": "KittyLotus-Multimodal Regex Skins for Lumiverse",
+      "imported_script_id": "kl_dossier_skin_pastel_vn_dream_v3_1",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Regex Skins"
+      }
+    },
+    "min_depth": null,
+    "name": "🎨 [Regex Skins] Pastel VN",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": "--rxd-accent:#efa7cc;\n--rxd-accent-soft:rgba(239,167,204,.20);\n--rxd-accent-line:rgba(163,135,200,.58);\n--rxd-blush:#ee8fba;\n--rxd-rose:#e35e9a;\n--rxd-lilac:#c8b4f2;\n--rxd-sky:#aac8f4;\n--rxd-mint:#9fdcc7;\n--rxd-bg:rgba(215,205,239,.98);\n--rxd-bg-2:rgba(244,207,229,.96);\n--rxd-panel:\n  linear-gradient(\n    180deg,\n    rgba(253,250,255,.96),\n    rgba(245,240,249,.94)\n  );\n--rxd-panel-soft:\n  linear-gradient(\n    180deg,\n    rgba(250,247,253,.90),\n    rgba(240,235,246,.88)\n  );\n--rxd-header:\n  linear-gradient(\n    90deg,\n    rgba(239,207,225,.94),\n    rgba(214,225,244,.92),\n    rgba(226,216,244,.94)\n  );\n--rxd-line:rgba(142,119,173,.48);\n--rxd-line-soft:rgba(131,110,160,.24);\n--rxd-text:#241d2a;\n--rxd-muted:#655a74;\n--rxd-label:#75658e;\n--rxd-chip-bg:\n  linear-gradient(\n    135deg,\n    rgba(241,181,210,.92),\n    rgba(185,211,242,.90),\n    rgba(207,190,239,.92)\n  );\n--rxd-chip-border:rgba(151,125,186,.54);\n--rxd-chip-text:#282030;\n--rxd-radius-card:18px;\n--rxd-radius-inner:14px;\n--rxd-radius-pill:999px;\n--rxd-cut:12px;\n--rxd-shadow:\n  0 20px 38px rgba(54,39,76,.22),\n  0 5px 14px rgba(82,61,105,.12),\n  inset 0 1px rgba(255,255,255,.52);\n--rxd-shadow-soft:\n  0 10px 20px rgba(70,52,91,.13),\n  inset 0 1px rgba(255,255,255,.48);\n",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 210,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "regex_skins:regex_skins_dark_vn_lilac_blue_5",
+    "_origOrder": 86,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "/\\*@@RX_DOSSIER_SKIN@@\\*/",
+    "flags": "g",
+    "folder": "Regex Skins · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "skin_id": "dark-vn-lilac-blue",
+      "skin_hook": "/*@@RX_DOSSIER_SKIN@@*/",
+      "skin_type": "single_dossier_resolver",
+      "skin_label": "Dark VN Lilac Blue",
+      "compatible_family": "KittyLotus dossier V3/V3.1",
+      "enable_exactly_one": true,
+      "legacy_source_family": "KittyLotus-Multimodal Regex Skins for Lumiverse",
+      "imported_script_id": "kl_dossier_skin_dark_vn_lilac_blue_v3_1",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Regex Skins"
+      }
+    },
+    "min_depth": null,
+    "name": "🎨 [Regex Skins] Dark VN Lilac Blue",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": "--rxd-accent:#b19cff;\n  --rxd-accent-soft:rgba(177,156,255,.16);\n  --rxd-accent-line:rgba(140,200,255,.46);\n  --rxd-blush:#d7a7ff;\n  --rxd-rose:#ff84b6;\n  --rxd-lilac:#b19cff;\n  --rxd-sky:#8cc8ff;\n  --rxd-mint:#8fe1cf;\n  --rxd-bg:rgba(18,28,56,.96);\n  --rxd-bg-2:rgba(38,22,62,.95);\n  --rxd-panel:linear-gradient(180deg,rgba(28,24,52,.94),rgba(18,20,40,.96));\n  --rxd-panel-soft:linear-gradient(180deg,rgba(108,95,186,.10),rgba(82,120,214,.08),rgba(165,120,214,.08));\n  --rxd-header:linear-gradient(90deg,rgba(118,94,196,.18),rgba(95,140,235,.16),rgba(170,122,228,.18));\n  --rxd-line:rgba(136,121,214,.34);\n  --rxd-line-soft:rgba(175,166,235,.18);\n  --rxd-text:#f3efff;\n  --rxd-muted:#c6bddf;\n  --rxd-label:#d8cbff;\n  --rxd-chip-bg:linear-gradient(135deg,rgba(123,98,214,.72),rgba(76,132,225,.68),rgba(161,102,217,.70));\n  --rxd-chip-border:rgba(196,187,255,.34);\n  --rxd-chip-text:#faf7ff;\n  --rxd-radius-card:20px;\n  --rxd-radius-inner:14px;\n  --rxd-radius-pill:999px;\n  --rxd-cut:14px;\n  --rxd-shadow:0 18px 42px rgba(0,0,0,.34),0 0 26px rgba(116,102,230,.10);\n  --rxd-shadow-soft:0 10px 22px rgba(0,0,0,.22),0 0 12px rgba(112,160,255,.07);",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 211,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "regex_skins:regex_skins_razor_neon_6",
+    "_origOrder": 87,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "/\\*@@RX_DOSSIER_SKIN@@\\*/",
+    "flags": "g",
+    "folder": "Regex Skins · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "skin_id": "razor-neon",
+      "skin_hook": "/*@@RX_DOSSIER_SKIN@@*/",
+      "skin_type": "single_dossier_resolver",
+      "skin_label": "Razor Neon",
+      "compatible_family": "KittyLotus dossier V3/V3.1",
+      "enable_exactly_one": true,
+      "legacy_source_family": "KittyLotus-Multimodal Regex Skins for Lumiverse",
+      "imported_script_id": "kl_dossier_skin_razor_neon_v3_1",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Regex Skins"
+      }
+    },
+    "min_depth": null,
+    "name": "🎨 [Regex Skins] Razor Neon",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": "--rxd-accent:#54ebff;\n  --rxd-accent-soft:rgba(84,235,255,.10);\n  --rxd-accent-line:rgba(84,235,255,.46);\n  --rxd-blush:#ff82e8;\n  --rxd-rose:#ff5edd;\n  --rxd-lilac:#aa7bff;\n  --rxd-sky:#54ebff;\n  --rxd-mint:#53ffd0;\n  --rxd-bg:rgba(10,4,18,.98);\n  --rxd-bg-2:rgba(3,7,13,.98);\n  --rxd-panel:linear-gradient(180deg,rgba(10,18,28,.95),rgba(7,10,19,.97));\n  --rxd-panel-soft:linear-gradient(180deg,rgba(84,235,255,.055),rgba(255,94,221,.035));\n  --rxd-header:linear-gradient(90deg,rgba(84,235,255,.11),rgba(255,94,221,.075));\n  --rxd-line:rgba(84,235,255,.32);\n  --rxd-line-soft:rgba(255,94,221,.20);\n  --rxd-text:#eafcff;\n  --rxd-muted:#9fb9cc;\n  --rxd-label:#7ef5ff;\n  --rxd-chip-bg:linear-gradient(135deg,#54ebff,#ff5edd);\n  --rxd-chip-border:rgba(126,245,255,.68);\n  --rxd-chip-text:#050611;\n  --rxd-radius-card:6px;\n  --rxd-radius-inner:4px;\n  --rxd-radius-pill:3px;\n  --rxd-cut:8px;\n  --rxd-shadow:0 18px 38px rgba(0,0,0,.42),0 0 18px rgba(84,235,255,.16),0 0 26px rgba(255,94,221,.10);\n  --rxd-shadow-soft:0 8px 18px rgba(0,0,0,.28),0 0 10px rgba(84,235,255,.10);",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 214,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "regex_skins:dossier_skin_black_cherry_7",
+    "_origOrder": 88,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "/\\*@@RX_DOSSIER_SKIN@@\\*/",
+    "flags": "g",
+    "folder": "Regex Skins · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "skin_id": "black-cherry-glass",
+      "skin_hook": "/*@@RX_DOSSIER_SKIN@@*/",
+      "skin_type": "single_dossier_resolver",
+      "skin_label": "Black Cherry Glass",
+      "compatible_family": "KittyLotus dossier V3/V3.1",
+      "enable_exactly_one": true,
+      "legacy_source_family": "KittyLotus-Multimodal Regex Skins for Lumiverse",
+      "imported_script_id": "kl_dossier_skin_black_cherry_glass_v3_1",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Regex Skins"
+      }
+    },
+    "min_depth": null,
+    "name": "🎨 [Dossier Skin] Black Cherry",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": "--rxd-accent:#ea8fb2;\n--rxd-accent-soft:rgba(234,143,178,.11);\n--rxd-accent-line:rgba(234,143,178,.48);\n--rxd-blush:#ffafc9;\n--rxd-rose:#e96898;\n--rxd-lilac:#9b6cff;\n--rxd-sky:#c49cff;\n--rxd-mint:#9adbc2;\n--rxd-bg:rgba(7,5,8,.985);\n--rxd-bg-2:rgba(15,6,11,.965);\n--rxd-panel:\n  linear-gradient(\n    180deg,\n    rgba(24,10,17,.88),\n    rgba(10,7,10,.94)\n  );\n\n--rxd-panel-soft:\n  linear-gradient(\n    180deg,\n    rgba(255,255,255,.035),\n    rgba(255,255,255,.008)\n  );\n--rxd-header:\n  linear-gradient(\n    90deg,\n    rgba(74,17,40,.48),\n    rgba(18,8,14,.90) 48%,\n    rgba(86,22,47,.42)\n  );\n--rxd-line:rgba(218,119,157,.34);\n--rxd-line-soft:rgba(255,228,238,.085);\n--rxd-text:#fff7fa;\n--rxd-muted:#cdb9c2;\n--rxd-label:#efbdd0;\n--rxd-chip-bg:\n  linear-gradient(\n    135deg,\n    rgba(83,19,45,.92),\n    rgba(40,12,27,.94),\n    rgba(111,31,64,.88)\n  );\n\n--rxd-chip-border:rgba(245,206,221,.27);\n--rxd-chip-text:#fff7fa;\n--rxd-radius-card:14px;\n--rxd-radius-inner:10px;\n--rxd-radius-pill:999px;\n--rxd-cut:12px;\n--rxd-shadow:\n  0 20px 44px rgba(0,0,0,.52),\n  0 0 18px rgba(145,40,82,.07),\n  inset 0 1px rgba(255,255,255,.065);\n\n--rxd-shadow-soft:\n  0 12px 28px rgba(0,0,0,.40),\n  0 0 8px rgba(170,80,120,.055),\n  inset 0 1px rgba(255,255,255,.04);",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 215,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  }
+]

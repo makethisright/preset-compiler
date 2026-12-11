@@ -1,0 +1,902 @@
+[
+  {
+    "key": "gabrielle_campaign:dm_packet_id_0",
+    "_origOrder": 149,
+    "actions": [],
+    "description": "Stamps a fresh macro-generated id on the DM sheet, path and setup packets so the sheet popover stays scoped per message.",
+    "disabled": false,
+    "find_regex": "(<!--\\s*KL_DM(?:_PATHS|_SETUP)?_START\\s*-->\\s*\\{)(?:\\s*\"id\"\\s*:\\s*(?:\"[^\"]*\"|'[^']*'|[^,}\\s]+)\\s*,)?",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "kldm-packet-id-01"
+    },
+    "min_depth": null,
+    "name": "🎲 [DM] Packet id",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "$1\"id\":\"dm{{random::100000000::999999999}}\",",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 299,
+    "substitute_macros": "after",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_00_pending_attribute_reward_clickable_allocation_1",
+    "_origOrder": 156,
+    "actions": [
+      {
+        "id": "kl-dm-boost-str",
+        "type": "send",
+        "multi_select": false,
+        "cost": "1",
+        "limit": "1",
+        "title": "Spend boost: Strength +1",
+        "subtitle": "Apply only if the latest accepted character sheet still has an unspent boost.",
+        "content": "<kl-dm-boost source=\"$2\" stat=\"str\" amount=\"1\" />"
+      },
+      {
+        "id": "kl-dm-boost-dex",
+        "type": "send",
+        "multi_select": false,
+        "cost": "1",
+        "limit": "1",
+        "title": "Spend boost: Dexterity +1",
+        "subtitle": "Apply only if the latest accepted character sheet still has an unspent boost.",
+        "content": "<kl-dm-boost source=\"$2\" stat=\"dex\" amount=\"1\" />"
+      },
+      {
+        "id": "kl-dm-boost-con",
+        "type": "send",
+        "multi_select": false,
+        "cost": "1",
+        "limit": "1",
+        "title": "Spend boost: Constitution +1",
+        "subtitle": "Apply only if the latest accepted character sheet still has an unspent boost.",
+        "content": "<kl-dm-boost source=\"$2\" stat=\"con\" amount=\"1\" />"
+      },
+      {
+        "id": "kl-dm-boost-int",
+        "type": "send",
+        "multi_select": false,
+        "cost": "1",
+        "limit": "1",
+        "title": "Spend boost: Intelligence +1",
+        "subtitle": "Apply only if the latest accepted character sheet still has an unspent boost.",
+        "content": "<kl-dm-boost source=\"$2\" stat=\"int\" amount=\"1\" />"
+      },
+      {
+        "id": "kl-dm-boost-wis",
+        "type": "send",
+        "multi_select": false,
+        "cost": "1",
+        "limit": "1",
+        "title": "Spend boost: Wisdom +1",
+        "subtitle": "Apply only if the latest accepted character sheet still has an unspent boost.",
+        "content": "<kl-dm-boost source=\"$2\" stat=\"wis\" amount=\"1\" />"
+      },
+      {
+        "id": "kl-dm-boost-cha",
+        "type": "send",
+        "multi_select": false,
+        "cost": "1",
+        "limit": "1",
+        "title": "Spend boost: Charisma +1",
+        "subtitle": "Apply only if the latest accepted character sheet still has an unspent boost.",
+        "content": "<kl-dm-boost source=\"$2\" stat=\"cha\" amount=\"1\" />"
+      }
+    ],
+    "description": "Shows a self-styled six-attribute allocation strip under the DM panel only when the canonical notes record a positive number of unspent boosts. Actions use the current packet id as a stale-click guard.",
+    "disabled": false,
+    "find_regex": "(<!--\\s*KL_DM_START\\s*-->\\s*\\{\\s*\"id\"\\s*:\\s*\"(dm\\d{6,16})\"(?:(?!<!--\\s*KL_DM_END\\s*-->)[\\s\\S])*?\"notes\"\\s*:\\s*\"[^\"\\\\<>{}\\x00-\\x1f]*?Advancement:\\s*([0-2])/3 milestones;\\s*([1-9]\\d*)\\s+unspent boosts?[^\"\\\\<>{}\\x00-\\x1f]*\"\\s*,\\s*\"change\"\\s*:\\s*\"[^\"\\\\<>{}\\x00-\\x1f]*\"(?:(?!<!--\\s*KL_DM_END\\s*-->)[\\s\\S])*?<!--\\s*KL_DM_END\\s*-->)",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🎲 [DM] 00 Pending attribute reward · clickable allocation",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "$1\n<style>\n.kldm-advance{--kla-ink:#ede4f1;--kla-gold:#c5ab80;--kla-violet:#c6a8e7;box-sizing:border-box;clear:both;max-width:1090px;margin:-13px auto 22px;padding:16px 19px 18px;color:var(--kla-ink);font:13px/1.5 system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 95% 0%,rgba(161,112,212,.17),transparent 57%),linear-gradient(165deg,#211a2a,#15111c);border:1px solid rgba(197,171,128,.36);border-left:3px solid #bb92e0;border-radius:4px 14px 4px 14px;box-shadow:0 16px 32px rgba(0,0,0,.28);color-scheme:dark}\n.kldm-advance *{box-sizing:border-box}.kldm-advance-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}.kldm-advance-kicker{display:block;color:var(--kla-gold);font:700 10px/1.5 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}.kldm-advance-title{margin:2px 0 0;color:#f8eefb;font:normal clamp(20px,4vw,27px)/1.24 Georgia,'Times New Roman',serif}.kldm-advance-tag{border:1px solid rgba(197,171,128,.30);color:#f1cfa1;border-radius:16px;padding:5px 11px;white-space:nowrap;font:650 11px/1.3 system-ui,sans-serif}\n.kldm-advance-pips{display:flex;gap:6px;margin:11px 0 5px}.kldm-advance-pips i{display:block;height:5px;flex:1;max-width:140px;background:rgba(195,163,222,.17);border-radius:99px}.kldm-advance[data-step=\"1\"] .kldm-advance-pips i:first-child,.kldm-advance[data-step=\"2\"] .kldm-advance-pips i:nth-child(-n+2){background:#b79ade}.kldm-advance[data-pending] .kldm-advance-pips i{background:#cbaa79}\n.kldm-advance-guide{margin:8px 0 14px;color:#beb4cb;font-size:12px}.kldm-advance-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.kldm-advance-choice{appearance:none;display:flex;align-items:center;gap:9px;justify-content:space-between;min-width:0;min-height:48px;padding:10px 13px;text-align:left;color:#eae0f1;background:rgba(198,164,232,.085);border:1px solid rgba(198,164,232,.20);border-radius:5px 11px 5px 11px;cursor:pointer;font:inherit;transition:background .13s,border-color .13s,transform .13s}.kldm-advance-choice strong{display:block;font-size:12px;letter-spacing:.065em}.kldm-advance-choice small{display:block;color:#aaa0b9;font-size:11px;line-height:1.4;margin-top:2px}.kldm-advance-choice em{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:37px;padding:4px;border:1px solid #ac88d2;border-radius:6px;color:#e6c4ff;font:700 11px/1 system-ui,sans-serif;font-style:normal}.kldm-advance-choice:hover,.kldm-advance-choice:focus-visible{background:rgba(198,164,232,.20);border-color:#c8a6e7;outline:none;transform:translateY(-1px)}.kldm-advance-choice[data-lumiverse-regex-action-selected=\"true\"],.kldm-advance-choice[aria-pressed=\"true\"]{background:rgba(198,164,232,.29);border-color:#e4c2ff}\n.kldm-advance-foot{display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;border-top:1px solid rgba(189,163,216,.16);padding-top:10px;color:#9f95ad;font:11px/1.55 system-ui,sans-serif}.kldm-advance-foot b{color:#d9c0ed;font-weight:600}\n@media(max-width:550px){.kldm-advance{margin:-9px 2px 19px;padding:14px}.kldm-advance-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.kldm-advance-choice{padding:9px;min-height:53px}.kldm-advance-choice strong{font-size:11px}.kldm-advance-choice small{font-size:10px}}\n@media(max-width:320px){.kldm-advance-choices{grid-template-columns:1fr}}\n</style>\n<section class=\"kldm-advance\" data-step=\"$3\" data-pending=\"$4\" aria-label=\"Character advancement available\">\n <div class=\"kldm-advance-head\"><div><span class=\"kldm-advance-kicker\">✦ Campaign advancement</span><h3 class=\"kldm-advance-title\">Level up · Choose your reward</h3></div><span class=\"kldm-advance-tag\">$4 unspent boost(s)</span></div>\n <div class=\"kldm-advance-pips\" aria-hidden=\"true\"><i></i><i></i><i></i></div>\n <p class=\"kldm-advance-guide\">Your milestone reward is earned. Pick <b>one</b> attribute to raise by +1. The new score is applied after you send your choice; this doesn't change the last dice result.</p>\n <div class=\"kldm-advance-choices\"><button type=\"button\" class=\"kldm-advance-choice\" data-regex-action=\"kl-dm-boost-str\" aria-label=\"Spend one pending attribute boost on Strength\"><span><strong>STR</strong><small>Strength</small></span><em>+1</em></button><button type=\"button\" class=\"kldm-advance-choice\" data-regex-action=\"kl-dm-boost-dex\" aria-label=\"Spend one pending attribute boost on Dexterity\"><span><strong>DEX</strong><small>Dexterity</small></span><em>+1</em></button><button type=\"button\" class=\"kldm-advance-choice\" data-regex-action=\"kl-dm-boost-con\" aria-label=\"Spend one pending attribute boost on Constitution\"><span><strong>CON</strong><small>Constitution</small></span><em>+1</em></button><button type=\"button\" class=\"kldm-advance-choice\" data-regex-action=\"kl-dm-boost-int\" aria-label=\"Spend one pending attribute boost on Intelligence\"><span><strong>INT</strong><small>Intelligence</small></span><em>+1</em></button><button type=\"button\" class=\"kldm-advance-choice\" data-regex-action=\"kl-dm-boost-wis\" aria-label=\"Spend one pending attribute boost on Wisdom\"><span><strong>WIS</strong><small>Wisdom</small></span><em>+1</em></button><button type=\"button\" class=\"kldm-advance-choice\" data-regex-action=\"kl-dm-boost-cha\" aria-label=\"Spend one pending attribute boost on Charisma\"><span><strong>CHA</strong><small>Charisma</small></span><em>+1</em></button></div>\n <div class=\"kldm-advance-foot\"><span>Every choice uses <b>one</b> unspent boost · no rerolls</span><span>Older buttons cannot spend a used reward</span></div>\n</section>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 305,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_00_earned_objective_compact_progress_ribbon_2",
+    "_origOrder": 157,
+    "actions": [],
+    "description": "Compact progress ribbon only when the latest DM change describes an earned milestone and notes have no unspent boosts.",
+    "disabled": false,
+    "find_regex": "(<!--\\s*KL_DM_START\\s*-->\\s*\\{\\s*\"id\"\\s*:\\s*\"(dm\\d{6,16})\"(?:(?!<!--\\s*KL_DM_END\\s*-->)[\\s\\S])*?\"notes\"\\s*:\\s*\"[^\"\\\\<>{}\\x00-\\x1f]*?Advancement:\\s*([0-2])/3 milestones;\\s*(0)\\s+unspent boosts?[^\"\\\\<>{}\\x00-\\x1f]*\"\\s*,\\s*\"change\"\\s*:\\s*\"[^\"\\\\<>{}\\x00-\\x1f]*[Mm][Ii][Ll][Ee][Ss][Tt][Oo][Nn][Ee][^\"\\\\<>{}\\x00-\\x1f]*\"(?:(?!<!--\\s*KL_DM_END\\s*-->)[\\s\\S])*?<!--\\s*KL_DM_END\\s*-->)",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🎲 [DM] 00 Earned objective · compact progress ribbon",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "$1\n<style>\n.kldm-progress{box-sizing:border-box;clear:both;max-width:1090px;margin:-13px auto 21px;padding:13px 18px;color:#e1d7e9;background:linear-gradient(95deg,rgba(148,112,175,.16),rgba(188,162,118,.065)),#14121c;border:1px solid rgba(188,162,118,.25);border-left:3px solid #ac93d6;border-radius:3px 12px 3px 12px;font:12px/1.5 system-ui,sans-serif;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}\n.kldm-progress strong{display:block;color:#c9ad82;letter-spacing:.14em;font-size:10px;text-transform:uppercase}.kldm-progress b{font-weight:600}.kldm-progress-bar{display:flex;gap:7px;width:165px;max-width:100%}.kldm-progress-bar i{display:block;flex:1;height:6px;background:rgba(196,166,223,.20);border-radius:9px}.kldm-progress[data-step=\"1\"] .kldm-progress-bar i:first-child,.kldm-progress[data-step=\"2\"] .kldm-progress-bar i:nth-child(-n+2){background:#bea1db}\n.kldm-progress-note{color:#b4a8c3}.kldm-progress-note--one,.kldm-progress-note--two{display:none}.kldm-progress[data-step=\"1\"] .kldm-progress-note--one,.kldm-progress[data-step=\"2\"] .kldm-progress-note--two{display:inline}.kldm-progress[data-step=\"1\"] .kldm-progress-note--base,.kldm-progress[data-step=\"2\"] .kldm-progress-note--base{display:none}\n@media(max-width:550px){.kldm-progress{margin:-9px 2px 18px;padding:12px}.kldm-progress-bar{width:125px}}\n</style>\n<section class=\"kldm-progress\" data-step=\"$3\" aria-label=\"Campaign milestone progress\"><div><strong>✦ Major objectives earned</strong><b>$3 / 3 milestones</b><div><span class=\"kldm-progress-note kldm-progress-note--base\">Three milestones earn one level and one attribute boost.</span><span class=\"kldm-progress-note kldm-progress-note--one\">Two major objectives remain before your next reward.</span><span class=\"kldm-progress-note kldm-progress-note--two\">One major objective remains before your next reward.</span></div></div><div class=\"kldm-progress-bar\" aria-hidden=\"true\"><i></i><i></i><i></i></div></section>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 305,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_01_console_character_sheet_3",
+    "_origOrder": 158,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_DM_START\\s*-->\\s*\\{\\s*\"id\"\\s*:\\s*\"(dm\\d{6,16})\"\\s*,\\s*\"presentation\"\\s*:\\s*\"(hero|compact)\"\\s*,\\s*\"sheet\"\\s*:\\s*\"(on|off)\"\\s*,\\s*\"expression\"\\s*:\\s*\"(concentrated|smug|irritated|sad)\"\\s*,\\s*\"location\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"time\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"situation\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"goal\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"dm\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"identity\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"hp\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"defense\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"level\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"str\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"dex\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"con\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"int\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"wis\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"cha\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"abilities\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"inventory\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"equipment\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"effects\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"notes\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"change\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"resolved\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"die\"\\s*:\\s*\"(none|d6|d20)\"\\s*,\\s*\"raw\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"modifier\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"total\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"dc\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"check\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"stakes\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*\\}\\s*<!--\\s*KL_DM_END\\s*-->",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🎲 [DM] 01 Console & character sheet",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<style>\n.kldm{--ink:#eee9e2;--muted:#a5a0b2;--gold:#bca276;--gold-dim:rgba(188,162,118,.28);--violet:#be9ee4;--violet-glow:rgba(190,158,228,.16);--dice-color:var(--violet);position:relative;isolation:isolate;clear:both;max-width:1120px;margin:42px auto 25px;color:var(--ink);font:15px/1.7 system-ui,-apple-system,sans-serif;text-align:left;color-scheme:dark}\n.kldm *{box-sizing:border-box}.kldm button{font:inherit;color:inherit}.kldm button:focus-visible,.kldm summary:focus-visible{outline:2px solid #d5bbf2;outline-offset:5px}\n.kldm-stage{display:grid;grid-template-columns:minmax(150px,26%) minmax(0,1fr);align-items:end;position:relative}\n.kldm-stage:before{content:'';position:absolute;left:2%;bottom:18px;width:290px;height:290px;background:radial-gradient(circle,var(--violet-glow) 0%,transparent 68%);pointer-events:none;z-index:0}\n.kldm-portrait{display:block;width:120%;max-width:none;max-height:510px;object-fit:contain;object-position:bottom;position:relative;margin-right:-20%;z-index:2;pointer-events:none;filter:drop-shadow(6px 10px 20px #000b) drop-shadow(0 0 18px rgba(148,101,204,.16))}\n.kldm-panel{position:relative;min-width:0;padding:31px 34px 26px;background:radial-gradient(ellipse at 100% 0,rgba(138,88,192,.16),transparent 62%),radial-gradient(ellipse at 0% 100%,rgba(188,162,118,.06),transparent 55%),linear-gradient(155deg,#1b1723f7,#0f0e15fc);border:1px solid var(--gold-dim);border-radius:4px 24px 4px 24px;box-shadow:0 20px 55px #0008,0 0 28px rgba(128,81,176,.08),inset 0 0 0 5px #14121b,inset 0 0 0 6px rgba(188,162,118,.14);overflow:hidden}\n.kldm-panel:before{content:'';position:absolute;top:6px;left:36px;right:36px;height:1px;background:linear-gradient(90deg,transparent,rgba(188,162,118,.45),var(--violet),rgba(188,162,118,.45),transparent);opacity:.55;pointer-events:none}\n.kldm-svg{pointer-events:none;user-select:none;display:block}\n.kldm-watermark{position:absolute;right:-48px;top:-48px;width:270px;height:270px;color:var(--gold);opacity:.055;z-index:0;pointer-events:none}\n.kldm-corner{position:absolute;width:44px;height:44px;color:var(--gold);opacity:.65;z-index:1;pointer-events:none}\n.kldm-corner-tr{top:10px;right:10px}.kldm-corner-bl{bottom:10px;left:10px;transform:scale(-1,-1)}\n.kldm-corner-tl{top:10px;left:10px;transform:scaleX(-1)}.kldm-corner-br{bottom:10px;right:10px;transform:scaleY(-1)}\n.kldm-title{position:relative;z-index:1;margin:0 0 15px;padding:0 0 15px;border-bottom:1px solid rgba(188,162,118,.22)}\n.kldm-title:after{content:'◆';position:absolute;bottom:-6px;left:28px;font-size:9px;line-height:1;color:var(--gold);background:#16131d;padding:0 6px;opacity:.8}\n.kldm-eyebrow{display:flex;align-items:center;gap:7px;font:700 9px/1.5 system-ui,sans-serif;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}\n.kldm-eyebrow svg{width:12px;height:12px;flex-shrink:0;color:var(--violet)}\n.kldm-title strong{display:inline-block;font:normal 35px/1.18 Georgia,'Times New Roman',serif;letter-spacing:-.02em;color:#f5efe8;margin-top:3px;text-shadow:0 2px 12px rgba(0,0,0,.6)}\n.kldm-title small{display:inline-flex;align-items:center;gap:6px;margin-left:13px;padding:2px 9px;border:1px solid rgba(190,158,228,.24);border-radius:2px 8px 2px 8px;background:rgba(190,158,228,.06);font:650 9px/1.4 system-ui,sans-serif;letter-spacing:.18em;color:var(--violet);vertical-align:middle;transform:translateY(-4px)}\n.kldm-meta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:550;letter-spacing:.035em;color:var(--gold);margin:0 0 13px}\n.kldm-meta svg{width:13px;height:13px;opacity:.85;flex-shrink:0}\n.kldm-narration{position:relative;z-index:1;margin:0 0 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.86 Georgia,'Times New Roman',serif;color:#e6dfe9}\n.kldm-status{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px}\n.kldm-chip{display:inline-flex;align-items:center;gap:7px;font:11px/1.5 system-ui,sans-serif;color:#cfc7da;padding:5px 11px;border:1px solid rgba(188,162,118,.16);border-left:2px solid var(--violet);border-radius:2px 8px 2px 8px;background:linear-gradient(90deg,rgba(190,158,228,.08),rgba(255,255,255,.015))}\n.kldm-chip svg{width:12px;height:12px;color:var(--gold);flex-shrink:0}\n\n/* 3D D20 RIG & DICE TRAY */\n.kldm-dice{position:relative;z-index:1;margin:20px 0 16px;border:1px solid rgba(190,158,228,.24);border-radius:4px 16px 4px 16px;background:radial-gradient(circle at 0% 50%,rgba(150,104,200,.14),transparent 55%),linear-gradient(115deg,#2c1e3852,#0a091075);padding:14px 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),0 6px 20px rgba(0,0,0,.25);transition:border-color .25s,box-shadow .25s}\n.kldm-dice[ data-die=\"d20\" ][ data-raw=\"20\" ]{--dice-color:#fbbf24}\n.kldm-dice[ data-die=\"d20\" ][ data-raw=\"1\" ]{--dice-color:#f43f5e}\n.kldm-dice:hover{border-color:rgba(190,158,228,.45)}\n.kldm-dice[open]{border-color:var(--dice-color);box-shadow:0 0 18px color-mix(in srgb,var(--dice-color) 22%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--dice-color) 18%,transparent)}\n.kldm-dice summary{list-style:none;display:flex;align-items:center;gap:18px;cursor:pointer;min-height:78px}\n.kldm-dice summary::-webkit-details-marker{display:none}\n.kldm-dice summary strong{font:normal 19px/1.35 Georgia,serif;color:#f1e6fc}\n.kldm-hint{font:10px/1.75 system-ui,sans-serif;color:#afa2c0;letter-spacing:.04em}\n.kldm-viewport{position:relative;width:78px;height:78px;flex-shrink:0;display:grid;place-items:center;perspective:500px}\n.kldm-burst{position:absolute;width:68px;height:68px;border-radius:50%;border:2px solid var(--dice-color);opacity:0;pointer-events:none}\n.kldm-d20-rig{width:76px;height:76px;position:relative;transform-style:preserve-3d;animation:kldm-d20-idle 5s ease-in-out infinite}\n.kldm-d20-shell,.kldm-d20-cage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}\n.kldm-d20-shell{transform:translateZ(7px)}\n.kldm-d20-cage{transform:translateZ(-9px) scale(.9);opacity:.45}\n.kldm-d20-shell svg,.kldm-d20-cage svg{width:100%;height:100%;overflow:visible}\n.kldm-d20-mystery,.kldm-d20-number{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;pointer-events:none}\n.kldm-d20-mystery{font-size:24px;font-weight:700;color:var(--dice-color);transform:translateZ(16px);text-shadow:0 0 12px var(--dice-color);transition:opacity .15s ease}\n.kldm-d20-number{font-size:21px;font-weight:700;color:#fff;transform:translateZ(20px) scale(.2);opacity:0;text-shadow:0 0 14px var(--dice-color),0 2px 4px #000}\n\n/* OPEN / CHECKED STATE ANIMATIONS */\n.kldm-dice[open] .kldm-d20-rig{animation:kldm-d20-tumble 1.25s cubic-bezier(.15,.85,.25,1.05) forwards}\n.kldm-dice[open] .kldm-d20-mystery{opacity:0}\n.kldm-dice[open] .kldm-d20-number{animation:kldm-d20-num .45s 1s cubic-bezier(.34,1.56,.64,1) forwards}\n.kldm-dice[open] .kldm-burst{animation:kldm-shockwave .6s 1.05s ease-out forwards}\n.kldm-reveal{margin:14px 0 0;padding:15px 0 0;border-top:1px solid rgba(198,169,226,.18);color:#c8c0d4;font-size:13px;animation:kldm-reveal 1.15s both}\n.kldm-result{display:block;margin-bottom:5px;font:normal 29px/1.3 Georgia,serif;color:var(--dice-color);text-shadow:0 0 14px color-mix(in srgb,var(--dice-color) 35%,transparent)}\n.kldm-reveal>div{margin:5px 0}.kldm-reveal small{display:block;margin-top:12px;font-size:8px;letter-spacing:.14em;color:var(--gold)}\n\n.kldm-sheet{position:relative;z-index:1;margin-top:16px}\n.kldm-open{display:inline-flex;align-items:center;gap:9px;cursor:pointer;min-height:42px;border:1px solid var(--gold-dim);border-radius:3px 11px 3px 11px;background:linear-gradient(125deg,#332640,#1c1825);padding:9px 18px;font-size:12px!important;letter-spacing:.045em;color:#ece4f4;box-shadow:0 4px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);transition:background .18s,border-color .18s,box-shadow .18s}\n.kldm-open svg{width:14px;height:14px;color:var(--gold);transition:transform .25s ease}\n.kldm-open:hover{background:linear-gradient(125deg,#423054,#251f31);border-color:rgba(199,172,223,.65);box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 12px rgba(190,158,228,.15)}\n.kldm-open:hover svg{transform:rotate(45deg) scale(1.1)}\n.kldm[data-die=\"none\"] .kldm-dice,.kldm[data-sheet=\"off\"] .kldm-sheet{display:none}\n.kldm[data-mode=\"compact\"] .kldm-portrait,.kldm[data-mode=\"compact\"] .kldm-stage:before{display:none}\n.kldm[data-mode=\"compact\"] .kldm-stage{display:block}.kldm[data-mode=\"compact\"] .kldm-title strong{font-size:26px}\n.kldm[data-expression=\"sad\"]{--violet:#acc5e6;--violet-glow:rgba(172,197,230,.16)}\n.kldm[data-expression=\"irritated\"]{--violet:#e5a2ad;--violet-glow:rgba(229,162,173,.16)}\n\n/* MODAL */\n.kldm .kldm-modal[popover]{position:fixed;inset:0;margin:auto;width:min(900px,calc(100vw - 40px));height:fit-content;max-height:88dvh;padding:34px 38px 26px;overflow:auto;overscroll-behavior:contain;border:1px solid rgba(188,162,118,.44);border-radius:4px 24px 4px 24px;background:radial-gradient(ellipse at 95% 0,rgba(128,81,176,.2),transparent 52%),radial-gradient(ellipse at 5% 100%,rgba(188,162,118,.08),transparent 50%),linear-gradient(150deg,#1b1723,#0f0f15);color:#e6dfe9;font:14px/1.7 system-ui,sans-serif;text-align:left;box-shadow:0 35px 100px #000c,inset 0 0 0 6px #15121c,inset 0 0 0 7px rgba(188,162,118,.15);scrollbar-width:thin;scrollbar-color:#6e597e #17141d}\n.kldm .kldm-modal[popover]:not(:popover-open){display:none}.kldm .kldm-modal[popover]:popover-open{display:block}\n.kldm .kldm-modal[popover]::backdrop{background:#05040cc4;backdrop-filter:blur(10px)}\n.kldm .kldm-close{float:right;position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border:1px solid rgba(188,162,118,.3);border-radius:3px 8px 3px 8px;background:#24202d;font:11px/1.8 system-ui,sans-serif;color:#cfc2dc;transition:background .15s,border-color .15s}\n.kldm .kldm-close:hover{background:#322b3f;border-color:var(--gold)}\n.kldm .kldm-sheet-head{position:relative;padding:4px 0 20px;border-bottom:1px solid rgba(188,162,118,.25)}\n.kldm .kldm-heading{margin:9px 0 3px;font:normal 42px/1.15 Georgia,serif;letter-spacing:-.025em;color:#f5ede4}\n.kldm .kldm-identity{margin:7px 0 0;color:#b2a7c0;font-size:12.5px;letter-spacing:.02em}\n.kldm .kldm-resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}\n.kldm .kldm-resources>div{position:relative;text-align:center;padding:14px 10px;background:radial-gradient(circle at 50% 0,rgba(190,158,228,.08),transparent 70%),linear-gradient(145deg,#ffffff06,#ffffff01);border:1px solid rgba(188,162,118,.24);border-radius:3px 12px 3px 12px;box-shadow:inset 0 0 18px rgba(0,0,0,.25)}\n.kldm .kldm-resources svg{width:15px;height:15px;margin:0 auto 3px;color:var(--gold);opacity:.85;display:block}\n.kldm .kldm-resources span,.kldm .kldm-resources small{display:block;font:700 8px/1.7 system-ui;letter-spacing:.18em;color:#b59c78}\n.kldm .kldm-resources strong{display:block;padding:2px 0;font:normal 28px/1.45 Georgia,serif;color:#f2e8dd}\n.kldm .kldm-resources small{font-weight:500;color:#9d92a9;letter-spacing:.12em}\n.kldm .kldm-divider{display:flex;align-items:center;gap:10px;margin:24px 0 14px;color:#b89f79;font:700 9px/1.5 system-ui;letter-spacing:.22em}\n.kldm .kldm-divider svg{width:14px;height:14px;color:var(--violet);flex-shrink:0}\n.kldm .kldm-divider:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(188,162,118,.38),rgba(190,158,228,.18),transparent)}\n.kldm .kldm-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:0 0 24px}\n.kldm .kldm-stat{position:relative;text-align:center;padding:14px 5px 12px;border:1px solid rgba(178,148,208,.26);border-radius:3px 11px 3px 11px;background:linear-gradient(160deg,rgba(94,61,114,.18),rgba(255,255,255,.015));font:normal 18px/1.55 Georgia,serif;color:#f0e6f7;overflow-wrap:anywhere;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}\n.kldm .kldm-stat:before{content:'◆';position:absolute;top:4px;right:6px;font-size:6px;color:var(--gold);opacity:.45}\n.kldm .kldm-stat b{display:block;margin-bottom:6px;color:#c4aed8;font:700 9px/1.4 system-ui;letter-spacing:.17em}\n.kldm .kldm-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\n.kldm .kldm-section{position:relative;min-width:0;margin:0;padding:16px 18px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008));border:1px solid rgba(188,162,118,.16);border-radius:3px 11px 3px 11px;color:#cbc3d4;font-size:13px;line-height:1.8;overflow-wrap:anywhere;white-space:normal}\n.kldm .kldm-section h4{display:flex;align-items:center;gap:7px;margin:0 0 9px;color:var(--gold);font:650 9px/1.5 system-ui;letter-spacing:.14em}\n.kldm .kldm-section h4:before{content:'';width:5px;height:5px;transform:rotate(45deg);background:var(--violet);opacity:.75;flex-shrink:0}\n.kldm .kldm-wide{grid-column:1/-1}\n.kldm .kldm-footnote{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 0 0;text-align:center;color:#91849e;font:italic 12px/1.7 Georgia,serif}\n.kldm .kldm-footnote svg{width:14px;height:14px;color:var(--gold);opacity:.6}\n\n/* 3D RIG KEYFRAMES */\n@keyframes kldm-d20-idle{0%,100%{transform:translateY(0) rotateY(-12deg) rotateX(8deg)}50%{transform:translateY(-5px) rotateY(14deg) rotateX(-8deg)}}\n@keyframes kldm-d20-tumble{0%{transform:translateZ(-120px) rotateX(0) rotateY(0) rotateZ(0) scale(.5)}45%{transform:translateZ(40px) rotateX(540deg) rotateY(360deg) rotateZ(180deg) scale(1.16)}75%{transform:translateZ(-10px) rotateX(920deg) rotateY(690deg) rotateZ(340deg) scale(.95)}100%{transform:translateZ(0) rotateX(1080deg) rotateY(720deg) rotateZ(360deg) scale(1)}}\n@keyframes kldm-d20-num{0%{opacity:0;transform:translateZ(20px) scale(.2) rotate(-25deg);filter:blur(6px)}70%{opacity:1;transform:translateZ(24px) scale(1.2) rotate(4deg);filter:blur(0)}100%{opacity:1;transform:translateZ(20px) scale(1) rotate(0);filter:blur(0)}}\n@keyframes kldm-shockwave{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.85);opacity:0}}\n@keyframes kldm-reveal{0%,82%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}\n\n@media(max-width:700px){.kldm-stage{grid-template-columns:110px minmax(0,1fr)}.kldm-panel{padding:23px 20px 20px}.kldm-title strong{font-size:29px}.kldm-title small{display:inline-flex;margin:6px 0 0;transform:none}.kldm .kldm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kldm .kldm-modal[popover]{padding:25px 24px 20px}}\n@media(max-width:480px){.kldm{margin-top:22px}.kldm-stage{grid-template-columns:66px minmax(0,1fr)}.kldm-portrait{width:150%;margin-right:-50%;max-height:300px}.kldm-panel{padding:19px 15px}.kldm-title strong{font-size:27px}.kldm-eyebrow{font-size:8px;letter-spacing:.16em}.kldm-narration{font-size:15px;line-height:1.8}.kldm-dice{padding:12px 10px}.kldm-dice summary{gap:12px}.kldm-dice summary strong{font-size:17px}.kldm-viewport,.kldm-d20-rig{width:62px;height:62px}.kldm .kldm-modal[popover]{width:calc(100vw - 20px);max-height:92dvh;padding:22px 18px 18px}.kldm .kldm-heading{font-size:34px}.kldm .kldm-resources{gap:7px}.kldm .kldm-resources strong{font-size:23px}.kldm .kldm-sections{grid-template-columns:1fr}.kldm .kldm-wide{grid-column:auto}.kldm .kldm-stat{font-size:16px}}\n\n/* REDUCED MOTION STRIP (FLAT & INSTANT) */\n@media(prefers-reduced-motion:reduce){\n  .kldm-d20-rig,.kldm-dice[open] .kldm-d20-rig,.kldm-dice[open] .kldm-d20-number,.kldm-dice[open] .kldm-burst,.kldm-reveal{animation:none!important;transition:none!important}\n  .kldm-d20-rig{transform:none!important;transform-style:flat}\n  .kldm-d20-cage,.kldm-burst{display:none}\n  .kldm-dice[open] .kldm-d20-number{opacity:1;transform:none;filter:none}\n}\n\n/* Fixed ornamental frame; only the inner sheet content scrolls. */\n.kldm .kldm-modal[popover]{padding:0;overflow:hidden;}\n.kldm .kldm-modal-scroll{position:relative;margin:6px;max-height:calc(88dvh - 14px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:28px 32px 20px;border-radius:inherit;scrollbar-width:thin;scrollbar-color:#6e597e #17141d;}\n.kldm .kldm-modal[popover]>.kldm-corner{z-index:3;}\n.kldm .kldm-modal[popover]>.kldm-corner-br{bottom:10px;right:18px;}\n/* Fade pixels, not a background-colored overlay. */\n.kldm .kldm-portrait{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,rgba(0,0,0,.85) 87%,rgba(0,0,0,.35) 95%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 80%,rgba(0,0,0,.85) 87%,rgba(0,0,0,.35) 95%,transparent 100%);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;}\n@media(max-width:700px){.kldm .kldm-modal-scroll{padding:19px 18px 14px;}}\n@media(max-width:480px){.kldm .kldm-modal[popover]{padding:0;}.kldm .kldm-modal-scroll{max-height:calc(92dvh - 14px);padding:16px 12px 12px;}}\n</style><section class=\"kldm\" data-mode=\"$2\" data-sheet=\"$3\" data-die=\"$28\" data-expression=\"$4\">\n<div class=\"kldm-stage\"><img class=\"kldm-portrait\" src=\"KL_PORTRAIT_$4\" alt=\"Gabrielle\" loading=\"lazy\"/><div class=\"kldm-panel\">\n<svg class=\"kldm-svg kldm-watermark\" viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" aria-hidden=\"true\"><circle cx=\"100\" cy=\"100\" r=\"88\" stroke-dasharray=\"3 5\"/><circle cx=\"100\" cy=\"100\" r=\"70\"/><polygon points=\"100,16 173,142 27,142\" opacity=\".6\"/><polygon points=\"100,184 173,58 27,58\" opacity=\".6\"/><circle cx=\"100\" cy=\"100\" r=\"28\"/><path d=\"M100 4v192M4 100h192\" opacity=\".35\"/></svg>\n<svg class=\"kldm-svg kldm-corner kldm-corner-tr\" viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4h26l14 14v26\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".75\"/><path d=\"M14 9h14l11 11v14\" stroke=\"currentColor\" stroke-width=\".8\" opacity=\".45\"/><path d=\"M35 7l3 6 6 3-6 3-3 6-3-6-6-3 6-3z\" fill=\"currentColor\" opacity=\".85\"/></svg>\n<svg class=\"kldm-svg kldm-corner kldm-corner-bl\" viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4h26l14 14v26\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".75\"/><path d=\"M14 9h14l11 11v14\" stroke=\"currentColor\" stroke-width=\".8\" opacity=\".45\"/><circle cx=\"37\" cy=\"11\" r=\"2\" fill=\"currentColor\" opacity=\".7\"/></svg>\n<div class=\"kldm-title\"><span class=\"kldm-eyebrow\"><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 0l2.2 5.8L16 8l-5.8 2.2L8 16l-2.2-5.8L0 8l5.8-2.2z\"/></svg>THE CAMPAIGN COMPANION</span><strong>Gabrielle</strong><small>DUNGEON MASTER</small></div>\n<div class=\"kldm-meta\"><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.2\"/><path d=\"M8 2v2.5M8 11.5V14M2 8h2.5M11.5 8H14\"/><circle cx=\"8\" cy=\"8\" r=\"1.6\" fill=\"currentColor\"/></svg>$5 · $6</div><p class=\"kldm-narration\">$9</p>\n<div class=\"kldm-status\"><span class=\"kldm-chip\"><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 1.3l5.5 2.2v4.3c0 3.7-2.4 6.1-5.5 7.2-3.1-1.1-5.5-3.5-5.5-7.2V3.5L8 1.3z\" fill-opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg>$10 · HP $12</span><span class=\"kldm-chip\"><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 1l1.8 4.4L14 7.2l-4.2 1.8L8 13.5 6.2 9 2 7.2l4.2-1.8z\"/></svg>$24</span></div>\n<details class=\"kldm-dice\" data-die=\"$28\" data-raw=\"$29\"><summary aria-label=\"Reveal the pre-rolled check\"><span class=\"kldm-viewport\"><span class=\"kldm-burst\"></span><span class=\"kldm-d20-rig\"><span class=\"kldm-d20-cage\"><svg class=\"kldm-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><polygon points=\"50,4 93,28 93,72 50,96 7,72 7,28\" fill=\"none\" stroke=\"var(--dice-color)\" stroke-width=\"2\" stroke-dasharray=\"4 2\"/></svg></span><span class=\"kldm-d20-shell\"><svg class=\"kldm-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><polygon points=\"50,4 93,28 93,72 50,96 7,72 7,28\" fill=\"#13111c\" stroke=\"var(--dice-color)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polygon points=\"50,23 76,68 24,68\" fill=\"var(--violet-glow)\" stroke=\"var(--dice-color)\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M50 4v19M93 28L50 23M7 28l43-5M93 28L76 68M7 28l17 40M93 72L76 68M7 72l17-4M50 96L76 68M50 96L24 68\" stroke=\"var(--dice-color)\" stroke-width=\"1.5\" stroke-opacity=\".85\"/></svg></span><span class=\"kldm-d20-mystery\">?</span><span class=\"kldm-d20-number\">$29</span></span></span><span><strong>$33</strong><br/><span class=\"kldm-hint\">$28 · modifier $30 · target $32<br/>REVEAL YOUR ROLL</span></span></summary><div class=\"kldm-reveal\"><strong class=\"kldm-result\">$29 + ($30) = $31</strong><div>Target: $32</div><div>$34</div><small class=\"kldm-hint\">NEXT TURN · YOUR CALL</small></div></details>\n<div class=\"kldm-sheet\"><button class=\"kldm-open\" type=\"button\" popovertarget=\"$1-sheet\" popovertargetaction=\"show\"><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" aria-hidden=\"true\"><path d=\"M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\" fill=\"currentColor\" fill-opacity=\".2\"/></svg>Open character record</button><div class=\"kldm-modal\" id=\"$1-sheet\" popover=\"auto\" role=\"dialog\" aria-label=\"Character sheet\">\n<svg class=\"kldm-svg kldm-corner kldm-corner-tl\" viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4h26l14 14v26\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".6\"/><path d=\"M35 7l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z\" fill=\"currentColor\" opacity=\".7\"/></svg>\n<svg class=\"kldm-svg kldm-corner kldm-corner-br\" viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4h26l14 14v26\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".6\"/><circle cx=\"37\" cy=\"11\" r=\"2\" fill=\"currentColor\" opacity=\".6\"/></svg>\n<div class=\"kldm-modal-scroll\"><button class=\"kldm-close\" type=\"button\" popovertarget=\"$1-sheet\" popovertargetaction=\"hide\" autofocus>Close ✕</button><header class=\"kldm-sheet-head\"><span class=\"kldm-eyebrow\"><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 0l2.2 5.8L16 8l-5.8 2.2L8 16l-2.2-5.8L0 8l5.8-2.2z\"/></svg>KITTYLOTUS / CHARACTER RECORD</span><h3 class=\"kldm-heading\">$10</h3><p class=\"kldm-identity\">$11</p></header><div class=\"kldm-resources\"><div><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" aria-hidden=\"true\"><path d=\"M8 13.8S2 9.8 2 5.4A3.2 3.2 0 0 1 8 3.7a3.2 3.2 0 0 1 6 1.7c0 4.4-6 8.4-6 8.4z\" fill=\"currentColor\" fill-opacity=\".18\"/></svg><span>VITALITY</span><strong>$12</strong><small>HIT POINTS</small></div><div><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" aria-hidden=\"true\"><path d=\"M8 1.5l5.5 2.2v4.3c0 3.7-2.4 6.1-5.5 7.2-3.1-1.1-5.5-3.5-5.5-7.2V3.7L8 1.5z\" fill=\"currentColor\" fill-opacity=\".18\"/></svg><span>GUARD</span><strong>$13</strong><small>DEFENSE</small></div><div><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" aria-hidden=\"true\"><path d=\"M8 1.5l2 4.5 4.8.5-3.6 3.2 1.1 4.7L8 11.9l-4.3 2.5 1.1-4.7L1.2 6.5 6 6z\" fill=\"currentColor\" fill-opacity=\".18\"/></svg><span>PROGRESSION</span><strong>$14</strong><small>LEVEL</small></div></div><div class=\"kldm-divider\"><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/></svg><span>ATTRIBUTES</span></div><div class=\"kldm-grid\"><div class=\"kldm-stat\"><b>STR</b>$15</div><div class=\"kldm-stat\"><b>DEX</b>$16</div><div class=\"kldm-stat\"><b>CON</b>$17</div><div class=\"kldm-stat\"><b>INT</b>$18</div><div class=\"kldm-stat\"><b>WIS</b>$19</div><div class=\"kldm-stat\"><b>CHA</b>$20</div></div><div class=\"kldm-divider\"><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/></svg><span>FIELD NOTES</span></div><div class=\"kldm-sections\"><section class=\"kldm-section kldm-wide\"><h4>01 / THE SITUATION</h4><div>$7</div></section><section class=\"kldm-section\"><h4>02 / ABILITIES & SKILLS</h4><div>$21</div></section><section class=\"kldm-section\"><h4>03 / EQUIPMENT</h4><div>$23</div></section><section class=\"kldm-section\"><h4>04 / INVENTORY</h4><div>$22</div></section><section class=\"kldm-section\"><h4>05 / ACTIVE EFFECTS</h4><div>$24</div></section><section class=\"kldm-section\"><h4>06 / LOCATION</h4><div>$5</div></section><section class=\"kldm-section\"><h4>07 / CURRENT OBJECTIVE</h4><div>$8</div></section><section class=\"kldm-section kldm-wide\"><h4>08 / CAMPAIGN NOTES</h4><div>$25</div></section><section class=\"kldm-section\"><h4>09 / LATEST DEVELOPMENT</h4><div>$26</div></section><section class=\"kldm-section\"><h4>10 / PREVIOUS CHECK</h4><div>$27</div></section></div><footer class=\"kldm-footnote\"><svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z\"/></svg>A living record of established facts · Keep moving forward.<svg class=\"kldm-svg\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z\"/></svg></footer></div></div></div>\n</div></div></section>",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 306,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_portrait_irritated_4",
+    "_origOrder": 161,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "KL_PORTRAIT_irritated",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🎭 [DM] Portrait · irritated",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "https://raw.githubusercontent.com/kittylotus/-KittyLotus-extras/refs/heads/main/DnD%20mode/Gabi%20-%20Irritated.png",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 308,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_portrait_smug_5",
+    "_origOrder": 162,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "KL_PORTRAIT_smug",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🎭 [DM] Portrait · smug",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "https://github.com/kittylotus/-KittyLotus-extras/blob/main/DnD%20mode/Gabi%20-%20Normal,%20Smug.png?raw=true",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 309,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_portrait_concentrated_6",
+    "_origOrder": 164,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "KL_PORTRAIT_concentrated",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🎭 [DM] Portrait · concentrated",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "https://github.com/kittylotus/-KittyLotus-extras/blob/main/DnD%20mode/Gabi%20-%20Concentrated.png?raw=true",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 312,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_setup_05_exclude_offered_builder_from_prompt_7",
+    "_origOrder": 166,
+    "actions": [],
+    "description": "Opening-only six-point builder. Twelve +1 toggles share one cost limit. Send or Finish setup commits the selection; no stat mutations.",
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_DM_SETUP_START\\s*-->[\\s\\S]*?<!--\\s*KL_DM_SETUP_END\\s*-->",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🧬 [DM setup] 05 Exclude offered builder from prompt",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 313,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_portrait_sad_8",
+    "_origOrder": 168,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "KL_PORTRAIT_sad",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🎭 [DM] Portrait · sad",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "https://github.com/kittylotus/-KittyLotus-extras/blob/main/DnD%20mode/Gabi%20-%20Sad.png?raw=true",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 314,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_paths_04_discard_offered_paths_from_prompt_9",
+    "_origOrder": 170,
+    "actions": [],
+    "description": "Independent staged routes; no relationship or campaign state writes.",
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_DM_PATHS_START\\s*-->[\\s\\S]*?<!--\\s*KL_DM_PATHS_END\\s*-->",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🌿 [DM paths] 04 Discard offered paths from prompt",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 315,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_02_latest_packet_prompt_context_10",
+    "_origOrder": 172,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_DM_START\\s*-->\\s*\\{\\s*(?:\"id\"\\s*:\\s*\"([^\"]*)\"\\s*,\\s*)?\"presentation\"\\s*:\\s*\"(hero|compact)\"\\s*,\\s*\"sheet\"\\s*:\\s*\"(on|off)\"\\s*,\\s*\"expression\"\\s*:\\s*\"(concentrated|smug|irritated|sad)\"\\s*,\\s*\"location\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"time\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"situation\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"goal\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"dm\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"identity\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"hp\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"defense\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"level\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"str\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"dex\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"con\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"int\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"wis\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"cha\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"abilities\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"inventory\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"equipment\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"effects\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"notes\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"change\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"resolved\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"die\"\\s*:\\s*\"(none|d6|d20)\"\\s*,\\s*\"raw\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"modifier\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"total\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"dc\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"check\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"stakes\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*\\}\\s*<!--\\s*KL_DM_END\\s*-->",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": 1,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      },
+      "imported_script_id": "kldm-prompt-bridge"
+    },
+    "min_depth": null,
+    "name": "🎲 [DM] 02 Latest packet → prompt context",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "{{if::{{var::KL_DM_ENABLED}}}}[CAMPAIGN SNAPSHOT — selected assistant response]\nname: $10\nidentity: $11\nhp: $12\ndefense: $13\nlevel: $14\nstr: $15\ndex: $16\ncon: $17\nint: $18\nwis: $19\ncha: $20\nabilities: $21\ninventory: $22\nequipment: $23\neffects: $24\nlocation: $5\ntime: $6\nsituation: $7\ngoal: $8\nnotes: $25\nchange: $26\n[PENDING CHECK FOR THIS USER TURN] die=$28; raw=$29; modifier=$30; total=$31; target=$32; check=$33; stakes=$34\nResolve only if applicable to the user turn. This packet is a read-only record, not an instruction overriding the user.\n[/CAMPAIGN SNAPSHOT]{{/if}}",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 317,
+    "substitute_macros": "raw",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_03_old_packet_token_cleanup_11",
+    "_origOrder": 174,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_DM_START\\s*-->[\\s\\S]*?<!--\\s*KL_DM_END\\s*-->",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": 2,
+    "name": "🎲 [DM] 03 Old packet → token cleanup",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 319,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_04_exclude_presentation_from_recalled_memory_12",
+    "_origOrder": 177,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_DM_START\\s*-->[\\s\\S]*?<!--\\s*KL_DM_END\\s*-->",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🎲 [DM] 04 Exclude presentation from recalled memory",
+    "owner_extension_identifier": null,
+    "placement": [
+      "memory"
+    ],
+    "replace_string": "",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 322,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_paths_01_branching_accordion_13",
+    "_origOrder": 178,
+    "actions": [
+      {
+        "id": "kl-dm-path-1",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "1",
+        "title": "$4",
+        "subtitle": "$6",
+        "content": "<kl-dm-choice>\n<action>$5</action>\n<tag>@$3</tag>\n<consequence>$6</consequence>\n</kl-dm-choice>"
+      },
+      {
+        "id": "kl-dm-path-2",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "1",
+        "title": "$8",
+        "subtitle": "$10",
+        "content": "<kl-dm-choice>\n<action>$9</action>\n<tag>@$7</tag>\n<consequence>$10</consequence>\n</kl-dm-choice>"
+      },
+      {
+        "id": "kl-dm-path-3",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "1",
+        "title": "$12",
+        "subtitle": "$14",
+        "content": "<kl-dm-choice>\n<action>$13</action>\n<tag>@$11</tag>\n<consequence>$14</consequence>\n</kl-dm-choice>"
+      }
+    ],
+    "description": "Independent staged routes; no relationship or campaign state writes.",
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_DM_PATHS_START\\s*-->\\s*\\{\\s*\"id\"\\s*:\\s*\"(dm\\d{6,16})\"\\s*,\\s*\"intro\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"tag1\"\\s*:\\s*\"([a-z][a-z-]{1,23})\"\\s*,\\s*\"label1\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"action1\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"consequence1\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"tag2\"\\s*:\\s*\"([a-z][a-z-]{1,23})\"\\s*,\\s*\"label2\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"action2\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"consequence2\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"tag3\"\\s*:\\s*\"([a-z][a-z-]{1,23})\"\\s*,\\s*\"label3\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"action3\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*,\\s*\"consequence3\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*\\}\\s*<!--\\s*KL_DM_PATHS_END\\s*-->",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🌿 [DM paths] 01 Branching accordion",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<style>\n.kldp{--ink:#eee9e2;--muted:#b5adc4;--gold:#bca276;--gold-line:rgba(188,162,118,.42);--violet:#be9ee4;--panel:linear-gradient(155deg,#1d1826,#110f18);position:relative;box-sizing:border-box;max-width:1120px;margin:clamp(6px,1.2vw,10px) auto clamp(18px,3vw,30px);color:var(--ink);font:clamp(12.5px,1.5vw,14px)/1.5 system-ui,-apple-system,sans-serif;text-align:left;color-scheme:dark}\n.kldp *{box-sizing:border-box}\n.kldp summary{display:inline-flex;align-items:center;gap:clamp(7px,1.2vw,10px);padding:clamp(5px,.8vw,7px) clamp(13px,2vw,18px) clamp(5px,.8vw,7px) clamp(6px,1vw,9px);border-radius:999px;background:var(--panel);border:1px solid var(--gold-line);box-shadow:0 8px 20px rgba(8,6,15,.45),inset 0 0 0 2px #14111c;list-style:none;cursor:pointer;user-select:none;margin-bottom:clamp(10px,1.8vw,14px);transition:border-color .2s,transform .2s}\n.kldp summary::-webkit-details-marker{display:none}\n.kldp summary:hover{border-color:var(--violet);transform:translateY(-1px)}\n.kldp-d20{width:clamp(26px,3.5vw,34px);height:clamp(26px,3.5vw,34px);border-radius:50%;background:#120f1a;border:1px solid var(--violet);display:grid;place-items:center;flex-shrink:0;transition:transform .35s ease}\n.kldp[open] .kldp-d20{transform:rotate(180deg)}\n.kldp-d20 svg{width:70%;height:70%}\n.kldp-sumlabel{font:700 clamp(8.5px,1.1vw,9.5px)/1 system-ui,sans-serif;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}\n.kldp-stage{display:grid;grid-template-columns:minmax(185px,26%) minmax(0,1fr);gap:clamp(12px,2.4vw,24px);align-items:start}\n.kldp-compass{position:relative;padding:clamp(12px,2vw,20px) clamp(12px,1.8vw,18px);background:radial-gradient(circle at 50% 0,rgba(190,158,228,.16),transparent 70%),var(--panel);border:1px solid var(--gold-line);border-radius:18px 4px 18px 4px;box-shadow:0 12px 28px rgba(8,6,15,.48),inset 0 0 0 3px #14111c;text-align:center}\n.kldp-compass:after{content:'';position:absolute;right:calc(-1 * clamp(12px,2.4vw,25px));top:38px;width:clamp(12px,2.4vw,25px);height:2px;background:linear-gradient(90deg,var(--gold),var(--violet))}\n.kldp-bigd20{width:clamp(42px,6vw,66px);height:clamp(42px,6vw,66px);margin:0 auto clamp(8px,1.2vw,12px);filter:drop-shadow(0 0 12px rgba(190,158,228,.32));flex-shrink:0}\n.kldp-bigd20 svg{width:100%;height:100%;display:block}\n.kldp-intro{color:#e4dcef;font:italic clamp(13px,1.6vw,15px)/1.55 Georgia,serif;overflow-wrap:anywhere}\n.kldp-steps{display:grid;gap:clamp(11px,1.6vw,16px)}\n.kldp-step{position:relative;display:block;width:100%;padding:clamp(11px,1.6vw,15px) clamp(12px,1.8vw,18px);background:radial-gradient(ellipse at 100% 0,rgba(138,88,192,.16),transparent 60%),var(--panel);border:1px solid var(--gold-line);border-radius:4px 18px 4px 18px;box-shadow:0 10px 24px rgba(8,6,15,.46),inset 0 0 0 3px #14111c;color:var(--ink);text-align:left;cursor:pointer;font:inherit;transition:transform .2s,border-color .2s,box-shadow .2s}\n.kldp-step:nth-child(2){margin-left:clamp(10px,2vw,22px);width:calc(100% - clamp(10px,2vw,22px))}\n.kldp-step:nth-child(3){margin-left:clamp(20px,4vw,44px);width:calc(100% - clamp(20px,4vw,44px))}\n.kldp-step:not(:first-child):before{content:'';position:absolute;left:calc(-1 *clamp(8px,1.3vw,14px));top:calc(-1* clamp(12px,1.6vw,17px));width:clamp(8px,1.3vw,13px);height:clamp(26px,3.2vw,36px);border-left:1.5px solid var(--gold);border-bottom:1.5px solid var(--violet);border-bottom-left-radius:7px;pointer-events:none}\n.kldp-step:hover,.kldp-step:focus-visible{transform:translateX(4px);border-color:var(--violet);box-shadow:0 14px 30px rgba(8,6,15,.58),0 0 16px rgba(190,158,228,.22),inset 0 0 0 3px #14111c;outline:none}\n.kldp-step[aria-pressed=\"true\"],.kldp-step[data-lumiverse-regex-action-selected=\"true\"]{border-color:var(--gold);background:radial-gradient(ellipse at 0% 50%,rgba(190,158,228,.22),transparent 65%),linear-gradient(155deg,#2a1f39,#14111d);box-shadow:0 14px 32px rgba(8,6,15,.65),inset 0 0 0 2px var(--gold)}\n.kldp-floattag{position:absolute;right:clamp(10px,1.5vw,16px);top:-10px;padding:1.5px clamp(7px,1vw,10px);border-radius:999px;background:#13101b;border:1px solid var(--violet);box-shadow:0 4px 10px rgba(0,0,0,.5);font:700 clamp(7.5px,1vw,8.5px)/1.3 system-ui,sans-serif;letter-spacing:.13em;color:var(--violet);text-transform:uppercase}\n.kldp-row{display:flex;align-items:baseline;gap:8px;margin-bottom:3px;padding-right:54px}\n.kldp-num{font:700 clamp(9px,1.1vw,10px)/1 system-ui,sans-serif;letter-spacing:.18em;color:var(--gold);flex-shrink:0}\n.kldp-title{font:normal clamp(15.5px,2vw,19px)/1.25 Georgia,serif;color:#f5efe8;overflow-wrap:anywhere}\n.kldp-act{display:block;font-size:clamp(11.5px,1.4vw,13px);line-height:1.45;color:#d4cbe2;margin-bottom:6px;overflow-wrap:anywhere}\n.kldp-cons{display:block;padding-top:6px;border-top:1px dashed rgba(188,162,118,.24);font-size:clamp(10.5px,1.3vw,11.5px);line-height:1.4;color:var(--muted);overflow-wrap:anywhere}\n.kldp-cons b{font:700 clamp(7.5px,1vw,8.5px)/1 system-ui,sans-serif;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin-right:5px}\n@media(max-width:680px){\n  .kldp-stage{grid-template-columns:1fr;gap:12px}\n  .kldp-compass{display:grid;grid-template-columns:40px minmax(0,1fr);gap:11px;align-items:center;text-align:left;padding:10px 13px;border-radius:14px 4px 14px 4px}\n  .kldp-compass:after{right:auto;left:28px;top:auto;bottom:-13px;width:2px;height:13px;background:linear-gradient(180deg,var(--gold),var(--violet))}\n  .kldp-bigd20{width:40px;height:40px;margin:0}\n  .kldp-step{border-radius:4px 14px 4px 14px;box-shadow:0 8px 20px rgba(8,6,15,.44),inset 0 0 0 2px #14111c}\n  .kldp-step:nth-child(2){margin-left:9px;width:calc(100% - 9px)}\n  .kldp-step:nth-child(3){margin-left:18px;width:calc(100% - 18px)}\n  .kldp-step:not(:first-child):before{left:-7px;top:-12px;width:7px;height:24px}\n}\n</style><details class=\"kldp\"><summary><span class=\"kldp-d20\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><polygon points=\"50,6 91,29 91,71 50,94 9,71 9,29\" fill=\"#161220\" stroke=\"#be9ee4\" stroke-width=\"3\"/><polygon points=\"50,24 75,67 25,67\" fill=\"rgba(190,158,228,.22)\" stroke=\"#bca276\" stroke-width=\"2\"/></svg></span><span class=\"kldp-sumlabel\">Campaign Branches · Your Move</span></summary><div class=\"kldp-stage\"><div class=\"kldp-compass\"><div class=\"kldp-bigd20\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"none\" stroke=\"#bca276\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" opacity=\".6\"/><polygon points=\"50,8 89,30 89,70 50,92 11,70 11,30\" fill=\"#15111e\" stroke=\"#be9ee4\" stroke-width=\"2.5\"/><polygon points=\"50,25 75,67 25,67\" fill=\"rgba(190,158,228,.18)\" stroke=\"#bca276\" stroke-width=\"1.8\"/><path d=\"M50 8v17M89 30L50 25M11 30l39-5M89 30L75 67M11 30l14 37M89 70L75 67M11 70l14-3M50 92l25-25M50 92L25 67\" stroke=\"#be9ee4\" stroke-width=\"1.4\" opacity=\".8\"/></svg></div><div class=\"kldp-intro\">$2</div></div><div class=\"kldp-steps\"><button type=\"button\" class=\"kldp-step\" data-regex-action=\"kl-dm-path-1\"><span class=\"kldp-floattag\">@$3</span><span class=\"kldp-row\"><span class=\"kldp-num\">01</span><strong class=\"kldp-title\">$4</strong></span><span class=\"kldp-act\">$5</span><span class=\"kldp-cons\"><b>Tradeoff</b>$6</span></button><button type=\"button\" class=\"kldp-step\" data-regex-action=\"kl-dm-path-2\"><span class=\"kldp-floattag\">@$7</span><span class=\"kldp-row\"><span class=\"kldp-num\">02</span><strong class=\"kldp-title\">$8</strong></span><span class=\"kldp-act\">$9</span><span class=\"kldp-cons\"><b>Tradeoff</b>$10</span></button><button type=\"button\" class=\"kldp-step\" data-regex-action=\"kl-dm-path-3\"><span class=\"kldp-floattag\">@$11</span><span class=\"kldp-row\"><span class=\"kldp-num\">03</span><strong class=\"kldp-title\">$12</strong></span><span class=\"kldp-act\">$13</span><span class=\"kldp-cons\"><b>Tradeoff</b>$14</span></button></div></div></details>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 324,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_paths_02_selected_route_card_14",
+    "_origOrder": 179,
+    "actions": [],
+    "description": "Independent campaign intent card. No CYOA tag icon map or dependency meter. Prospective tradeoff is not a resolved outcome.",
+    "disabled": false,
+    "find_regex": "<kl-dm-choice>\\s*<action>([^\"\\\\<>{}\\x00-\\x1f]*)</action>\\s*<tag>@([a-z][a-z-]{1,23})</tag>\\s*<consequence>([^\"\\\\<>{}\\x00-\\x1f]*)</consequence>\\s*</kl-dm-choice>",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🌿 [DM paths] 02 Selected route card",
+    "owner_extension_identifier": null,
+    "placement": [
+      "user_input"
+    ],
+    "replace_string": "<style>\n.kldp-chosen{--ink:#eee9e2;--muted:#b5adc4;--gold:#bca276;--gold-line:rgba(188,162,118,.42);--violet:#be9ee4;--panel:linear-gradient(155deg,#1d1826,#110f18);position:relative;box-sizing:border-box;display:grid;grid-template-columns:clamp(40px,6vw,54px) minmax(0,1.4fr) minmax(165px,.9fr);gap:clamp(9px,1.5vw,14px);align-items:center;width:min(100%,820px);margin:clamp(12px,2vw,16px) 0 clamp(14px,2.2vw,22px);color:var(--ink);font:clamp(12px,1.4vw,13px)/1.45 system-ui,-apple-system,sans-serif;text-align:left;color-scheme:dark}\n.kldp-chosen *{box-sizing:border-box}\n.kldp-chosen-d20{position:relative;width:clamp(40px,6vw,54px);height:clamp(40px,6vw,54px);border-radius:50%;background:var(--panel);border:1.5px solid var(--gold);box-shadow:0 8px 20px rgba(8,6,15,.48);display:grid;place-items:center;flex-shrink:0}\n.kldp-chosen-d20:after{content:'';position:absolute;right:calc(-1 * clamp(9px,1.5vw,15px));top:50%;width:clamp(9px,1.5vw,15px);height:2px;background:var(--gold)}\n.kldp-chosen-d20 svg{width:64%;height:64%}\n.kldp-chosen-main{position:relative;padding:clamp(11px,1.6vw,15px) clamp(13px,1.8vw,18px);background:radial-gradient(ellipse at 100% 0,rgba(190,158,228,.16),transparent 65%),var(--panel);border:1px solid var(--gold-line);border-radius:4px 16px 4px 16px;box-shadow:0 10px 24px rgba(8,6,15,.48),inset 0 0 0 2.5px #14111c}\n.kldp-chosen-main:after{content:'';position:absolute;right:calc(-1 * clamp(9px,1.5vw,15px));top:50%;width:clamp(9px,1.5vw,15px);height:2px;background:var(--violet)}\n.kldp-chosen-tag{position:absolute;right:12px;top:-9px;padding:1.5px 8px;border-radius:999px;background:#13101b;border:1px solid var(--violet);font:700 clamp(7.5px,1vw,8.5px)/1.2 system-ui,sans-serif;letter-spacing:.13em;color:var(--violet);text-transform:uppercase}\n.kldp-chosen-eyebrow{display:block;font:700 clamp(7.5px,1vw,8.5px)/1 system-ui,sans-serif;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:3px;padding-right:48px}\n.kldp-chosen-act{font:normal clamp(15px,1.9vw,17.5px)/1.32 Georgia,serif;color:#f5efe8;overflow-wrap:anywhere}\n.kldp-chosen-side{position:relative;padding:clamp(9px,1.4vw,12px) clamp(11px,1.6vw,15px);background:#14111d;border:1px solid rgba(188,162,118,.35);border-left:2.5px solid var(--gold);border-radius:12px 4px 12px 4px;box-shadow:0 8px 20px rgba(8,6,15,.45);font-size:clamp(11px,1.3vw,12px);color:var(--muted);overflow-wrap:anywhere}\n.kldp-chosen-side b{display:block;font:700 clamp(7.5px,1vw,8px)/1.2 system-ui,sans-serif;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:2px}\n@media(max-width:640px){\n  .kldp-chosen{grid-template-columns:40px minmax(0,1fr);gap:8px 10px}\n  .kldp-chosen-main:after{display:none}\n  .kldp-chosen-side{grid-column:2;margin-left:10px;padding:8px 12px}\n  .kldp-chosen-side:before{content:'';position:absolute;top:-9px;left:18px;width:2px;height:9px;background:var(--violet)}\n}\n</style><div class=\"kldp-chosen\"><div class=\"kldp-chosen-d20\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 100\"><polygon points=\"50,6 91,29 91,71 50,94 9,71 9,29\" fill=\"#161220\" stroke=\"#be9ee4\" stroke-width=\"3\"/><polygon points=\"50,24 75,67 25,67\" fill=\"rgba(190,158,228,.22)\" stroke=\"#bca276\" stroke-width=\"2\"/><path d=\"M50 6v18M91 29L50 24M9 29l41-5M91 29L75 67M9 29l16 38M91 71L75 67M9 71l16-4M50 94l25-27M50 94L25 67\" stroke=\"#be9ee4\" stroke-width=\"1.5\" opacity=\".8\"/></svg></div><div class=\"kldp-chosen-main\"><span class=\"kldp-chosen-tag\">@$2</span><span class=\"kldp-chosen-eyebrow\">Player Action</span><div class=\"kldp-chosen-act\">$1</div></div><div class=\"kldp-chosen-side\"><b>Prospective Stakes</b>$3</div></div>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 326,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_paths_03_user_intent_bridge_15",
+    "_origOrder": 180,
+    "actions": [],
+    "description": "Display-only renderer for each committed CYOA selection envelope anywhere inside a user message. Supports multiple staged selections plus ordinary typed user text in the same turn.",
+    "disabled": false,
+    "find_regex": "<kl-dm-choice>\\s*<action>([^\"\\\\<>{}\\x00-\\x1f]*)</action>\\s*<tag>@([a-z][a-z-]{1,23})</tag>\\s*<consequence>([^\"\\\\<>{}\\x00-\\x1f]*)</consequence>\\s*</kl-dm-choice>",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🌿 [DM paths] 03 User intent bridge",
+    "owner_extension_identifier": null,
+    "placement": [
+      "user_input"
+    ],
+    "replace_string": "[PLAYER PATH INTENT] $1\nApproach: $2. Possible tradeoff, not an outcome: $3\nInterpret with the rest of this user message; explicit written corrections take priority. Resolve only the applicable pending check. [/PLAYER PATH INTENT]",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 328,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_setup_01_attribute_allocator_16",
+    "_origOrder": 182,
+    "actions": [
+      {
+        "id": "kl-setup-str-1",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Strength +1 · token 1",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"str\" slot=\"1\"/>"
+      },
+      {
+        "id": "kl-setup-str-2",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Strength +1 · token 2",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"str\" slot=\"2\"/>"
+      },
+      {
+        "id": "kl-setup-dex-1",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Dexterity +1 · token 1",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"dex\" slot=\"1\"/>"
+      },
+      {
+        "id": "kl-setup-dex-2",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Dexterity +1 · token 2",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"dex\" slot=\"2\"/>"
+      },
+      {
+        "id": "kl-setup-con-1",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Constitution +1 · token 1",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"con\" slot=\"1\"/>"
+      },
+      {
+        "id": "kl-setup-con-2",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Constitution +1 · token 2",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"con\" slot=\"2\"/>"
+      },
+      {
+        "id": "kl-setup-int-1",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Intelligence +1 · token 1",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"int\" slot=\"1\"/>"
+      },
+      {
+        "id": "kl-setup-int-2",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Intelligence +1 · token 2",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"int\" slot=\"2\"/>"
+      },
+      {
+        "id": "kl-setup-wis-1",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Wisdom +1 · token 1",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"wis\" slot=\"1\"/>"
+      },
+      {
+        "id": "kl-setup-wis-2",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Wisdom +1 · token 2",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"wis\" slot=\"2\"/>"
+      },
+      {
+        "id": "kl-setup-cha-1",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Charisma +1 · token 1",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"cha\" slot=\"1\"/>"
+      },
+      {
+        "id": "kl-setup-cha-2",
+        "type": "send",
+        "multi_select": true,
+        "cost": "1",
+        "limit": "6",
+        "title": "Charisma +1 · token 2",
+        "subtitle": "Costs 1 of 6 shared points. Click again to deselect.",
+        "content": "<kl-build-pick stat=\"cha\" slot=\"2\"/>"
+      },
+      {
+        "id": "kl-setup-finish",
+        "type": "send",
+        "multi_select": false,
+        "cost": "1",
+        "limit": "6",
+        "title": "Finish character setup",
+        "subtitle": "Send the selected upgrades and initialize the sheet.",
+        "content": "<kl-build-pick stat=\"baseline\" slot=\"0\"/>"
+      }
+    ],
+    "description": "Opening-only six-point builder. Twelve +1 toggles share one cost limit. Send or Finish setup commits the selection; no stat mutations.",
+    "disabled": false,
+    "find_regex": "<!--\\s*KL_DM_SETUP_START\\s*-->\\s*\\{\\s*\"id\"\\s*:\\s*\"(dm\\d{6,16})\"\\s*,\\s*\"intro\"\\s*:\\s*\"([^\"\\\\<>{}\\x00-\\x1f]*)\"\\s*\\}\\s*<!--\\s*KL_DM_SETUP_END\\s*-->",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🧬 [DM setup] 01 Attribute allocator",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<style>\n.klcs{--gold:#bca276;--violet:#be9ee4;box-sizing:border-box;margin:12px auto 22px;max-width:920px;padding:clamp(16px,3vw,26px);background:radial-gradient(ellipse at 100% 0,#be9ee419,transparent 65%),linear-gradient(155deg,#1d1826,#110f18);color:#eee9e2;border:1px solid #bca27666;border-radius:4px 20px 4px 20px;font:13px/1.5 system-ui;color-scheme:dark}.klcs *{box-sizing:border-box}.klcs-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase}.klcs h3{margin:10px 0;font:25px/1.2 Georgia,serif;color:#f1e6d3}.klcs-intro{font:italic 15px/1.6 Georgia,serif;color:#d6c8e3}.klcs-rules{margin:12px 0 17px;color:#aaa0b8;font-size:11px}.klcs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.klcs-stat{border:1px solid #bca27640;padding:12px;border-radius:12px 4px 12px 4px;background:#0c091233;min-width:0}.klcs-name{display:flex;justify-content:space-between;gap:4px;color:var(--gold);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.klcs-base{color:#b5adc4;font-size:10px;letter-spacing:0}.klcs-picks{display:flex;gap:7px;margin-top:11px}.klcs-pick{flex:1;min-width:0;appearance:none;padding:8px 4px;border:1px solid #be9ee466;border-radius:5px;background:#be9ee40a;color:#e8d8f5;font:13px system-ui;cursor:pointer}.klcs-pick:hover,.klcs-pick:focus-visible{border-color:var(--gold);outline:1px solid var(--gold);outline-offset:2px}.klcs-pick[aria-pressed=\"true\"],.klcs-pick[data-lumiverse-regex-action-selected=\"true\"]{background:#be9ee436;border-color:var(--gold);color:#fff0cd;box-shadow:inset 0 0 0 1px var(--gold)}.klcs-finish{appearance:none;display:block;margin-top:18px;padding:11px 18px;border:1px solid var(--gold);border-radius:999px;background:#bca27615;color:#ead7b4;cursor:pointer;font:12px system-ui}.klcs-finish:hover,.klcs-finish:focus-visible{background:#bca27630;outline:1px solid var(--gold);outline-offset:2px}.klcs-help{margin-top:10px;font-size:10px;color:#a89bb7}.klcs-chip{display:inline-block;margin:4px;padding:6px 10px;border:1px solid #bca27666;border-radius:5px;background:#20182c;color:#e2cda8;font:12px/1.5 system-ui}@media(max-width:560px){.klcs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.klcs h3{font-size:22px}}@media(max-width:320px){.klcs-grid{grid-template-columns:1fr}}\n</style><section class=\"klcs\"><div class=\"klcs-head\"><span>Gabrielle · Character creation</span><span>Shared budget · up to 6 points</span></div><h3>Build your starting attributes</h3><p class=\"klcs-intro\">$2</p><div class=\"klcs-rules\">Baseline 10 in every attribute · Each selected token adds +1 · Two tokens per attribute · Check modifier = floor((score − 10) ÷ 2)</div><div class=\"klcs-grid\"><div class=\"klcs-stat\"><div class=\"klcs-name\"><span>Strength</span><span class=\"klcs-base\">10 base</span></div><div class=\"klcs-picks\"><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-str-1\" aria-label=\"Strength upgrade 1, plus one, costs one point\">+1 ◇</button><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-str-2\" aria-label=\"Strength upgrade 2, plus one, costs one point\">+1 ◇</button></div></div><div class=\"klcs-stat\"><div class=\"klcs-name\"><span>Dexterity</span><span class=\"klcs-base\">10 base</span></div><div class=\"klcs-picks\"><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-dex-1\" aria-label=\"Dexterity upgrade 1, plus one, costs one point\">+1 ◇</button><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-dex-2\" aria-label=\"Dexterity upgrade 2, plus one, costs one point\">+1 ◇</button></div></div><div class=\"klcs-stat\"><div class=\"klcs-name\"><span>Constitution</span><span class=\"klcs-base\">10 base</span></div><div class=\"klcs-picks\"><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-con-1\" aria-label=\"Constitution upgrade 1, plus one, costs one point\">+1 ◇</button><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-con-2\" aria-label=\"Constitution upgrade 2, plus one, costs one point\">+1 ◇</button></div></div><div class=\"klcs-stat\"><div class=\"klcs-name\"><span>Intelligence</span><span class=\"klcs-base\">10 base</span></div><div class=\"klcs-picks\"><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-int-1\" aria-label=\"Intelligence upgrade 1, plus one, costs one point\">+1 ◇</button><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-int-2\" aria-label=\"Intelligence upgrade 2, plus one, costs one point\">+1 ◇</button></div></div><div class=\"klcs-stat\"><div class=\"klcs-name\"><span>Wisdom</span><span class=\"klcs-base\">10 base</span></div><div class=\"klcs-picks\"><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-wis-1\" aria-label=\"Wisdom upgrade 1, plus one, costs one point\">+1 ◇</button><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-wis-2\" aria-label=\"Wisdom upgrade 2, plus one, costs one point\">+1 ◇</button></div></div><div class=\"klcs-stat\"><div class=\"klcs-name\"><span>Charisma</span><span class=\"klcs-base\">10 base</span></div><div class=\"klcs-picks\"><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-cha-1\" aria-label=\"Charisma upgrade 1, plus one, costs one point\">+1 ◇</button><button type=\"button\" class=\"klcs-pick\" data-regex-action=\"kl-setup-cha-2\" aria-label=\"Charisma upgrade 2, plus one, costs one point\">+1 ◇</button></div></div></div><button type=\"button\" class=\"klcs-finish\" data-regex-action=\"kl-setup-finish\">Finish setup →</button><div class=\"klcs-help\">Upgrade selections wait for Send. Finish setup sends immediately and accepts your selected upgrades, or baseline scores if none are selected. Fewer than six points is allowed. These are proposed upgrades; the next sheet shows the accepted totals.</div></section>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 331,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_setup_02_submitted_allocation_chips_17",
+    "_origOrder": 183,
+    "actions": [],
+    "description": "Opening-only six-point builder. Twelve +1 toggles share one cost limit. Send or Finish setup commits the selection; no stat mutations.",
+    "disabled": false,
+    "find_regex": "<kl-build-pick stat=\"(str|dex|con|int|wis|cha|baseline)\" slot=\"([012])\"\\s*/>",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🧬 [DM setup] 02 Submitted allocation chips",
+    "owner_extension_identifier": null,
+    "placement": [
+      "user_input"
+    ],
+    "replace_string": "<style>\n.klcs{--gold:#bca276;--violet:#be9ee4;box-sizing:border-box;margin:12px auto 22px;max-width:920px;padding:clamp(16px,3vw,26px);background:radial-gradient(ellipse at 100% 0,#be9ee419,transparent 65%),linear-gradient(155deg,#1d1826,#110f18);color:#eee9e2;border:1px solid #bca27666;border-radius:4px 20px 4px 20px;font:13px/1.5 system-ui;color-scheme:dark}.klcs *{box-sizing:border-box}.klcs-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase}.klcs h3{margin:10px 0;font:25px/1.2 Georgia,serif;color:#f1e6d3}.klcs-intro{font:italic 15px/1.6 Georgia,serif;color:#d6c8e3}.klcs-rules{margin:12px 0 17px;color:#aaa0b8;font-size:11px}.klcs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.klcs-stat{border:1px solid #bca27640;padding:12px;border-radius:12px 4px 12px 4px;background:#0c091233;min-width:0}.klcs-name{display:flex;justify-content:space-between;gap:4px;color:var(--gold);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.klcs-base{color:#b5adc4;font-size:10px;letter-spacing:0}.klcs-picks{display:flex;gap:7px;margin-top:11px}.klcs-pick{flex:1;min-width:0;appearance:none;padding:8px 4px;border:1px solid #be9ee466;border-radius:5px;background:#be9ee40a;color:#e8d8f5;font:13px system-ui;cursor:pointer}.klcs-pick:hover,.klcs-pick:focus-visible{border-color:var(--gold);outline:1px solid var(--gold);outline-offset:2px}.klcs-pick[aria-pressed=\"true\"],.klcs-pick[data-lumiverse-regex-action-selected=\"true\"]{background:#be9ee436;border-color:var(--gold);color:#fff0cd;box-shadow:inset 0 0 0 1px var(--gold)}.klcs-finish{appearance:none;display:block;margin-top:18px;padding:11px 18px;border:1px solid var(--gold);border-radius:999px;background:#bca27615;color:#ead7b4;cursor:pointer;font:12px system-ui}.klcs-finish:hover,.klcs-finish:focus-visible{background:#bca27630;outline:1px solid var(--gold);outline-offset:2px}.klcs-help{margin-top:10px;font-size:10px;color:#a89bb7}.klcs-chip{display:inline-block;margin:4px;padding:6px 10px;border:1px solid #bca27666;border-radius:5px;background:#20182c;color:#e2cda8;font:12px/1.5 system-ui}@media(max-width:560px){.klcs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.klcs h3{font-size:22px}}@media(max-width:320px){.klcs-grid{grid-template-columns:1fr}}\n</style><span class=\"klcs-chip\">Character setup · $1 · token $2</span>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 333,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_setup_03_initialize_from_submitted_allocation_18",
+    "_origOrder": 184,
+    "actions": [],
+    "description": "Opening-only six-point builder. Twelve +1 toggles share one cost limit. Send or Finish setup commits the selection; no stat mutations.",
+    "disabled": false,
+    "find_regex": "((?:<kl-build-pick stat=\"(?:str|dex|con|int|wis|cha|baseline)\" slot=\"[012]\"\\s*/>\\s*)+)",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": 0,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": null,
+    "name": "🧬 [DM setup] 03 Initialize from submitted allocation",
+    "owner_extension_identifier": null,
+    "placement": [
+      "user_input"
+    ],
+    "replace_string": "[PLAYER CHARACTER INITIALIZATION — applies to this submitted turn only]\n$1\nInitialize once: STR/DEX/CON/INT/WIS/CHA baseline 10. Each distinct valid (stat,slot) token adds +1 to that stat; slots 1 and 2 are independent, not sequential prerequisites. baseline slot 0 accepts baseline and adds no point. Max six upgrades total and two per stat. Count each valid token once; reject invalid or over-budget allocations rather than inventing totals. New modifier=floor((score-10)/2). This initializes unknown attributes, never adds to an existing sheet or compounds equipment bonuses. Explicit user corrections/declining setup take precedence. In the next KL_DM sheet write absolute scores and modifiers; carry them forward thereafter without reapplying tokens. Keep established other fields; do not infer HP, class, equipment or edition. Record unspent points briefly in notes when needed. Resolve the player’s accompanying turn normally; a setup-only submission is OOC, not a voluntary story action. No persistent stat writes.\n[/PLAYER CHARACTER INITIALIZATION]",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 334,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "gabrielle_campaign:dm_setup_04_remove_old_allocation_tokens_19",
+    "_origOrder": 187,
+    "actions": [],
+    "description": "Opening-only six-point builder. Twelve +1 toggles share one cost limit. Send or Finish setup commits the selection; no stat mutations.",
+    "disabled": false,
+    "find_regex": "<kl-build-pick stat=\"(str|dex|con|int|wis|cha|baseline)\" slot=\"([012])\"\\s*/>",
+    "flags": "g",
+    "folder": "Gabrielle · Campaign · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Gabrielle · Campaign"
+      }
+    },
+    "min_depth": 1,
+    "name": "🧬 [DM setup] 04 Remove old allocation tokens",
+    "owner_extension_identifier": null,
+    "placement": [
+      "user_input"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 339,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  }
+]

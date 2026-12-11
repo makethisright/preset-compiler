@@ -1,0 +1,150 @@
+[
+  {
+    "key": "cyoa_streaming:cyoa_single_pending_guard_0",
+    "_origOrder": 33,
+    "actions": [],
+    "description": "CYOA v7 display-only streaming guard. Full CYOA renders first; no prompt or action changes.",
+    "disabled": false,
+    "find_regex": "<!--\\s*BRANCH_UI_START\\s*(?:-->)?(?:(?!<!--\\s*BRANCH_UI_END\\s*-->|<!--\\s*(?:MULTI_)?BRANCH_UI_START\\b)[\\s\\S])*$",
+    "flags": "g",
+    "folder": "CYOA · streaming · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "pack": "KL CYOA v7",
+      "contract": "display-only; closes on exact end marker",
+      "imported_script_id": "kl-cyoa-v7-single-pending-guard",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "CYOA · streaming"
+      }
+    },
+    "min_depth": null,
+    "name": "🧩 [CYOA] Single · Pending Guard",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "\n\n<!-- KL_STREAM_GUARD_CYOA_SINGLE_START -->\n<div class=\"kl-v72-guard-island\" style=\"display:flow-root;clear:both;min-width:0;max-width:100%;text-align:left!important;text-align-last:left!important\">\n<style>\n.kl-cyoa-v7-pending{box-sizing:border-box;display:flex;align-items:center;gap:12px;isolation:isolate;width:min(100%,450px);min-height:64px;margin:16px 0 8px;padding:12px 16px;position:relative;overflow:hidden;border:1px solid rgba(203,194,231,.38);border-radius:17px;background:radial-gradient(circle at 8% 30%,rgba(165,151,226,.13),transparent 45%),linear-gradient(120deg,#10111a,#090b12);color:#ebe9f3;font:12px/1.4 ui-sans-serif,system-ui,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.2)}\n.kl-cyoa-v7-pending:before{content:\"\";position:absolute;left:0;bottom:0;width:36%;height:2px;background:linear-gradient(90deg,transparent,#d9c7a4,#b7b0dd,transparent);animation:kl-cyoa-v7-scan 2.8s ease-in-out infinite alternate}\n.kl-cyoa-v7-sigil{color:#e4d5b6;font:23px/1 Georgia,serif;animation:kl-cyoa-v7-glow 2.8s ease-in-out infinite}\n.kl-cyoa-v7-copy{display:grid;gap:3px;min-width:0}.kl-cyoa-v7-copy strong{font-size:11px;letter-spacing:.1em;font-weight:650}.kl-cyoa-v7-copy small{font:italic 12px Georgia,serif;color:#bcb9ce}\n@keyframes kl-cyoa-v7-scan{to{transform:translateX(180%)}}@keyframes kl-cyoa-v7-glow{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.kl-cyoa-v7-pending:before,.kl-cyoa-v7-sigil{animation:none}}\n</style><div class=\"kl-cyoa-v7-pending\" role=\"status\" aria-live=\"polite\"><span class=\"kl-cyoa-v7-sigil\" aria-hidden=\"true\">✦</span><span class=\"kl-cyoa-v7-copy\"><strong>The next turn is forming</strong><small>Choices will appear when ready.</small></span></div>\n</div>\n<!-- KL_STREAM_GUARD_CYOA_SINGLE_END -->\n\n",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 73,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "cyoa_streaming:cyoa_multi_pending_guard_1",
+    "_origOrder": 34,
+    "actions": [],
+    "description": "CYOA v7 display-only streaming guard. Full CYOA renders first; no prompt or action changes.",
+    "disabled": false,
+    "find_regex": "<!--\\s*MULTI_BRANCH_UI_START\\s*(?:-->)?(?:(?!<!--\\s*MULTI_BRANCH_UI_END\\s*-->|<!--\\s*(?:MULTI_)?BRANCH_UI_START\\b)[\\s\\S])*$",
+    "flags": "g",
+    "folder": "CYOA · streaming · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "pack": "KL CYOA v7",
+      "contract": "display-only; closes on exact end marker",
+      "imported_script_id": "kl-cyoa-v7-multi-pending-guard",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "CYOA · streaming"
+      }
+    },
+    "min_depth": null,
+    "name": "🧩 [CYOA] Multi · Pending Guard",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "\n\n<!-- KL_STREAM_GUARD_CYOA_MULTI_START -->\n<div class=\"kl-v72-guard-island\" style=\"display:flow-root;clear:both;min-width:0;max-width:100%;text-align:left!important;text-align-last:left!important\">\n<style>\n.kl-cyoa-v7-pending{box-sizing:border-box;display:flex;align-items:center;gap:12px;isolation:isolate;width:min(100%,450px);min-height:64px;margin:16px 0 8px;padding:12px 16px;position:relative;overflow:hidden;border:1px solid rgba(203,194,231,.38);border-radius:17px;background:radial-gradient(circle at 8% 30%,rgba(165,151,226,.13),transparent 45%),linear-gradient(120deg,#10111a,#090b12);color:#ebe9f3;font:12px/1.4 ui-sans-serif,system-ui,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.2)}\n.kl-cyoa-v7-pending:before{content:\"\";position:absolute;left:0;bottom:0;width:36%;height:2px;background:linear-gradient(90deg,transparent,#d9c7a4,#b7b0dd,transparent);animation:kl-cyoa-v7-scan 2.8s ease-in-out infinite alternate}\n.kl-cyoa-v7-sigil{color:#e4d5b6;font:23px/1 Georgia,serif;animation:kl-cyoa-v7-glow 2.8s ease-in-out infinite}\n.kl-cyoa-v7-copy{display:grid;gap:3px;min-width:0}.kl-cyoa-v7-copy strong{font-size:11px;letter-spacing:.1em;font-weight:650}.kl-cyoa-v7-copy small{font:italic 12px Georgia,serif;color:#bcb9ce}\n@keyframes kl-cyoa-v7-scan{to{transform:translateX(180%)}}@keyframes kl-cyoa-v7-glow{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.kl-cyoa-v7-pending:before,.kl-cyoa-v7-sigil{animation:none}}\n</style><div class=\"kl-cyoa-v7-pending\" role=\"status\" aria-live=\"polite\"><span class=\"kl-cyoa-v7-sigil\" aria-hidden=\"true\">✦</span><span class=\"kl-cyoa-v7-copy\"><strong>The routes are assembling</strong><small>Character choices will appear when ready.</small></span></div>\n</div>\n<!-- KL_STREAM_GUARD_CYOA_MULTI_END -->\n\n",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 74,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "cyoa_streaming:cyoa_single_invalid_complete_packet_2",
+    "_origOrder": 45,
+    "actions": [],
+    "description": "CYOA v7 display-only streaming guard. Full CYOA renders first; no prompt or action changes.",
+    "disabled": false,
+    "find_regex": "<!--\\s*BRANCH_UI_START\\s*(?:-->)?(?:(?!<!--\\s*BRANCH_UI_END\\s*-->|<!--\\s*(?:MULTI_)?BRANCH_UI_START\\b)[\\s\\S])*?<!--\\s*BRANCH_UI_END\\s*-->",
+    "flags": "g",
+    "folder": "CYOA · streaming · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "pack": "KL CYOA v7",
+      "contract": "display-only; closes on exact end marker",
+      "imported_script_id": "kl-cyoa-v7-single-invalid-complete-packet",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "CYOA · streaming"
+      }
+    },
+    "min_depth": null,
+    "name": "🧩 [CYOA] Single · Invalid Complete Packet",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-cyoa-v7-pending\" role=\"status\"><span class=\"kl-cyoa-v7-sigil\" aria-hidden=\"true\">◇</span><span class=\"kl-cyoa-v7-copy\"><strong>Routes unavailable</strong><small>The single-choice packet could not be read.</small></span></div><style>\n.kl-cyoa-v7-pending{box-sizing:border-box;display:flex;align-items:center;gap:12px;isolation:isolate;width:min(100%,450px);min-height:64px;margin:16px 0 8px;padding:12px 16px;position:relative;overflow:hidden;border:1px solid rgba(203,194,231,.38);border-radius:17px;background:radial-gradient(circle at 8% 30%,rgba(165,151,226,.13),transparent 45%),linear-gradient(120deg,#10111a,#090b12);color:#ebe9f3;font:12px/1.4 ui-sans-serif,system-ui,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.2)}\n.kl-cyoa-v7-pending:before{content:\"\";position:absolute;left:0;bottom:0;width:36%;height:2px;background:linear-gradient(90deg,transparent,#d9c7a4,#b7b0dd,transparent);animation:kl-cyoa-v7-scan 2.8s ease-in-out infinite alternate}\n.kl-cyoa-v7-sigil{color:#e4d5b6;font:23px/1 Georgia,serif;animation:kl-cyoa-v7-glow 2.8s ease-in-out infinite}\n.kl-cyoa-v7-copy{display:grid;gap:3px;min-width:0}.kl-cyoa-v7-copy strong{font-size:11px;letter-spacing:.1em;font-weight:650}.kl-cyoa-v7-copy small{font:italic 12px Georgia,serif;color:#bcb9ce}\n@keyframes kl-cyoa-v7-scan{to{transform:translateX(180%)}}@keyframes kl-cyoa-v7-glow{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.kl-cyoa-v7-pending:before,.kl-cyoa-v7-sigil{animation:none}}\n</style>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 89,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  },
+  {
+    "key": "cyoa_streaming:cyoa_multi_invalid_complete_packet_3",
+    "_origOrder": 46,
+    "actions": [],
+    "description": "CYOA v7 display-only streaming guard. Full CYOA renders first; no prompt or action changes.",
+    "disabled": false,
+    "find_regex": "<!--\\s*MULTI_BRANCH_UI_START\\s*(?:-->)?(?:(?!<!--\\s*MULTI_BRANCH_UI_END\\s*-->|<!--\\s*(?:MULTI_)?BRANCH_UI_START\\b)[\\s\\S])*?<!--\\s*MULTI_BRANCH_UI_END\\s*-->",
+    "flags": "g",
+    "folder": "CYOA · streaming · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "pack": "KL CYOA v7",
+      "contract": "display-only; closes on exact end marker",
+      "imported_script_id": "kl-cyoa-v7-multi-invalid-complete-packet",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "CYOA · streaming"
+      }
+    },
+    "min_depth": null,
+    "name": "🧩 [CYOA] Multi · Invalid Complete Packet",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "<div class=\"kl-cyoa-v7-pending\" role=\"status\"><span class=\"kl-cyoa-v7-sigil\" aria-hidden=\"true\">◇</span><span class=\"kl-cyoa-v7-copy\"><strong>Routes unavailable</strong><small>The multi-actor packet could not be read.</small></span></div><style>\n.kl-cyoa-v7-pending{box-sizing:border-box;display:flex;align-items:center;gap:12px;isolation:isolate;width:min(100%,450px);min-height:64px;margin:16px 0 8px;padding:12px 16px;position:relative;overflow:hidden;border:1px solid rgba(203,194,231,.38);border-radius:17px;background:radial-gradient(circle at 8% 30%,rgba(165,151,226,.13),transparent 45%),linear-gradient(120deg,#10111a,#090b12);color:#ebe9f3;font:12px/1.4 ui-sans-serif,system-ui,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.2)}\n.kl-cyoa-v7-pending:before{content:\"\";position:absolute;left:0;bottom:0;width:36%;height:2px;background:linear-gradient(90deg,transparent,#d9c7a4,#b7b0dd,transparent);animation:kl-cyoa-v7-scan 2.8s ease-in-out infinite alternate}\n.kl-cyoa-v7-sigil{color:#e4d5b6;font:23px/1 Georgia,serif;animation:kl-cyoa-v7-glow 2.8s ease-in-out infinite}\n.kl-cyoa-v7-copy{display:grid;gap:3px;min-width:0}.kl-cyoa-v7-copy strong{font-size:11px;letter-spacing:.1em;font-weight:650}.kl-cyoa-v7-copy small{font:italic 12px Georgia,serif;color:#bcb9ce}\n@keyframes kl-cyoa-v7-scan{to{transform:translateX(180%)}}@keyframes kl-cyoa-v7-glow{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.kl-cyoa-v7-pending:before,.kl-cyoa-v7-sigil{animation:none}}\n</style>",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 90,
+    "substitute_macros": "none",
+    "target": [
+      "display"
+    ]
+  }
+]

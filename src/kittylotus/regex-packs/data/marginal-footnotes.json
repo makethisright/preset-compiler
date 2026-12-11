@@ -1,0 +1,134 @@
+[
+  {
+    "key": "marginal_footnotes:footnotes_02a_restore_visible_text_ephemeral_wrapped_notes_0",
+    "_origOrder": 131,
+    "actions": [],
+    "description": "Preserve the visible enclosed anchor when annotations are stripped from prompt/memory.",
+    "disabled": false,
+    "find_regex": "\\[\\[(note|aside)#[1-4]:\\s*([^|\\r\\n<>{}\\[\\]]+?)\\s*\\|\\s*([^|\\r\\n<>{}\\[\\]]+?)\\s*\\]\\]",
+    "flags": "g",
+    "folder": "Marginal Footnotes · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Marginal Footnotes"
+      }
+    },
+    "min_depth": null,
+    "name": "📝 [FOOTNOTES] 02a Restore visible text · ephemeral wrapped notes",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "$2",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 276,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "marginal_footnotes:footnotes_02_drop_ephemeral_notes_from_prompt_1",
+    "_origOrder": 132,
+    "actions": [],
+    "description": "Removes presentation-only note/aside footnotes from future prompt context.",
+    "disabled": false,
+    "find_regex": "\\[\\[(?:note|aside)#[1-4]:\\s*[^|\\r\\n<>{}]+?\\s*\\]\\]",
+    "flags": "g",
+    "folder": "Marginal Footnotes · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Marginal Footnotes"
+      }
+    },
+    "min_depth": null,
+    "name": "📝 [FOOTNOTES] 02 Drop ephemeral notes from prompt",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 276,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "marginal_footnotes:footnotes_03a_preserve_visible_phrase_and_durable_annotation_2",
+    "_origOrder": 133,
+    "actions": [],
+    "description": "Preserve the visible enclosed anchor when annotations are stripped from prompt/memory.",
+    "disabled": false,
+    "find_regex": "\\[\\[(lore|translation|memory|term)#[1-4]:\\s*([^|\\r\\n<>{}\\[\\]]+?)\\s*\\|\\s*([^|\\r\\n<>{}\\[\\]]+?)\\s*\\]\\]",
+    "flags": "g",
+    "folder": "Marginal Footnotes · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Marginal Footnotes"
+      }
+    },
+    "min_depth": null,
+    "name": "📝 [FOOTNOTES] 03a Preserve visible phrase and durable annotation",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "$2 [Marginal $1: $3]",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 277,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "marginal_footnotes:footnotes_03_preserve_durable_marginal_context_3",
+    "_origOrder": 134,
+    "actions": [],
+    "description": "Collapses durable lore/translation/memory/term footnotes into quiet model-readable context without carrying display HTML.",
+    "disabled": false,
+    "find_regex": "\\[\\[(lore|translation|memory|term)#[1-4]:\\s*([^|\\r\\n<>{}]+?)\\s*\\]\\]",
+    "flags": "g",
+    "folder": "Marginal Footnotes · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Marginal Footnotes"
+      }
+    },
+    "min_depth": null,
+    "name": "📝 [FOOTNOTES] 03 Preserve durable marginal context",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "[Marginal $1: $2]",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 277,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  }
+]

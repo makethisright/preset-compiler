@@ -17,8 +17,11 @@ export function minifyContent(content: string, mode: MinifyMode): string {
   // 1. Strip {{// comment}} blocks (respecting nested braces? comments don't nest)
   out = out.replace(/\{\{\/\/[\s\S]*?\}\}/g, '');
 
-  // 2. Collapse repeated {{trim}} tags separated only by whitespace
-  out = out.replace(/(\{\{trim\}\})([ \t\r\n]*\{\{trim\}\})+/g, '{{trim}}');
+  // 2. Collapse repeated standalone {{trim}} tags separated only by whitespace
+  //    (skip when paired {{trim}}...{{/trim}} blocks are present to preserve nesting)
+  if (!out.includes('{{/trim}}')) {
+    out = out.replace(/(\{\{trim\}\})([ \t\r\n]*\{\{trim\}\})+/g, '{{trim}}');
+  }
 
   // 3. Strip trailing spaces/tabs per line
   out = out.replace(/[ \t]+$/gm, '');

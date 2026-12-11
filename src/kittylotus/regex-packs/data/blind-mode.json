@@ -1,0 +1,139 @@
+[
+  {
+    "key": "blind_mode:classifiers_see_no_evil_0",
+    "_origOrder": 15,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "⠀",
+    "flags": "gi",
+    "folder": "Blind Mode · Illarin (2)",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Blind Mode"
+      }
+    },
+    "min_depth": null,
+    "name": "🪄 [CLASSIFIERS] See no evil",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": " ",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 11,
+    "substitute_macros": "none",
+    "target": [
+      "display",
+      "response"
+    ]
+  },
+  {
+    "key": "blind_mode:classifiers_speak_no_evil_1",
+    "_origOrder": 16,
+    "actions": [],
+    "disabled": false,
+    "find_regex": " ",
+    "flags": "gi",
+    "folder": "Blind Mode · Illarin (2)",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Blind Mode"
+      }
+    },
+    "min_depth": null,
+    "name": "🪄 [CLASSIFIERS] Speak no evil",
+    "owner_extension_identifier": null,
+    "placement": [
+      "user_input",
+      "ai_output"
+    ],
+    "replace_string": "⠀",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 12,
+    "substitute_macros": "none",
+    "target": [
+      "response",
+      "prompt"
+    ]
+  },
+  {
+    "key": "blind_mode:classifiers_hear_no_evil_2",
+    "_origOrder": 17,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "cock ",
+    "flags": "gi",
+    "folder": "Blind Mode · Illarin (2)",
+    "max_depth": null,
+    "metadata": {
+      "prompt_activation": null,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Blind Mode"
+      }
+    },
+    "min_depth": null,
+    "name": "🪄 [CLASSIFIERS] Hear no evil",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": "penis ",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 14,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "blind_mode:classifiers_fuck_no_evil_3",
+    "_origOrder": 18,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "penis",
+    "flags": "gi",
+    "folder": "Blind Mode · Illarin (2)",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Blind Mode"
+      }
+    },
+    "min_depth": null,
+    "name": "🪄 [CLASSIFIERS] Fuck no evil",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output",
+      "user_input"
+    ],
+    "replace_string": "cock",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 18,
+    "substitute_macros": "none",
+    "target": [
+      "response"
+    ]
+  }
+]

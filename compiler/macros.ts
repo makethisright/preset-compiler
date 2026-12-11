@@ -39,6 +39,45 @@ export function uiVar(name: string): string {
   return `{{var::${name}}}`;
 }
 
+export function uiVarIsOn(name: string, optionValue: string): string {
+  return `{{var::${name}::ison::${optionValue}}}`;
+}
+
+export function localVar(name: string): string {
+  return `{{.${name}}}`;
+}
+
+export function setLocalVar(name: string, value: string): string {
+  return `{{.${name} = ${value}}}`;
+}
+
+export function chatVar(name: string): string {
+  return `{{@${name}}}`;
+}
+
+export function setChatVar(name: string, value: string): string {
+  return `{{@${name} = ${value}}}`;
+}
+
+export function trimBlock(body: string): string {
+  return `{{trim}}${body}{{/trim}}`;
+}
+
+export function eq(a: string, b: string): string {
+  return `{{eq::${a}::${b}}}`;
+}
+
+export function ne(a: string, b: string): string {
+  return `{{ne::${a}::${b}}}`;
+}
+
+export function unless(condition: string, body: string, elseBody?: string): string {
+  if (elseBody !== undefined) {
+    return `{{unless::${condition}}}${body}{{else}}${elseBody}{{/unless}}`;
+  }
+  return `{{unless::${condition}}}${body}{{/unless}}`;
+}
+
 export function getVar(name: string): string {
   return `{{getvar::${name}}}`;
 }

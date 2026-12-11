@@ -1,0 +1,327 @@
+[
+  {
+    "key": "prompt_cleanup:ctx_selection_prompt_resolver_0",
+    "_origOrder": 39,
+    "actions": [],
+    "description": "Prompt-only resolver for every <cyoa-selection> in the newest user turn. Each envelope has its own one-shot pending chatvar, so batched selections apply Gabi pressure independently and exactly once. Ordinary typed user text remains untouched.",
+    "disabled": false,
+    "find_regex": "<cyoa-selection>\\s*<action>([\\s\\S]*?)</action>\\s*<tag>@([a-z][a-z0-9-]{1,23})</tag>\\s*<consequence>([\\s\\S]*?)</consequence>\\s*<pending>([a-z0-9._-]+)</pending>\\s*</cyoa-selection>",
+    "flags": "g",
+    "folder": "Prompt Cleanup · Illarin",
+    "max_depth": 0,
+    "metadata": {
+      "prompt_activation": null,
+      "branch_ui_version": 22,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Prompt Cleanup"
+      }
+    },
+    "min_depth": 0,
+    "name": "⚙️ [CTX]Selection · Prompt Resolver",
+    "owner_extension_identifier": null,
+    "placement": [
+      "user_input"
+    ],
+    "replace_string": "$1\n{{if::{{and::{{or::{{eq::{{var::KL_GABI_MODE}}::monitor}}::{{eq::{{var::KL_GABI_MODE}}::plain}}}}::{{eq::{{var::KL_GABI_MODE}}::monitor}}}}}}{{trim}}\n{{.cyoa_tag = {{lower::$2}}}}\n{{if::{{getchatvar::$4}} == 1}}\n{{.cyoa_previous = {{unless::{{blank::{{@gabi_dependency_load}}}}}}{{@gabi_dependency_load}}{{else}}{{unless::{{blank::{{var::gabi_tracker_seed}}}}}}{{var::gabi_tracker_seed}}{{else}}35{{/unless}}{{/unless}}}}\n{{.cyoa_sensitivity = {{unless::{{blank::{{@gabi_tracker_sensitivity}}}}}}{{@gabi_tracker_sensitivity}}{{else}}{{unless::{{blank::{{var::gabi_tracker_sensitivity}}}}}}{{var::gabi_tracker_sensitivity}}{{else}}5{{/unless}}{{/unless}}}}\n{{.cyoa_base_delta = 0}}\n{{if::{{.cyoa_tag}} == tactical}}\n{{.cyoa_base_delta = -1}}\n{{elseif::{{.cyoa_tag}} == risk}}\n{{.cyoa_base_delta = 3}}\n{{elseif::{{.cyoa_tag}} == observe}}\n{{.cyoa_base_delta = -1}}\n{{elseif::{{.cyoa_tag}} == approach}}\n{{.cyoa_base_delta = 1}}\n{{elseif::{{.cyoa_tag}} == withdraw}}\n{{.cyoa_base_delta = -2}}\n{{elseif::{{.cyoa_tag}} == deceive}}\n{{.cyoa_base_delta = 2}}\n{{elseif::{{.cyoa_tag}} == pursue}}\n{{.cyoa_base_delta = 2}}\n{{elseif::{{.cyoa_tag}} == challenge}}\n{{.cyoa_base_delta = 2}}\n{{elseif::{{.cyoa_tag}} == reveal}}\n{{.cyoa_base_delta = -1}}\n{{elseif::{{.cyoa_tag}} == wait}}\n{{.cyoa_base_delta = -1}}\n{{elseif::{{.cyoa_tag}} == escape}}\n{{.cyoa_base_delta = -3}}\n{{elseif::{{.cyoa_tag}} == command}}\n{{.cyoa_base_delta = 3}}\n{{elseif::{{.cyoa_tag}} == yield}}\n{{.cyoa_base_delta = 2}}\n{{elseif::{{.cyoa_tag}} == intimate}}\n{{.cyoa_base_delta = 2}}\n{{/if}}\n{{.cyoa_delta = {{clamp::{{round::{{calc::{{.cyoa_base_delta}} * {{.cyoa_sensitivity}} / 5}}}}::-4::4}}}}\n{{.cyoa_current = {{clamp::{{calc::{{.cyoa_previous}} + {{.cyoa_delta}}}}::0::100}}}}\n{{.cyoa_delta_label = 0}}\n{{.cyoa_trend = stable}}\n{{if::{{.cyoa_delta}} > 0}}\n{{.cyoa_trend = rising}}\n{{.cyoa_delta_label = +{{.cyoa_delta}}}}\n{{elseif::{{.cyoa_delta}} < 0}}\n{{.cyoa_trend = falling}}\n{{.cyoa_delta_label = {{.cyoa_delta}}}}\n{{/if}}\n{{if::{{.cyoa_current}} >= 75}}\n{{.cyoa_band = critical}}\n{{.cyoa_steer = Dependency pressure is acute and difficult to mask. Let it strongly constrain attention, body language, and choices, while preserving agency and established scene facts.}}\n{{elseif::{{.cyoa_current}} >= 50}}\n{{.cyoa_band = unstable}}\n{{.cyoa_steer = Dependency pressure is actively shaping behavior. Let the disclosed consequence materially affect decisions, vigilance, and relational interpretation without jumping straight to catastrophe.}}\n{{elseif::{{.cyoa_current}} >= 25}}\n{{.cyoa_band = elevated}}\n{{.cyoa_steer = Dependency pressure is noticeable but still manageable. Let the choice register in concrete behavior or internal attention when supported by the disclosed consequence; do not manufacture escalation.}}\n{{else}}\n{{.cyoa_band = baseline}}\n{{.cyoa_steer = Keep dependency pressure proportionate. Resolve the disclosed consequence naturally and do not manufacture attachment escalation that the scene does not support.}}\n{{/if}}\n{{if::{{.cyoa_sensitivity}} <= 0}}{{.cyoa_steer = Observe only; do not apply telemetry pressure to behavior. Resolve the chosen action normally.}}{{/if}}\n{{setchatvar::gabi.subject.{{trim}}{{lower::{{@gabi_dependency_focus}}}}{{/trim}}.load::{{.cyoa_current}}}}\n{{setchatvar::gabi.subject.{{trim}}{{lower::{{@gabi_dependency_focus}}}}{{/trim}}.parent::{{.cyoa_previous}}}}\n{{setchatvar::gabi.subject.{{trim}}{{lower::{{@gabi_dependency_focus}}}}{{/trim}}.delta::{{.cyoa_delta}}}}\n{{setchatvar::gabi.subject.{{trim}}{{lower::{{@gabi_dependency_focus}}}}{{/trim}}.trend::{{.cyoa_trend}}}}\n{{setchatvar::gabi.subject.{{trim}}{{lower::{{@gabi_dependency_focus}}}}{{/trim}}.events::{{@gabi_dependency_events}}}}\n{{setchatvar::gabi.subject.{{trim}}{{lower::{{@gabi_dependency_focus}}}}{{/trim}}.turn::{{@gabi_dependency_turn}}}}\n{{@gabi_dependency_parent = {{.cyoa_previous}}}}\n{{@gabi_dependency_load = {{.cyoa_current}}}}\n{{@gabi_dependency_delta = {{.cyoa_delta}}}}\n{{@gabi_dependency_trend = {{.cyoa_trend}}}}\n{{@gabi_dependency_band = {{.cyoa_band}}}}\n{{@gabi_cyoa_tag = {{.cyoa_tag}}}}\n{{@gabi_cyoa_consequence = $3}}\n{{@gabi_cyoa_previous = {{.cyoa_previous}}}}\n{{@gabi_cyoa_delta = {{.cyoa_delta}}}}\n{{@gabi_cyoa_current = {{.cyoa_current}}}}\n{{setchatvar::$4::0}}\n<!-- CYOA_SELECTION_CONTEXT\nTAG: @$2\nKNOWN_CONSEQUENCE: $3\nSELECTION_PENDING_KEY: $4\nGABI_PREVIOUS_LOAD: {{.cyoa_previous}}\nGABI_CYOA_LOAD_DELTA: {{.cyoa_delta_label}}\nGABI_LOAD_AFTER_SELECTION: {{.cyoa_current}}\nGABI_BAND_AFTER_SELECTION: {{.cyoa_band}}\nGABI_STEERING: {{.cyoa_steer}}\nThe consequence is disclosed immediate branch context, not a guaranteed final outcome.\n-->\n{{else}}\n<!-- CYOA_SELECTION_CONTEXT\nTAG: @$2\nKNOWN_CONSEQUENCE: $3\nSELECTION_PENDING_KEY: $4\nGABI_SELECTION_ALREADY_APPLIED: true\n-->\n{{/if}}\n{{/trim}}{{else}}{{setchatvar::$4::0}}<!-- CYOA choice: @$2. Possible consequence: $3. -->{{/if}}",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 80,
+    "substitute_macros": "after",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "prompt_cleanup:ctx_strip_aged_payload_blocks_1",
+    "_origOrder": 122,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "<payload>\\s*[\\s\\S]*?\\s*<\\/payload>\\s*",
+    "flags": "gi",
+    "folder": "Prompt Cleanup · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Prompt Cleanup"
+      }
+    },
+    "min_depth": 4,
+    "name": "⚙️ [CTX] Strip Aged Payload Blocks",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 263,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "prompt_cleanup:ctx_strip_rendered_phone_ui_2",
+    "_origOrder": 123,
+    "actions": [],
+    "description": "Removes rendered phone HTML and inline SVG from older prompt context.",
+    "disabled": false,
+    "find_regex": "<!--\\s*PHONE_SHELL_UI_START\\s*-->[\\s\\S]*?<!--\\s*PHONE_SHELL_UI_END\\s*-->|<!--\\s*PHONE_MSG_UI_START\\s*-->[\\s\\S]*?<!--\\s*PHONE_MSG_UI_END\\s*-->|<!--\\s*PHONE_TYPING_UI_START\\s*-->[\\s\\S]*?<!--\\s*PHONE_TYPING_UI_END\\s*-->|<!--\\s*PHONE_REPLIES_UI_START\\s*-->[\\s\\S]*?<!--\\s*PHONE_REPLIES_UI_END\\s*-->",
+    "flags": "gi",
+    "folder": "Prompt Cleanup · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "social_phone_messages_prompt_cleanup",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Prompt Cleanup"
+      }
+    },
+    "min_depth": 3,
+    "name": "⚙️ [CTX] Strip Rendered Phone UI",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 266,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "prompt_cleanup:ctx_strip_rendered_discord_ui_3",
+    "_origOrder": 124,
+    "actions": [],
+    "description": "Removes rendered Discord HTML/SVG from older prompt context without breaking on nested standalone message blocks inside the optional channel shell.",
+    "disabled": false,
+    "find_regex": "<!--\\s*DC_SHELL_UI_START\\s*-->[\\s\\S]*?<!--\\s*DC_SHELL_UI_END\\s*-->|<!--\\s*DC_MSG_UI_START\\s*-->[\\s\\S]*?<!--\\s*DC_MSG_UI_END\\s*-->|<!--\\s*DC_REPLIES_UI_START\\s*-->[\\s\\S]*?<!--\\s*DC_REPLIES_UI_END\\s*-->",
+    "flags": "gi",
+    "folder": "Prompt Cleanup · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "imported_script_id": "social_discord_prompt_cleanup",
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Prompt Cleanup"
+      }
+    },
+    "min_depth": 3,
+    "name": "⚙️ [CTX] Strip Rendered Discord UI",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 268,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "prompt_cleanup:ctx_strip_anchored_ui_blocks_4",
+    "_origOrder": 127,
+    "actions": [],
+    "description": "Updated to strip MOTIVE_LEDGER blocks too. Also discards rendered Multi Tracker HTML islands from aged prompt context; canonical raw record packets are retained.",
+    "disabled": false,
+    "find_regex": "<!--\\s*(?:TRACK_START|MOTIVE_LEDGER_START|DC_START|BRANCH_UI_START|MULTI_BRANCH_UI_START|BRANCH_UI_START|CHAPTER_UI_START|UI_START(?:_(?:2|3))?)\\s*-->[\\s\\S]*?<!--\\s*(?:TRACK_END|MOTIVE_LEDGER_END|DC_END|BRANCH_UI_END|CHAPTER_UI_END|MULTI_BRANCH_UI_END|BRANCH_UI_END|UI_END(?:_(?:2|3))?)\\s*-->|<div\\s+class=\"klmt-island\"[^>]*>\\s*<!--\\s*KLMT_RENDER_ISLAND_START\\s*-->[\\s\\S]*?<!--\\s*KLMT_RENDER_ISLAND_END\\s*-->\\s*</div>",
+    "flags": "gi",
+    "folder": "Prompt Cleanup · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "legacy_id": "8ad7d6aa-af0b-4439-8685-1bb4ea12c6c8",
+      "legacy_placement": [
+        2
+      ],
+      "legacy_promptOnly": true,
+      "legacy_markdownOnly": false,
+      "legacy_substituteRegex": 0,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Prompt Cleanup"
+      }
+    },
+    "min_depth": 3,
+    "name": "⚙️ [CTX] Strip Anchored UI Blocks",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 270,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "prompt_cleanup:ctx_strip_prompt_cleanup_tags_5",
+    "_origOrder": 128,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "<\\/?(?:span|s|strong|em|i|b)\\b[^>]*>",
+    "flags": "g",
+    "folder": "Prompt Cleanup · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "legacy_id": "43d68d13-de6b-4e38-b9c0-1de6c3aed979",
+      "legacy_placement": [
+        2
+      ],
+      "legacy_promptOnly": true,
+      "legacy_markdownOnly": false,
+      "legacy_substituteRegex": 0,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Prompt Cleanup"
+      }
+    },
+    "min_depth": null,
+    "name": "⚙️ [CTX] Strip Prompt Cleanup Tags",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 271,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "prompt_cleanup:ctx_strip_tags_6",
+    "_origOrder": 129,
+    "actions": [],
+    "disabled": false,
+    "find_regex": "<think\\b[^>]*>.*?</think>|<details\\b[^>]*>.*?</details>|</?font\\b[^>]*>",
+    "flags": "g",
+    "folder": "Prompt Cleanup · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "legacy_id": "1a56849c-bb82-47fb-9f28-43d36aa5b026",
+      "legacy_placement": [
+        2
+      ],
+      "legacy_promptOnly": true,
+      "legacy_markdownOnly": false,
+      "legacy_substituteRegex": 0,
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Prompt Cleanup"
+      }
+    },
+    "min_depth": 1,
+    "name": "⚙️ [CTX] Strip Tags",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "run_on_edit": true,
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 273,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "prompt_cleanup:ctx_unwrap_visual_markup_7",
+    "_origOrder": 130,
+    "actions": [],
+    "description": "Unwraps current [[vt:*]], [[ve:*]], and [[vd:*]] visual markup from historical prompt context while preserving the enclosed prose/dialogue. Also unwraps legacy <vt kind=\"...\"> / <ve kind=\"...\"> markup.",
+    "disabled": false,
+    "find_regex": "\\[\\[(vt|ve|vd):[a-z-]+\\]\\]([\\s\\S]*?)\\[\\[/\\1(?::[a-z-]+)?\\]\\]|<(?:vt|ve)\\s+kind=[\\\"'][^\\\"']*[\\\"']\\s*>([\\s\\S]*?)<\\/(?:vt|ve)>",
+    "flags": "gi",
+    "folder": "Prompt Cleanup · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Prompt Cleanup"
+      }
+    },
+    "min_depth": null,
+    "name": "⚙️ [CTX] Unwrap Visual Markup",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "$2$3",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 275,
+    "substitute_macros": "none",
+    "target": [
+      "prompt"
+    ]
+  },
+  {
+    "key": "prompt_cleanup:legacy_history_strip_retired_standalone_scene_trace_packets_8",
+    "_origOrder": 135,
+    "actions": [],
+    "description": "Legacy-only cleanup: removes completed retired standalone Scene Trace packets from old model context AND old displayed assistant messages. Does not generate UI or touch Multi Tracker.",
+    "disabled": false,
+    "find_regex": "<!--[\\s\\u2800]*KL_SCENE_TRACE_START[\\s\\u2800]*-->[\\s\\S]*?<!--[\\s\\u2800]*KL_SCENE_TRACE_END[\\s\\u2800]*-->",
+    "flags": "gi",
+    "folder": "Prompt Cleanup · Illarin",
+    "max_depth": null,
+    "metadata": {
+      "_lumiverse_illarin_preset": {
+        "id": "9998b495-1a9a-4e57-822f-3853f0b32380",
+        "version": "4.0",
+        "versionNumber": 6,
+        "folderName": "Scene Trace"
+      }
+    },
+    "min_depth": null,
+    "name": "🧹 [LEGACY HISTORY] Strip retired standalone Scene Trace packets",
+    "owner_extension_identifier": null,
+    "placement": [
+      "ai_output"
+    ],
+    "replace_string": "",
+    "scope": "global",
+    "scope_id": null,
+    "sort_order": 278,
+    "substitute_macros": "none",
+    "target": [
+      "display",
+      "prompt"
+    ]
+  }
+]
